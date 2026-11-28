@@ -1,0 +1,491 @@
+{
+ "lines": [
+  {
+   "file": "narration/chain-cheese/line_0.wav",
+   "duration": 4.642,
+   "words": [
+    {
+     "text": "In",
+     "start": 0.091,
+     "end": 0.193
+    },
+    {
+     "text": "15 seconds",
+     "start": 0.193,
+     "end": 1.091
+    },
+    {
+     "text": "this",
+     "start": 1.102,
+     "end": 1.239
+    },
+    {
+     "text": "chef",
+     "start": 1.239,
+     "end": 1.727
+    },
+    {
+     "text": "gets",
+     "start": 1.864,
+     "end": 2.045
+    },
+    {
+     "text": "flattened",
+     "start": 2.057,
+     "end": 2.648
+    },
+    {
+     "text": "Find",
+     "start": 3.068,
+     "end": 3.227
+    },
+    {
+     "text": "what",
+     "start": 3.227,
+     "end": 3.307
+    },
+    {
+     "text": "starts",
+     "start": 3.318,
+     "end": 3.648
+    },
+    {
+     "text": "the",
+     "start": 3.648,
+     "end": 3.716
+    },
+    {
+     "text": "chain",
+     "start": 3.727,
+     "end": 3.966
+    },
+    {
+     "text": "reaction",
+     "start": 3.966,
+     "end": 4.466
+    }
+   ],
+   "takeStart": 0.0,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/chain-cheese/line_1.wav",
+   "duration": 1.983,
+   "words": [
+    {
+     "text": "Too",
+     "start": 0.176,
+     "end": 0.347
+    },
+    {
+     "text": "late",
+     "start": 0.347,
+     "end": 0.619
+    },
+    {
+     "text": "Let's",
+     "start": 0.994,
+     "end": 1.108
+    },
+    {
+     "text": "trace",
+     "start": 1.108,
+     "end": 1.381
+    },
+    {
+     "text": "it",
+     "start": 1.392,
+     "end": 1.46
+    },
+    {
+     "text": "back",
+     "start": 1.46,
+     "end": 1.79
+    }
+   ],
+   "takeStart": 4.642,
+   "pauseBefore": 15.0
+  },
+  {
+   "file": "narration/chain-cheese/line_2.wav",
+   "duration": 2.614,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.193,
+     "end": 0.239
+    },
+    {
+     "text": "cheese",
+     "start": 0.25,
+     "end": 0.534
+    },
+    {
+     "text": "fell",
+     "start": 0.545,
+     "end": 0.739
+    },
+    {
+     "text": "off",
+     "start": 0.739,
+     "end": 0.886
+    },
+    {
+     "text": "a",
+     "start": 0.898,
+     "end": 0.943
+    },
+    {
+     "text": "cart",
+     "start": 0.955,
+     "end": 1.318
+    },
+    {
+     "text": "bumped",
+     "start": 1.5,
+     "end": 1.761
+    },
+    {
+     "text": "by",
+     "start": 1.761,
+     "end": 1.898
+    },
+    {
+     "text": "a",
+     "start": 1.898,
+     "end": 1.943
+    },
+    {
+     "text": "scooter",
+     "start": 1.943,
+     "end": 2.432
+    }
+   ],
+   "takeStart": 6.625,
+   "pauseBefore": 0.25
+  },
+  {
+   "file": "narration/chain-cheese/line_3.wav",
+   "duration": 3.511,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.181,
+     "end": 0.261
+    },
+    {
+     "text": "swerved",
+     "start": 0.272,
+     "end": 0.852
+    },
+    {
+     "text": "for",
+     "start": 0.852,
+     "end": 1.069
+    },
+    {
+     "text": "watermelons",
+     "start": 1.069,
+     "end": 1.944
+    },
+    {
+     "text": "launched",
+     "start": 2.284,
+     "end": 2.671
+    },
+    {
+     "text": "by",
+     "start": 2.671,
+     "end": 2.796
+    },
+    {
+     "text": "a",
+     "start": 2.796,
+     "end": 2.864
+    },
+    {
+     "text": "ladder",
+     "start": 2.864,
+     "end": 3.341
+    }
+   ],
+   "takeStart": 9.239,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/chain-cheese/line_4.wav",
+   "duration": 2.995,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.17,
+     "end": 0.227
+    },
+    {
+     "text": "dog",
+     "start": 0.239,
+     "end": 0.511
+    },
+    {
+     "text": "knocked",
+     "start": 0.511,
+     "end": 0.852
+    },
+    {
+     "text": "the",
+     "start": 0.852,
+     "end": 0.943
+    },
+    {
+     "text": "ladder",
+     "start": 0.955,
+     "end": 1.341
+    },
+    {
+     "text": "over",
+     "start": 1.341,
+     "end": 1.67
+    },
+    {
+     "text": "chasing",
+     "start": 1.864,
+     "end": 2.25
+    },
+    {
+     "text": "pigeons",
+     "start": 2.25,
+     "end": 2.807
+    }
+   ],
+   "takeStart": 12.75,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/chain-cheese/line_5.wav",
+   "duration": 2.102,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.188,
+     "end": 0.232
+    },
+    {
+     "text": "pigeons",
+     "start": 0.232,
+     "end": 0.539
+    },
+    {
+     "text": "got",
+     "start": 0.539,
+     "end": 0.687
+    },
+    {
+     "text": "spooked",
+     "start": 0.699,
+     "end": 1.13
+    },
+    {
+     "text": "by",
+     "start": 1.13,
+     "end": 1.266
+    },
+    {
+     "text": "balloons",
+     "start": 1.266,
+     "end": 1.891
+    }
+   ],
+   "takeStart": 15.745,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/chain-cheese/line_6.wav",
+   "duration": 3.721,
+   "words": [
+    {
+     "text": "Think",
+     "start": 0.21,
+     "end": 0.335
+    },
+    {
+     "text": "the",
+     "start": 0.347,
+     "end": 0.415
+    },
+    {
+     "text": "slingshot",
+     "start": 0.415,
+     "end": 0.96
+    },
+    {
+     "text": "kid",
+     "start": 0.972,
+     "end": 1.29
+    },
+    {
+     "text": "let",
+     "start": 1.438,
+     "end": 1.574
+    },
+    {
+     "text": "them",
+     "start": 1.574,
+     "end": 1.699
+    },
+    {
+     "text": "go",
+     "start": 1.699,
+     "end": 2.018
+    },
+    {
+     "text": "Nope",
+     "start": 2.393,
+     "end": 2.665
+    },
+    {
+     "text": "He",
+     "start": 3.052,
+     "end": 3.108
+    },
+    {
+     "text": "missed",
+     "start": 3.108,
+     "end": 3.54
+    }
+   ],
+   "takeStart": 17.846,
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/chain-cheese/line_7.wav",
+   "duration": 3.711,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.182,
+     "end": 0.227
+    },
+    {
+     "text": "flying",
+     "start": 0.239,
+     "end": 0.58
+    },
+    {
+     "text": "hat",
+     "start": 0.591,
+     "end": 0.887
+    },
+    {
+     "text": "knocked",
+     "start": 0.898,
+     "end": 1.193
+    },
+    {
+     "text": "them",
+     "start": 1.193,
+     "end": 1.341
+    },
+    {
+     "text": "loose",
+     "start": 1.352,
+     "end": 1.796
+    },
+    {
+     "text": "From",
+     "start": 2.205,
+     "end": 2.33
+    },
+    {
+     "text": "one",
+     "start": 2.33,
+     "end": 2.568
+    },
+    {
+     "text": "giant",
+     "start": 2.58,
+     "end": 2.921
+    },
+    {
+     "text": "sneeze",
+     "start": 2.921,
+     "end": 3.523
+    }
+   ],
+   "takeStart": 21.568,
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/chain-cheese/line_8.wav",
+   "duration": 3.579,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.188,
+     "end": 0.403
+    },
+    {
+     "text": "sneeze",
+     "start": 0.403,
+     "end": 1.028
+    },
+    {
+     "text": "ten",
+     "start": 1.221,
+     "end": 1.426
+    },
+    {
+     "text": "disasters",
+     "start": 1.426,
+     "end": 2.21
+    },
+    {
+     "text": "while",
+     "start": 2.369,
+     "end": 2.494
+    },
+    {
+     "text": "you",
+     "start": 2.494,
+     "end": 2.573
+    },
+    {
+     "text": "watched",
+     "start": 2.585,
+     "end": 2.846
+    },
+    {
+     "text": "the",
+     "start": 2.846,
+     "end": 2.892
+    },
+    {
+     "text": "chef",
+     "start": 2.903,
+     "end": 3.392
+    }
+   ],
+   "takeStart": 25.279,
+   "pauseBefore": 0.6
+  },
+  {
+   "file": "narration/chain-cheese/line_9.wav",
+   "duration": 0.878,
+   "words": [
+    {
+     "text": "Bless",
+     "start": 0.188,
+     "end": 0.392
+    },
+    {
+     "text": "you",
+     "start": 0.392,
+     "end": 0.562
+    }
+   ],
+   "takeStart": 28.858,
+   "pauseBefore": 0.4
+  }
+ ],
+ "flow": true,
+ "take": "narration/chain-cheese/take.mp3"
+}

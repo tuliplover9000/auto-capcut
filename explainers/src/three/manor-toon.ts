@@ -12,9 +12,11 @@ export type Look = {
   top: string; top2: string; legs: string; skirt?: boolean; apron?: string; tie?: string; tails?: boolean;
   mustache?: string; glasses?: boolean; monocle?: boolean; pearls?: boolean; belly?: boolean; scale?: number; shoes?: string;
 };
-export type Arms = 'down' | 'up' | 'give' | 'pour' | 'tray' | 'drink' | 'knit' | 'shake' | 'read' | 'point' | 'hips' | 'wipe' | 'hold';
-export type Prop = 'none' | 'vial' | 'vialBlue' | 'vialPink' | 'cocktail' | 'cue' | 'card' | 'book' | 'bookVial' | 'glass' | 'tray' | 'trayGlass' | 'flask' | 'shaker' | 'needles' | 'can' | 'tongs' | 'magnifier' | 'spoon';
-export type Face = 'neutral' | 'smirk' | 'shock' | 'happy' | 'worried' | 'dizzy' | 'sly' | 'relief';
+export type Arms = 'down' | 'up' | 'give' | 'pour' | 'tray' | 'drink' | 'knit' | 'shake' | 'read' | 'point' | 'hips' | 'wipe' | 'hold'
+  | 'sneeze' | 'aim' | 'fire' | 'balloon' | 'leash' | 'wash' | 'stir' | 'ride' | 'cheer';
+export type Prop = 'none' | 'vial' | 'vialBlue' | 'vialPink' | 'cocktail' | 'cue' | 'card' | 'book' | 'bookVial' | 'glass' | 'tray' | 'trayGlass' | 'flask' | 'shaker' | 'needles' | 'can' | 'tongs' | 'magnifier' | 'spoon'
+  | 'newspaper' | 'slingshot' | 'squeegee' | 'ladle';
+export type Face = 'neutral' | 'smirk' | 'shock' | 'happy' | 'worried' | 'dizzy' | 'sly' | 'relief' | 'sneeze' | 'ahh';
 export type Pose = {arms?: Arms; prop?: Prop; face?: Face; walk?: number; eye?: number; dir?: -1 | 1; phase?: number; sit?: boolean; glow?: number; tint?: string};
 
 export const POISON = '#4fe35a';
@@ -93,6 +95,26 @@ const drawProp = (c: C, prop: Prop, hx: number, hy: number, o: Pose) => {
     case 'spoon':
       limb(c, [[hx, hy], [hx - 10, hy + 90]], 8, '#c9ced8');
       break;
+    case 'newspaper':
+      c.save(); c.translate(hx, hy); c.rotate(o.arms === 'sneeze' ? -0.5 : 0);
+      rrect(c, -120, -96, 240, 150, 6, '#f2efe6', 6);
+      c.fillStyle = '#8a8478'; for (let i = 0; i < 6; i++) c.fillRect(-100 + (i % 2) * 110, -70 + Math.floor(i / 2) * 36, 90, 12);
+      c.fillStyle = INK; c.fillRect(-100, -86, 200, 10);
+      c.restore(); break;
+    case 'slingshot': {
+      c.save(); c.translate(hx, hy);
+      limb(c, [[0, 40], [0, -10], [-26, -60]], 12, '#8a5a3a');
+      limb(c, [[0, -10], [26, -60]], 12, '#8a5a3a');
+      c.restore(); break;
+    }
+    case 'squeegee':
+      limb(c, [[hx, hy + 20], [hx + 10, hy - 90]], 10, '#c9ced8');
+      rrect(c, hx - 50, hy - 112, 120, 26, 8, '#3a3a44', 5);
+      break;
+    case 'ladle':
+      limb(c, [[hx, hy], [hx + 30, hy + 120]], 10, '#c9ced8');
+      ell(c, hx + 36, hy + 132, 30, 18, '#c9ced8', 5);
+      break;
     default: break;
   }
 };
@@ -129,6 +151,15 @@ const armsFor = (o: Pose, sw: number, belly: boolean): {L: Arm; R: Arm} => {
     case 'shake': return {L: down(-1), R: mk(1, [452, 400], [460, 330 + Math.sin(ph * 14) * 22])};
     case 'hips': return {L: mk(-1, [150, 560], [212, 640]), R: mk(1, [450, 560], [388, 640])};
     case 'wipe': return {L: down(-1), R: mk(1, [440, 380], [370, 214])};
+    case 'sneeze': return {L: mk(-1, [200, 520], [244, 560]), R: mk(1, [400, 520], [356, 560])};
+    case 'aim': return {L: mk(-1 as -1, [150, 380], [90, 300]), R: mk(1, [330, 470], [300, 390])};
+    case 'fire': return {L: mk(-1 as -1, [150, 380], [90, 300]), R: mk(1, [460, 470], [500, 420])};
+    case 'balloon': return {L: down(-1), R: mk(1, [450, 360], [460, 230])};
+    case 'leash': return {L: down(-1), R: mk(1, [430, 560], [470, 640])};
+    case 'wash': return {L: mk(-1, [170, 420], [150, 340]), R: mk(1, [440, 360], [450, 250])};
+    case 'stir': return {L: mk(-1, [196, 580], [250, 650]), R: mk(1, [404, 560], [360, 620])};
+    case 'ride': return {L: mk(-1, [180, 540], [200, 600]), R: mk(1, [420, 540], [400, 600])};
+    case 'cheer': return {L: mk(-1, [150, 360], [130, 250]), R: mk(1, [450, 360], [470, 250])};
     default: return {L: down(-1), R: down(1)};
   }
 };
@@ -137,7 +168,11 @@ const armsFor = (o: Pose, sw: number, belly: boolean): {L: Arm; R: Arm} => {
 const face = (c: C, cx: number, cy: number, f: Face, eye: number, lk: Look) => {
   const ex = eye * 12;
   c.strokeStyle = INK; c.lineCap = 'round';
-  if (f === 'dizzy') {
+  if (f === 'sneeze' || f === 'ahh') {
+    c.lineWidth = 8;
+    if (f === 'sneeze') for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(cx + sx * 40 - 16, cy - 4); c.lineTo(cx + sx * 40 + 4 * sx, cy + 4); c.lineTo(cx + sx * 40 - 16 * -1, cy + 12); c.stroke(); }
+    else for (const sx of [-1, 1]) { c.beginPath(); c.arc(cx + sx * 40, cy + 6, 13, Math.PI * 0.1, Math.PI * 0.9); c.stroke(); }
+  } else if (f === 'dizzy') {
     c.lineWidth = 8;
     for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(cx + sx * 40 - 13, cy - 11); c.lineTo(cx + sx * 40 + 13, cy + 15); c.moveTo(cx + sx * 40 + 13, cy - 11); c.lineTo(cx + sx * 40 - 13, cy + 15); c.stroke(); }
   } else if (f === 'shock') {
@@ -162,6 +197,8 @@ const face = (c: C, cx: number, cy: number, f: Face, eye: number, lk: Look) => {
   // mustache sits over the mouth
   c.beginPath();
   if (f === 'shock') { c.fillStyle = '#5a1f2a'; c.ellipse(cx, cy + 62, 18, 24, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  else if (f === 'sneeze') { c.fillStyle = '#5a1f2a'; c.ellipse(cx, cy + 66, 34, 26, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  else if (f === 'ahh') { c.fillStyle = '#5a1f2a'; c.ellipse(cx, cy + 64, 14, 18, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
   else if (f === 'dizzy') { c.moveTo(cx - 30, cy + 62); c.quadraticCurveTo(cx - 15, cy + 50, cx, cy + 62); c.quadraticCurveTo(cx + 15, cy + 74, cx + 30, cy + 62); c.stroke(); }
   else if (f === 'smirk' || f === 'sly') { c.moveTo(cx - 26, cy + 60); c.quadraticCurveTo(cx + 10, cy + 70, cx + 34, cy + 48); c.stroke(); }
   else if (f === 'worried') { c.moveTo(cx - 24, cy + 66); c.quadraticCurveTo(cx, cy + 54, cx + 24, cy + 66); c.stroke(); }
@@ -274,8 +311,15 @@ export const drawPerson = (c: C, lk: Look, o: Pose = {}) => {
   dot(c, A.L.hand[0], A.L.hand[1], 15, lk.skin === '#000' ? INK : INK);
   dot(c, A.R.hand[0], A.R.hand[1], 15);
   if (!behindHand) {
-    const g = (o.arms === 'give' || o.arms === 'point') && (o.dir ?? 1) < 0 ? A.L.hand : A.R.hand;
+    const g = ((o.arms === 'give' || o.arms === 'point') && (o.dir ?? 1) < 0) || o.arms === 'aim' || o.arms === 'fire' ? A.L.hand : A.R.hand;
     drawProp(c, prop, g[0], g[1], o);
+    if (prop === 'slingshot') {
+      const [fx, fy] = A.L.hand;
+      const pull: [number, number] = o.arms === 'aim' ? A.R.hand : [fx, fy - 40];
+      c.strokeStyle = '#d6293a'; c.lineWidth = 7; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(fx - 26, fy - 60); c.lineTo(pull[0], pull[1]); c.lineTo(fx + 26, fy - 60); c.stroke();
+      if (o.arms === 'aim') dot(c, pull[0], pull[1], 11, '#8a8f99');
+    }
   }
   // head
   const cx = 300;

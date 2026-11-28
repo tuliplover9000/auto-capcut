@@ -1,0 +1,49 @@
+{
+  "id": "chain-cheese",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "flow": true,
+  "title": "Chain Reaction #6: this chef gets flattened, find what starts it (3D, Fountain structure, Andrew)",
+  "note": "RULEBOOK M6 test 2: Fountain's structure (physical chain, card + arrow at frame 0, big promised outcome inside the timer, ladder replay, statement kicker) rebuilt in 3D with the Andrew voice. ONE variable vs the hit = the 3D look. Decoy (S4): the slingshot kid fires at the balloons the instant they fly off; the real start is a silent sneeze 0.6 s earlier. pause = seconds of silence inserted BEFORE that line (the 15 s find window).",
+  "lines": [
+    {
+      "text": "In 15 seconds, this chef gets flattened. Find what starts the chain reaction."
+    },
+    {
+      "text": "Too late! Let's trace it back.",
+      "pause": 15.0
+    },
+    {
+      "text": "The cheese fell off a cart, bumped by a scooter.",
+      "pause": 0.25
+    },
+    {
+      "text": "It swerved for watermelons, launched by a ladder.",
+      "pause": 0.2
+    },
+    {
+      "text": "A dog knocked the ladder over, chasing pigeons.",
+      "pause": 0.2
+    },
+    {
+      "text": "The pigeons got spooked by balloons.",
+      "pause": 0.2
+    },
+    {
+      "text": "Think the slingshot kid let them go? Nope. He missed.",
+      "pause": 0.3
+    },
+    {
+      "text": "A flying hat knocked them loose. From one giant sneeze.",
+      "pause": 0.3
+    },
+    {
+      "text": "One sneeze, ten disasters, while you watched the chef.",
+      "pause": 0.6
+    },
+    {
+      "text": "Bless you.",
+      "pause": 0.4
+    }
+  ]
+}
