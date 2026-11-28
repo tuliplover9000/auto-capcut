@@ -303,7 +303,7 @@ export const TopHat: React.FC<{p: THREE.Vector3; rot: [number, number, number]; 
   const felt = useMemo(() => new THREE.MeshToonMaterial({color: '#2a2630'}), []);
   felt.emissive = new THREE.Color('#ffd23f'); felt.emissiveIntensity = glow * 0.8;
   return (
-    <group position={p} rotation={rot}>
+    <group position={p} rotation={rot} scale={1.45}>
       <mesh position={[0, 0.02, 0]} material={felt} castShadow><cylinderGeometry args={[0.3, 0.3, 0.035, 24]} /></mesh>
       <mesh position={[0, 0.2, 0]} material={felt} castShadow><cylinderGeometry args={[0.17, 0.19, 0.36, 22]} /></mesh>
       <mesh position={[0, 0.09, 0]} material={m.toon('#d6293a')}><cylinderGeometry args={[0.195, 0.195, 0.07, 22]} /></mesh>
@@ -320,7 +320,7 @@ export const Balloons: React.FC<{anchor: THREE.Vector3; s: number; spread: numbe
         const a = (i / BALLOON_COLS.length) * Math.PI * 2;
         const r = 0.22 + spread * 0.35;
         const sway = Math.sin(s * 2.1 + i) * 0.05;
-        const b = V(anchor.x + Math.cos(a) * r + sway, anchor.y + 1.0 + (i % 3) * 0.16 + spread * 0.25, anchor.z + Math.sin(a) * r * 0.7);
+        const b = V(anchor.x + Math.cos(a) * r + sway, anchor.y + 0.72 + (i % 3) * 0.14 + spread * 0.2, anchor.z + Math.sin(a) * r * 0.7);
         const sc = 1 + pop * 0.15;
         return (
           <group key={i}>

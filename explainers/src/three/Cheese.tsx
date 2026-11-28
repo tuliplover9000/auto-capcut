@@ -62,20 +62,22 @@ const GAG = T.blessEnd + 0.35; // he sneezes again
 export const CHEESE_FRAMES = Math.ceil((GAG + 1.9) * 30);
 const P0 = T.late - 15; // chain clock p = 0 here; the chef is flattened at p = 15 ("Too late!")
 
+const P = {sneeze: 1.8, hatHit: 2.7, release: 2.78, fire: 2.42, ping: 2.64, burst: 3.95, swoop: 4.35, bolt: 4.55, ladHit: 5.8, ladTip: 6.1, sawHit: 6.65,
+  melLand: 7.3, swerve: 8.9, bump: 9.5, cheeseOff: 10.0, roll0: 10.6, signHit: 13.0, turn: 14.05, flat: 14.8};
 // replay: each beat glides the chain clock to `ev` so it lands on word time `at`, then plays at `rate`
 type Beat = {s: number; ev: number; at: number; rate: number; dur?: number};
 const BEATS: Beat[] = [
   {s: T.late, ev: 15.5, at: T.late, rate: 0.15, dur: 0.01},
   {s: T.back - 0.1, ev: 9.0, at: STARTS[2] + 0.05, rate: 0.5, dur: 0.9},
   {s: STARTS[3] - 0.15, ev: 8.75, at: T.swerved + 0.15, rate: 0.6},
-  {s: T.launched - 0.45, ev: 6.45, at: T.launched + 0.1, rate: 0.5, dur: 0.4},
-  {s: STARTS[4] - 0.15, ev: 5.3, at: T.knocked, rate: 0.6},
-  {s: T.chasing - 0.4, ev: 3.85, at: T.chasing + 0.05, rate: 0.6, dur: 0.4},
-  {s: STARTS[5] - 0.15, ev: 3.0, at: T.spooked + 0.05, rate: 0.45},
-  {s: STARTS[6] - 0.15, ev: 0.85, at: T.kid + 0.05, rate: 0.22},
-  {s: T.he - 0.45, ev: 0.86, at: T.he + 0.1, rate: 0.28, dur: 0.4},
-  {s: STARTS[7] - 0.15, ev: 0.62, at: T.hat + 0.1, rate: 0.4},
-  {s: T.from - 0.3, ev: 0.28, at: T.sneeze + 0.05, rate: 0.22, dur: 0.45},
+  {s: T.launched - 0.45, ev: P.sawHit, at: T.launched + 0.1, rate: 0.5, dur: 0.4},
+  {s: STARTS[4] - 0.15, ev: P.ladHit - 0.05, at: T.knocked, rate: 0.6},
+  {s: T.chasing - 0.4, ev: P.bolt, at: T.chasing + 0.05, rate: 0.6, dur: 0.4},
+  {s: STARTS[5] - 0.15, ev: P.burst, at: T.spooked + 0.05, rate: 0.45},
+  {s: STARTS[6] - 0.15, ev: P.fire, at: T.kid + 0.05, rate: 0.22},
+  {s: T.he - 0.45, ev: P.fire + 0.01, at: T.he + 0.1, rate: 0.28, dur: 0.4},
+  {s: STARTS[7] - 0.15, ev: P.hatHit - 0.3, at: T.hat + 0.1, rate: 0.4},
+  {s: T.from - 0.3, ev: P.sneeze - 0.02, at: T.sneeze + 0.05, rate: 0.22, dur: 0.45},
   {s: STARTS[8] - 0.15, ev: 15.6, at: STARTS[8] + 0.6, rate: 0.0, dur: 0.7},
 ];
 const pAt = (s: number): number => {
@@ -161,8 +163,6 @@ const walkerAt = (w: Walker, p: number) => {
 };
 
 // ───────────────────────── the chain: everything is a function of p ─────────────────────────
-const P = {sneeze: 0.3, hatHit: 0.92, release: 1.0, fire: 0.85, ping: 1.06, burst: 3.0, swoop: 3.55, bolt: 3.85, ladHit: 5.35, ladTip: 5.75, sawHit: 6.45,
-  melLand: 7.25, swerve: 8.9, bump: 9.5, cheeseOff: 10.0, roll0: 10.6, signHit: 13.0, turn: 14.05, flat: 14.8};
 const PERCH = [0.9, 1.3, 1.75, 2.15, 2.6, 3.0];
 const MEL_REST = [0.5, 0.75, 1.0];
 const MEL_LAND = [V(-0.15, 0.22, -2.55), V(0.45, 0.22, -2.35), V(1.05, 0.22, -2.65)];
@@ -185,10 +185,10 @@ const chain = (p: number, cam: THREE.Vector3): ChainState => {
   // grandpa: reads -> "ahh..." -> SNEEZE (hat flies) -> hand on head
   let gRoll = 0;
   let gPose: Pose = {arms: 'read', prop: 'newspaper', face: 'neutral', eye: -0.3, sit: true};
-  if (p >= -0.7 && p < P.sneeze) { const k = clamp01((p + 0.7) / 0.9); gPose = {arms: 'read', prop: 'newspaper', face: 'ahh', sit: true}; gRoll = -0.1 * k; }
-  else if (p >= P.sneeze && p < 0.75) { gPose = {arms: 'sneeze', prop: 'newspaper', face: 'sneeze', sit: true}; gRoll = 0.16 * Math.sin(clamp01((p - P.sneeze) / 0.45) * Math.PI); }
-  else if (p >= 0.75 && p < 3.2) gPose = {arms: 'wipe', face: 'worried', eye: 1, sit: true};
-  else if (p >= 3.2) gPose = {arms: 'read', prop: 'newspaper', face: 'neutral', eye: 0.4, sit: true};
+  if (p >= P.sneeze - 0.9 && p < P.sneeze) { const k = clamp01((p - P.sneeze + 0.9) / 0.9); gPose = {arms: 'read', prop: 'newspaper', face: 'ahh', sit: true}; gRoll = -0.2 * k * k; }
+  else if (p >= P.sneeze && p < P.sneeze + 0.5) { gPose = {arms: 'sneeze', prop: 'newspaper', face: 'sneeze', sit: true}; gRoll = lerp(-0.2, 0, clamp01((p - P.sneeze) / 0.08)) + 0.24 * Math.sin(clamp01((p - P.sneeze) / 0.45) * Math.PI); }
+  else if (p >= P.sneeze + 0.5 && p < 4.4) gPose = {arms: 'wipe', face: 'worried', eye: 1, sit: true};
+  else if (p >= 4.4) gPose = {arms: 'read', prop: 'newspaper', face: 'neutral', eye: 0.4, sit: true};
   A.push({id: 'grandpa', kind: 'person', at: GRANDPA, look: L.grandpa, pose: gPose, roll: gRoll});
   // lookalike grandpa (never sneezes)
   A.push({id: 'twin', kind: 'person', at: TWIN, look: L.twin, pose: {arms: 'read', prop: 'newspaper', face: 'neutral', eye: -0.5, sit: true}});
@@ -196,13 +196,13 @@ const chain = (p: number, cam: THREE.Vector3): ChainState => {
   const head = handPos(GRANDPA, cam, 300, 352);
   const sHand = handPos(SELLER, cam, 460, 250);
   let hat: ChainState['hat'] = {p: head.clone().add(V(0, gRoll * -0.4, gRoll * 0.6)), rot: [gRoll, 0, 0]};
-  if (p >= P.sneeze + 0.02 && p < P.hatHit) { const k = (p - P.sneeze - 0.02) / (P.hatHit - P.sneeze - 0.02); hat = {p: arc(head, sHand, k, 0.75), rot: [k * 5.5, 0, k * 2.5]}; }
+  if (p >= P.sneeze + 0.02 && p < P.hatHit) { const k = (p - P.sneeze - 0.02) / (P.hatHit - P.sneeze - 0.02); hat = {p: arc(head, sHand, k, 0.7), rot: [k * 7, 0, k * 3]}; }
   else if (p >= P.hatHit) { const k = clamp01((p - P.hatHit) / 0.4); const land = V(SELLER.x + 0.45, 0.02, SELLER.z + 0.45); hat = {p: arc(sHand, land, easeOut(k), 0.25), rot: [5.5 + k * 1.2, 0, 2.5 + k * 0.8]}; if (k >= 1) hat.rot = [0, 0.6, 0]; }
   // balloon seller
   let sPose: Pose = {arms: 'balloon', face: 'happy', eye: -0.4};
-  if (p >= P.hatHit - 0.02 && p < 1.25) sPose = {arms: 'up', face: 'shock', eye: 0};
-  else if (p >= 1.25 && p < 2.6) sPose = {arms: 'cheer', face: 'shock', eye: 1};
-  else if (p >= 2.6) sPose = {arms: 'hips', face: 'worried', eye: 1};
+  if (p >= P.hatHit - 0.02 && p < P.hatHit + 0.33) sPose = {arms: 'up', face: 'shock', eye: 0};
+  else if (p >= P.hatHit + 0.33 && p < 3.8) sPose = {arms: 'cheer', face: 'shock', eye: 1};
+  else if (p >= 3.8) sPose = {arms: 'hips', face: 'worried', eye: 1};
   A.push({id: 'seller', kind: 'person', at: SELLER, look: L.seller, pose: sPose});
   // balloons: in her hand, released, rise into the pigeons on the wire, then float away
   let balloon: ChainState['balloon'] = {anchor: sHand, spread: 0};
@@ -217,8 +217,8 @@ const chain = (p: number, cam: THREE.Vector3): ChainState => {
   // the slingshot kid (DECOY): aims from the start, twangs at P.fire, celebrates, reloads
   let kPose: Pose = {arms: 'aim', prop: 'slingshot', face: 'sly', eye: -1};
   if (p >= P.fire && p < P.fire + 0.3) kPose = {arms: 'fire', prop: 'slingshot', face: 'happy', eye: -1};
-  else if (p >= P.fire + 0.3 && p < 3.4) kPose = {arms: 'cheer', face: 'happy', eye: -0.5};
-  else if (p >= 3.4) kPose = {arms: 'aim', prop: 'slingshot', face: 'sly', eye: 1};
+  else if (p >= P.fire + 0.3 && p < 4.6) kPose = {arms: 'cheer', face: 'happy', eye: -0.5};
+  else if (p >= 4.6) kPose = {arms: 'aim', prop: 'slingshot', face: 'sly', eye: 1};
   A.push({id: 'kid', kind: 'person', at: KID, look: L.kid, pose: kPose});
   let pebble: THREE.Vector3 | null = null;
   const kHand = handPos(KID, cam, 90, 280, 0.72);
@@ -303,7 +303,7 @@ const chain = (p: number, cam: THREE.Vector3): ChainState => {
   // crowd
   for (const w of WALKERS) { const r = walkerAt(w, p); A.push({id: `w${w.id}`, kind: 'person', at: r.at, look: w.look, pose: {face: 'happy', walk: r.walk, eye: hash(w.id, 9) > 0.5 ? 1 : -1}}); }
   STANDERS.forEach((st, i) => A.push({id: `st${i}`, kind: 'person', at: st.at, look: st.look, pose: st.pose}));
-  const puff = p >= P.sneeze && p < P.sneeze + 0.9 ? (p - P.sneeze) / 0.9 : 0;
+  const puff = p >= P.sneeze && p < P.sneeze + 1.1 ? (p - P.sneeze) / 1.1 : 0;
   return {actors: A, hat, balloon, pebble, ping, puff, lad, saw, melons, scooter, cheese, sign, flat, cartShake, petals};
 };
 
@@ -389,14 +389,18 @@ const Pancake: React.FC<{k: number}> = ({k}) => {
     </mesh>
   );
 };
+/** the sneeze: a big cartoon blast cloud shooting sideways (C5: big moving body, travels far) */
 const Puff: React.FC<{at: THREE.Vector3; k: number; dir: number}> = ({at, k, dir}) => (k <= 0 || k >= 1 ? null : (
   <group>
-    {Array.from({length: 9}).map((_, i) => {
-      const a = (i / 9) * Math.PI * 2;
-      const r = 0.1 + easeOut(k) * 0.75;
+    {Array.from({length: 16}).map((_, i) => {
+      const u = i / 15; // 0 = near his face, 1 = blast front
+      const e = easeOut(Math.min(1, k * 1.6));
+      const along = 0.25 + e * (0.4 + u * 2.1);
+      const fan = (hash(i, 7) - 0.5) * (0.3 + u * 1.2) * e;
+      const r = (0.16 + u * 0.22) * (0.6 + e * 0.6) * (1 - k * 0.35);
       return (
-        <mesh key={i} position={[at.x + dir * (0.25 + easeOut(k) * 0.9) + Math.cos(a) * r * 0.6, at.y + Math.sin(a) * r * 0.45, at.z + 0.2]}>
-          <sphereGeometry args={[0.16 * (1 - k * 0.4), 10, 8]} /><meshToonMaterial color="#ffffff" transparent opacity={1 - k} />
+        <mesh key={i} position={[at.x + dir * along, at.y + fan * 0.55 + u * 0.15, at.z + 0.25 + fan * 0.5]}>
+          <sphereGeometry args={[r, 12, 10]} /><meshToonMaterial color="#ffffff" transparent opacity={Math.min(1, (1 - k) * 1.6)} />
         </mesh>
       );
     })}
@@ -488,7 +492,7 @@ export const Cheese: React.FC = () => {
     const g = st.actors.find((a) => a.id === 'grandpa');
     const k = s - GAG;
     if (g && g.kind === 'person') { g.pose = (k < 0.5 ? {arms: 'sneeze', face: 'sneeze', sit: true} : {arms: 'wipe', face: 'worried', eye: 1, sit: true}) as Pose; g.roll = 0.16 * Math.sin(clamp01(k / 0.45) * Math.PI); }
-    st.puff = k < 0.9 ? k / 0.9 : 0;
+    st.puff = k < 1.1 ? k / 1.1 : 0;
   }
   const glow: Record<string, number> = {};
   const propGlow: Record<string, number> = {};
@@ -513,10 +517,10 @@ export const Cheese: React.FC = () => {
     const n = Math.ceil(left - 0.001);
     const hot = s >= T.react && left < 3.5;
     ov.push(
-      <div key="timer" style={{position: 'absolute', left: 540, top: 318, transform: `translate(-50%,-50%) scale(${hot ? 1 + 0.06 * Math.sin(s * 20) : 1})`, display: 'flex', alignItems: 'center', gap: 18,
+      <div key="timer" style={{position: 'absolute', left: 540, top: 300, transform: `translate(-50%,-50%) scale(${hot ? 1 + 0.06 * Math.sin(s * 20) : 1})`, display: 'flex', alignItems: 'center', gap: 18,
         background: hot ? RED : OL, border: `6px solid ${PAPER}`, borderRadius: 999, padding: '8px 34px 8px 26px', boxShadow: '0 10px 0 rgba(0,0,0,.35)'}}>
-        <span style={{fontFamily: heavy, fontWeight: 900, fontSize: 96, color: '#fff', minWidth: 118, textAlign: 'center', lineHeight: 1}}>{n}</span>
-        <span style={{fontFamily: heavy, fontWeight: 900, fontSize: 44, color: YEL, lineHeight: 1.02}}>FIND WHAT<br />STARTS IT</span>
+        <span style={{fontFamily: heavy, fontWeight: 900, fontSize: 80, color: '#fff', minWidth: 100, textAlign: 'center', lineHeight: 1}}>{n}</span>
+        <span style={{fontFamily: heavy, fontWeight: 900, fontSize: 38, color: YEL, lineHeight: 1.02}}>FIND WHAT<br />STARTS IT</span>
       </div>,
     );
   }
