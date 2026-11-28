@@ -47,6 +47,9 @@ import {Party} from './chain/Party';
 import partyEp from '../episodes/chain-party.json';
 import partyTiming from '../episodes/chain-party.timing.json';
 import {ChainBeach} from './chain/Beach';
+import {ChainCircus} from './chain/Circus';
+import circusEp from '../episodes/chain-circus.json';
+import circusTiming from '../episodes/chain-circus.timing.json';
 import {Irredeemable} from './court/Irredeemable';
 import {TimeOfDeath} from './court/TimeOfDeath';
 import todEp from '../episodes/time-of-death.json';
@@ -245,6 +248,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: todEp as StoryEpisode, timing: todTiming as FightTiming}}
       durationInFrames={storyFrames(todEp as StoryEpisode, todTiming as FightTiming)}
+    />
+    <Composition
+      id="ChainCircus"
+      component={ChainCircus}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: circusEp as StoryEpisode, timing: circusTiming as FightTiming}}
+      durationInFrames={storyFrames(circusEp as StoryEpisode, circusTiming as FightTiming)}
     />
     <Composition
       id="ChainBeach"

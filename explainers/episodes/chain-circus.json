@@ -1,0 +1,21 @@
+{
+  "id": "chain-circus",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "title": "Chain reaction: a gorilla lands on this guy, find what starts it (circus, 10 links, ludicrous)",
+  "note": "Back to the 2D engine that made Paint/Fountain/Sandcastle (user 2026-11-28: 2D + more ludicrous chains). Decoy: the clown slams the high-striker bell (loud DING) the instant the rabbit hits the trampoline beside him. Real start: a silent magic trick 0.9 s earlier.",
+  "hot": ["15", "gorilla", "guy", "starts", "late", "back", "balloons", "ramp", "cannonball", "unicycle", "cannon", "barbell", "tightrope", "seesaw", "rabbit", "trampoline", "clown", "nope", "magic", "trick", "ten", "abracadabra"],
+  "lines": [
+    {"text": "In 15 seconds, a gorilla lands on this guy. Find what starts it.", "events": [{"cue": "guy", "kind": "arrow"}, {"cue": "starts", "kind": "go"}]},
+    {"text": "Too late! Let's trace it back.", "pause": 15.0, "events": [{"cue": "late", "kind": "late"}, {"cue": "back", "kind": "rewind"}]},
+    {"text": "The gorilla floated down on balloons, off a ramp.", "pause": 0.25, "events": [{"cue": "balloons", "kind": "l10"}, {"cue": "ramp", "kind": "l9"}]},
+    {"text": "A human cannonball rammed his unicycle up it.", "pause": 0.2, "events": [{"cue": "cannonball", "kind": "l7"}, {"cue": "unicycle", "kind": "l8"}]},
+    {"text": "The cannon fired when a flying barbell hit it.", "pause": 0.2, "events": [{"cue": "cannon", "kind": "l6"}, {"cue": "barbell", "kind": "l5"}]},
+    {"text": "A falling tightrope walker launched it off a seesaw.", "pause": 0.2, "events": [{"cue": "tightrope", "kind": "l3"}, {"cue": "seesaw", "kind": "l4"}]},
+    {"text": "She fell when a rabbit bounced off a trampoline.", "pause": 0.2, "events": [{"cue": "rabbit", "kind": "rab"}, {"cue": "trampoline", "kind": "l2"}]},
+    {"text": "Think the clown started it? Nope.", "pause": 0.3, "events": [{"cue": "clown", "kind": "clown"}, {"cue": "Nope", "kind": "nope"}]},
+    {"text": "The rabbit jumped out of a magic trick.", "pause": 0.25, "events": [{"cue": "jumped", "kind": "jump"}, {"cue": "magic", "kind": "l1"}, {"cue": "trick", "kind": "here"}]},
+    {"text": "One magic trick, ten disasters, while you watched this guy.", "pause": 0.6, "events": [{"cue": "One", "kind": "map"}, {"cue": "ten", "kind": "ten"}]},
+    {"text": "Abracadabra.", "pause": 0.5, "events": [{"cue": "Abracadabra", "kind": "abra"}]}
+  ]
+}
