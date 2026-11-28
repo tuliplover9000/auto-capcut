@@ -45,15 +45,15 @@ const TABLE: P = [222, 674];
 const TRAMP: P = [330, 628];
 const CLOWN: P = [420, 664];
 const STRIKER: P = [470, 652];
-const POLE_L: P = [584, 724];
-const POLE_R: P = [930, 724];
+const POLE_L: P = [584, 782];
+const POLE_R: P = [930, 782];
 const ROPE_Y = POLE_L[1] - ROPE_H * kAt(POLE_L[1]);
 const WALK: P = [740, ROPE_Y];
-const SAW: P = [690, 800];
+const SAW: P = [690, 846];
 const SAW_K = 1.6;
 const SAW_TILT0 = -18;
 const SAW_TILT1 = 18;
-const STRONG: P = [900, 846];
+const STRONG: P = [905, 880];
 const CANNON: P = [930, 960];
 const PLUNGE: P = [990, 972];
 const UNI0: P = [380, 1020];
@@ -63,15 +63,15 @@ const GRAB: P = [185, 1095]; // where the gorilla grabs the balloon bunch
 const BUNCH: P = GRAB;
 const GUY: P = [560, 1232];
 
-const T_TRICK = 0.4;
-const T_TRAMP = 1.3;
-const T_DING = 1.55;
-const T_HEAD = 2.6;
-const T_FALL = 3.3;
-const T_SAW = 3.75;
-const T_PLUNGE = 4.9;
-const T_FIRE = 5.2;
-const T_RAM = 6.4;
+const T_TRICK = 1.0;
+const T_TRAMP = 2.1;
+const T_DING = 2.35;
+const T_HEAD = 3.2;
+const T_FALL = 3.75;
+const T_SAW = 4.15;
+const T_PLUNGE = 5.15;
+const T_FIRE = 5.45;
+const T_RAM = 6.55;
 const T_RAMP = 9.3;
 const T_LAUNCH = 9.7;
 const T_GRAB = 10.9;
@@ -102,17 +102,17 @@ const sawTilt = (w: number) => (w < T_SAW ? SAW_TILT0 : lerp(SAW_TILT0, SAW_TILT
 const rabbitAt = (w: number): {x: number; y: number; hop: number; show: boolean; face: 'happy' | 'shock'; spin: number} => {
   const b = {hop: 0, show: true, face: 'happy' as const, spin: 0};
   if (w < T_TRICK) return {...b, x: HAT_OPEN[0], y: HAT_OPEN[1] + 30, show: false};
-  if (w < 0.7) { const u = (w - T_TRICK) / 0.3; const [x, y] = arc(HAT_OPEN, [HAT_OPEN[0] + 34, HAT_OPEN[1] - 8], u, 60); return {...b, x, y}; }
+  if (w < T_TRICK + 0.4) { const u = (w - T_TRICK) / 0.4; const [x, y] = arc(HAT_OPEN, [HAT_OPEN[0] + 40, HAT_OPEN[1] - 8], u, 90); return {...b, x, y}; }
   if (w < T_TRAMP) {
-    const u = (w - 0.7) / (T_TRAMP - 0.7);
-    const from: P = [HAT_OPEN[0] + 34, TABLE[1] + 6];
+    const u = (w - T_TRICK - 0.4) / (T_TRAMP - T_TRICK - 0.4);
+    const from: P = [HAT_OPEN[0] + 40, TABLE[1] + 6];
     const [x, y] = arc(from, TRAMP_BED, u, 0);
     return {...b, x, y: y - Math.abs(Math.sin(u * Math.PI * 2)) * 40, hop: (u * 2) % 1};
   }
-  if (w < T_HEAD) { const u = (w - T_TRAMP) / (T_HEAD - T_TRAMP); const [x, y] = arc(TRAMP_BED, HEAD_W, u, 110); return {...b, x, y, face: 'shock' as never, spin: u * 360}; }
+  if (w < T_HEAD) { const u = (w - T_TRAMP) / (T_HEAD - T_TRAMP); const [x, y] = arc(TRAMP_BED, HEAD_W, u, 40); return {...b, x, y, face: 'shock' as never, spin: u * 360}; }
   if (w < T_FALL + 0.3) return {...b, x: HEAD_W[0] + Math.sin(w * 20) * 6 * clamp01((w - T_HEAD) / 0.3), y: HEAD_W[1] - 2, face: 'shock' as never};
-  if (w < 4.3) { const u = (w - T_FALL - 0.3) / (4.3 - T_FALL - 0.3); const [x, y] = arc(HEAD_W, [790, 760], u, 40); return {...b, x, y, hop: u}; }
-  return {...b, x: 790, y: 760};
+  if (w < T_FALL + 1.0) { const u = (w - T_FALL - 0.3) / 0.7; const [x, y] = arc(HEAD_W, [800, 800], u, 40); return {...b, x, y, hop: u}; }
+  return {...b, x: 800, y: 800};
 };
 /** tightrope walker: balancing -> rabbit on her head -> wobble -> falls onto the seesaw -> sits there dazed */
 const walkerAt = (w: number): {x: number; y: number; rot: number; tilt: number; pose: Pose} => {
@@ -213,6 +213,7 @@ const Set: React.FC<{w: number}> = ({w}) => (
   <>
     <defs>
       <linearGradient id="circ-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6ec6ff" /><stop offset="1" stopColor="#d4f0ff" /></linearGradient>
+      <filter id="ink-outline" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="16" result="d" /><feFlood floodColor="#1b1b22" /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       <radialGradient id="circ-ring" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stopColor="#f0d49a" /><stop offset="1" stopColor="#d9b06a" /></radialGradient>
     </defs>
     <rect x={-400} y={0} width={W + 800} height={FLOOR + 10} fill="url(#circ-sky)" />
@@ -256,13 +257,13 @@ export const ChainCircus: React.FC<{episode: StoryEpisode; timing: Timing}> = ({
       return blendFrom === undefined || t > t0 + 0.35 ? v : lerp(blendFrom, v, ease((t - t0) / 0.35));
     };
     if (li === 2) return t < T('l9') - 0.2 ? seg(LS[2], W2, 1.0) : seg(T('l9') - 0.2, 9.2, 0.75, W2 + (T('l9') - 0.2 - LS[2]));
-    if (li === 3) return seg(LS[3], 5.55, 0.62, 9.2 + (LS[3] - T('l9') + 0.2) * 0.75);
-    if (li === 4) return seg(LS[4], 4.35, 0.55, 5.55 + (LS[4] - LS[3]) * 0.62);
-    if (li === 5) return seg(LS[5], 3.0, 0.5, 4.35 + (LS[5] - LS[4]) * 0.55);
-    if (li === 6) return seg(LS[6], 0.95, 0.6, 3.0 + (LS[6] - LS[5]) * 0.5);
-    if (li === 7) return t < T('nope') ? seg(LS[7], 1.15, 0.22, 0.95 + (LS[7] - LS[6]) * 0.6) : 1.15 + (T('nope') - LS[7]) * 0.22;
-    if (li === 8) return seg(LS[8], -0.05, 0.42, 1.15 + (T('nope') - LS[7]) * 0.22);
-    if (li === 9) return t < LS[9] + 0.5 ? lerp(-0.05 + (LS[9] - LS[8]) * 0.42, AFTER, ease((t - LS[9]) / 0.5)) : AFTER;
+    if (li === 3) return seg(LS[3], 5.75, 0.62, 9.2 + (LS[3] - T('l9') + 0.2) * 0.75);
+    if (li === 4) return seg(LS[4], 4.6, 0.55, 5.75 + (LS[4] - LS[3]) * 0.62);
+    if (li === 5) return seg(LS[5], 3.45, 0.5, 4.6 + (LS[5] - LS[4]) * 0.55);
+    if (li === 6) return seg(LS[6], 1.75, 0.6, 3.45 + (LS[6] - LS[5]) * 0.5);
+    if (li === 7) return t < T('nope') ? seg(LS[7], 1.95, 0.22, 1.75 + (LS[7] - LS[6]) * 0.6) : 1.95 + (T('nope') - LS[7]) * 0.22;
+    if (li === 8) return seg(LS[8], 0.55, 0.42, 1.95 + (T('nope') - LS[7]) * 0.22);
+    if (li === 9) return t < LS[9] + 0.5 ? lerp(0.55 + (LS[9] - LS[8]) * 0.42, AFTER, ease((t - LS[9]) / 0.5)) : AFTER;
     return AFTER;
   };
   const w = wAt(s);
@@ -308,17 +309,17 @@ export const ChainCircus: React.FC<{episode: StoryEpisode; timing: Timing}> = ({
       <g transform={`translate(${trick ? 30 : 12} ${trick ? -36 : -24}) rotate(${trick ? -10 : 40})`}><rect x={0} y={-1.6} width={20} height={3.2} fill="#1b1b22" /><rect x={16} y={-1.6} width={4} height={3.2} fill="#fff" /></g>
     </g>
   )};
-  const table: Ent = {x: TABLE[0], y: TABLE[1], key: 'table', sc: 1.35, el: <MagicTable wobble={w >= T_TRICK && w < 0.8 ? Math.sin(w * 40) * (0.8 - w) : 0} />};
+  const table: Ent = {x: TABLE[0], y: TABLE[1], key: 'table', sc: 1.35, el: <MagicTable wobble={w >= T_TRICK && w < T_TRICK + 0.6 ? Math.sin(w * 40) * (T_TRICK + 0.6 - w) * 2 : 0} />};
   const rb = rabbitAt(w);
-  const kRb = kAt(Math.max(rb.y, 700)) * 0.15;
+  const kRb = kAt(Math.max(rb.y, 700)) * 0.24;
   const rabbitEl = rb.show ? (
-    <g transform={`translate(${rb.x} ${rb.y}) rotate(${rb.spin}) scale(${kRb}) translate(-200 -380)`}><Rabbit i={0} hop={rb.hop} face={rb.face as never} /></g>
+    <g filter="url(#ink-outline)" transform={`translate(${rb.x} ${rb.y}) rotate(${rb.spin}) scale(${kRb}) translate(-200 -380)`}><Rabbit i={2} hop={rb.hop} face={rb.face as never} /></g>
   ) : null;
-  const trampDip = w >= T_TRAMP - 0.05 && w < T_TRAMP + 0.3 ? Math.sin(clamp01((w - T_TRAMP + 0.05) / 0.35) * Math.PI) : 0;
+  const trampDip = w >= T_TRAMP - 0.08 && w < T_TRAMP + 0.45 ? Math.sin(clamp01((w - T_TRAMP + 0.08) / 0.53) * Math.PI) * 1.6 : 0;
   const tramp: Ent = {x: TRAMP[0], y: TRAMP[1], key: 'tramp', el: <Trampoline dip={trampDip} />};
   // decoy: the clown smashes the high-striker as the rabbit lands next door
-  const swing = w < 0.95 ? -150 + Math.sin(w * 2) * 6 : w < 1.25 ? lerp(-150, 40, ease((w - 0.95) / 0.3)) : w < 2.4 ? 40 : lerp(40, -150, clamp01((w - 2.4) / 0.8));
-  const puck = w < 1.28 ? 0 : w < T_DING ? outQ((w - 1.28) / (T_DING - 1.28)) : w < 2.6 ? 1 - clamp01((w - 2.2) / 0.4) : 0;
+  const swing = w < T_TRAMP - 0.35 ? -150 + Math.sin(w * 2) * 6 : w < T_TRAMP - 0.05 ? lerp(-150, 40, ease((w - T_TRAMP + 0.35) / 0.3)) : w < T_TRAMP + 1.1 ? 40 : lerp(40, -150, clamp01((w - T_TRAMP - 1.1) / 0.8));
+  const puck = w < T_TRAMP - 0.02 ? 0 : w < T_DING ? outQ((w - T_TRAMP + 0.02) / (T_DING - T_TRAMP + 0.02)) : w < T_DING + 1.0 ? 1 - clamp01((w - T_DING - 0.6) / 0.4) : 0;
   const clown: Ent = {x: CLOWN[0], y: CLOWN[1], key: 'clown', el: (
     <g>
       <Person L={LOOK_CLOWN} p={{facing: 'side', reach: 0.6, mouthO: w > T_DING && w < 2.8, bob: Math.sin(w * 3) * 0.8}} />
@@ -577,7 +578,7 @@ export const ChainCircus: React.FC<{episode: StoryEpisode; timing: Timing}> = ({
             {bunchEl}
             {ents.map((e) => <g key={e.key} transform={`translate(${e.x} ${e.y}) scale(${kAt(e.y) * (e.sc ?? 1)})`}>{e.el}</g>)}
             {/* flying things over everyone */}
-            <g transform={`translate(${TABLE[0]} ${HAT_OPEN[1] - 10}) scale(${kT})`}><Sparkle k={w >= T_TRICK - 0.05 && w < T_TRICK + 0.7 ? (w - T_TRICK + 0.05) / 0.75 : gag >= 0 && gag < 0.75 ? gag / 0.75 : 0} /></g>
+            <g transform={`translate(${TABLE[0]} ${HAT_OPEN[1] - 10}) scale(${kT * 1.9})`}><Sparkle k={w >= T_TRICK - 0.05 && w < T_TRICK + 1.0 ? (w - T_TRICK + 0.05) / 1.05 : gag >= 0 && gag < 0.75 ? gag / 0.75 : 0} /></g>
             {rabbitEl}
             {gagRabbit}
             <g transform={`translate(${bb.x} ${bb.y}) scale(${kAt(Math.max(bb.y, 860))})`}><Barbell spin={bb.spin} /></g>
@@ -614,17 +615,17 @@ export const ChainCircus: React.FC<{episode: StoryEpisode; timing: Timing}> = ({
       <Audio src={staticFile(`music/${ep.id}.wav`)} volume={0.5} />
       {timing.lines.map((ln, i) => <Sequence key={i} from={Math.round(plan.lineStarts[i] * FPS)}><Audio src={staticFile(ln.file)} /></Sequence>)}
       {ticks.map((t, k) => (
-        <Sequence key={`t${k}`} from={Math.round(t * FPS)} durationInFrames={20}><Audio src={staticFile('sfx/tick.wav')} volume={k >= SEARCH - 3 ? 0.8 : 0.35} /></Sequence>
+        <Sequence key={`t${k}`} from={Math.round(t * FPS)} durationInFrames={20}><Audio src={staticFile('sfx/tick.wav')} volume={k >= SEARCH - 3 ? 0.55 : 0.35} /></Sequence>
       ))}
       {([
         // the decoy gets the noise; the magic trick is silent
-        [tGo + 1.25, 'sfx/punch.wav', 0.6], [tGo + T_DING, 'sfx/bell.wav', 0.7],
-        [tGo + T_FIRE, 'sfx/boom.wav', 0.55],
-        [landT, 'sfx/slam.wav', 0.9], [landT + 0.05, 'sfx/boom.wav', 0.5],
-        [tLate, 'sfx/fail.wav', 0.6], [tRw, 'sfx/scratch.wav', 0.6], [tRw + 0.1, 'sfx/whoosh.wav', 0.6],
+        [tGo + T_TRAMP - 0.05, 'sfx/punch.wav', 0.6], [tGo + T_DING, 'sfx/bell.wav', 0.7],
+        [tGo + T_FIRE, 'sfx/boom.wav', 0.4],
+        [landT, 'sfx/slam.wav', 0.5], [landT + 0.05, 'sfx/boom.wav', 0.3],
+        [tLate, 'sfx/fail.wav', 0.4], [tRw, 'sfx/scratch.wav', 0.4], [tRw + 0.1, 'sfx/whoosh.wav', 0.35],
         ...LINKS.map(([, k], i) => [T(k), 'sfx/ding.wav', 0.42 + i * 0.015] as [number, string, number]),
-        [tNope, 'sfx/fail.wav', 0.55], [T('here'), 'sfx/whoosh.wav', 0.5], [T('map'), 'sfx/whoosh.wav', 0.5],
-        [T('ten'), 'sfx/slam.wav', 0.8], [T('abra'), 'sfx/shine.wav', 0.6], [T('abra') + 0.25, 'sfx/pop.wav', 0.5],
+        [tNope, 'sfx/fail.wav', 0.4], [T('here'), 'sfx/whoosh.wav', 0.5], [T('map'), 'sfx/whoosh.wav', 0.5],
+        [T('ten'), 'sfx/slam.wav', 0.5], [T('abra'), 'sfx/shine.wav', 0.6], [T('abra') + 0.25, 'sfx/pop.wav', 0.5],
       ] as Array<[number, string, number]>).map(([t, f, v], i) => (
         <Sequence key={`f${i}`} from={Math.max(0, Math.round(t * FPS))} durationInFrames={90}><Audio src={staticFile(f)} volume={v} /></Sequence>
       ))}

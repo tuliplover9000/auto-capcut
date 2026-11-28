@@ -14,7 +14,7 @@ export const MagicTable: React.FC<{hat?: boolean; wobble?: number}> = ({hat = tr
     <path d="M -22 -30 L 22 -30 L 18 -38 L -18 -38 Z" fill="#7a2a5a" />
     <path d="M -22 -30 L 22 -30 L 20 -22 L -20 -22 Z" fill="#ffd23f" />
     {hat ? (
-      <g transform={`rotate(${wobble * 8} 0 -38)`}>
+      <g transform={`translate(0 ${-Math.abs(wobble) * 9}) rotate(${wobble * 8} 0 -38)`}>
         <ellipse cx={0} cy={-39} rx={15} ry={3.6} fill={INK} />
         <rect x={-10} y={-58} width={20} height={19} fill={INK} />
         <rect x={-10} y={-44} width={20} height={4} fill="#d6293a" />
