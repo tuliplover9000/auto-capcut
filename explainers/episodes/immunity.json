@@ -1,0 +1,206 @@
+{
+  "id": "immunity",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "title": "Diplomatic immunity: how far does it go? (rule ladder, pick yes or no)",
+  "note": "RULE LADDER experiment (user 2026-11-29: 'make videos like this' re a 3.4M seal-of-confession repost). Labelled format experiment per RULEBOOK F1/M2: same 2D look + Andrew voice as the chain reactions, ONE new variable = format. Decoy: three NOs train the viewer to expect 'he's untouchable', the last answer is YES. Facts: Vienna Convention on Diplomatic Relations 1961 Art. 29 (no arrest), 31 (criminal immunity), 37(1) (household family), 30(1) (residence inviolable), 27(3) (bag not opened), 32 (sending state may waive). 1997: Georgia waived its deputy chief of mission's immunity after a fatal crash in Washington DC; he pleaded guilty and served prison time in the US before a transfer home in 2000.",
+  "hot": [
+    "diplomat",
+    "bank",
+    "arrest",
+    "immunity",
+    "yes",
+    "no",
+    "son",
+    "family",
+    "house",
+    "embassy",
+    "bag",
+    "open",
+    "nobody",
+    "anyone",
+    "stop",
+    "cancel",
+    "1997",
+    "prison"
+  ],
+  "lines": [
+    {
+      "text": "A diplomat can rob a bank, and police can't arrest him.",
+      "scene": "bank",
+      "chapter": "",
+      "note": "",
+      "events": [
+        {
+          "cue": "rob",
+          "kind": "rob"
+        },
+        {
+          "cue": "arrest",
+          "kind": "bounce"
+        }
+      ]
+    },
+    {
+      "text": "It's diplomatic immunity. Pick: yes or no.",
+      "scene": "bank",
+      "chapter": "",
+      "note": "",
+      "events": [
+        {
+          "cue": "immunity",
+          "kind": "title"
+        },
+        {
+          "cue": "Pick",
+          "kind": "pick"
+        }
+      ]
+    },
+    {
+      "text": "His teenage son drove the getaway car. Can police arrest the son?",
+      "scene": "car",
+      "chapter": "1",
+      "note": "",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "son",
+          "kind": "son"
+        },
+        {
+          "cue": "arrest",
+          "kind": "q1"
+        }
+      ]
+    },
+    {
+      "text": "No. His whole family is covered.",
+      "scene": "car",
+      "chapter": "1",
+      "note": "If they live with him",
+      "pause": 1.7,
+      "events": [
+        {
+          "cue": "No",
+          "kind": "a1"
+        },
+        {
+          "cue": "family",
+          "kind": "family"
+        }
+      ]
+    },
+    {
+      "text": "Fine. Can police search his house for the money?",
+      "scene": "house",
+      "chapter": "2",
+      "note": "",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "house",
+          "kind": "house"
+        },
+        {
+          "cue": "search",
+          "kind": "q2"
+        }
+      ]
+    },
+    {
+      "text": "No. His home is protected like an embassy.",
+      "scene": "house",
+      "chapter": "2",
+      "note": "",
+      "pause": 1.7,
+      "events": [
+        {
+          "cue": "No",
+          "kind": "a2"
+        },
+        {
+          "cue": "embassy",
+          "kind": "embassy"
+        }
+      ]
+    },
+    {
+      "text": "So he mails the cash home in a diplomatic bag. Can customs open it?",
+      "scene": "airport",
+      "chapter": "3",
+      "note": "",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "bag",
+          "kind": "bag"
+        },
+        {
+          "cue": "open",
+          "kind": "q3"
+        }
+      ]
+    },
+    {
+      "text": "No. Nobody can open a diplomatic bag.",
+      "scene": "airport",
+      "chapter": "3",
+      "note": "",
+      "pause": 1.7,
+      "events": [
+        {
+          "cue": "No",
+          "kind": "a3"
+        }
+      ]
+    },
+    {
+      "text": "So can anyone stop him?",
+      "scene": "throne",
+      "chapter": "4",
+      "note": "",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "anyone",
+          "kind": "q4"
+        }
+      ]
+    },
+    {
+      "text": "Yes! His own country can cancel his immunity. Then he gets arrested.",
+      "scene": "arrest",
+      "chapter": "4",
+      "note": "",
+      "pause": 1.7,
+      "events": [
+        {
+          "cue": "Yes",
+          "kind": "a4"
+        },
+        {
+          "cue": "cancel",
+          "kind": "cancel"
+        },
+        {
+          "cue": "arrested",
+          "kind": "cuff"
+        }
+      ]
+    },
+    {
+      "text": "In 1997, one country did exactly that. Its diplomat went to a US prison.",
+      "scene": "prison",
+      "chapter": "",
+      "note": "The country of Georgia · 1997",
+      "pause": 0.0,
+      "events": [
+        {
+          "cue": "prison",
+          "kind": "prison"
+        }
+      ]
+    }
+  ]
+}

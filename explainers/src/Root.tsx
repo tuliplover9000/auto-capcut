@@ -26,6 +26,7 @@ import {Odds} from './odds/Odds';
 import {LiftArtSheet} from './lift/Sheet';
 import {HordeArtSheet} from './horde/Sheet';
 import {StoryArtSheet} from './story/Sheet';
+import {LadderArtSheet} from './ladder/Sheet';
 import {WhatIfArtSheet} from './whatif/Sheet';
 import {Story} from './story/Story';
 import {totalFrames as storyFrames, StoryEpisode} from './story/timeline';
@@ -50,6 +51,9 @@ import {ChainBeach} from './chain/Beach';
 import {ChainCircus} from './chain/Circus';
 import circusEp from '../episodes/chain-circus.json';
 import circusTiming from '../episodes/chain-circus.timing.json';
+import {Immunity} from './ladder/Immunity';
+import immunityEp from '../episodes/immunity.json';
+import immunityTiming from '../episodes/immunity.timing.json';
 import {Irredeemable} from './court/Irredeemable';
 import {TimeOfDeath} from './court/TimeOfDeath';
 import todEp from '../episodes/time-of-death.json';
@@ -154,6 +158,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HordeArtSheet" component={HordeArtSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="WhatIfArtSheet" component={WhatIfArtSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="StoryArtSheet" component={StoryArtSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="LadderArtSheet" component={LadderArtSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="WindArtSheet" component={WindArtSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition
       id="Fight"
@@ -257,6 +262,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: circusEp as StoryEpisode, timing: circusTiming as FightTiming}}
       durationInFrames={storyFrames(circusEp as StoryEpisode, circusTiming as FightTiming)}
+    />
+    <Composition
+      id="Immunity"
+      component={Immunity}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: immunityEp as StoryEpisode, timing: immunityTiming as FightTiming}}
+      durationInFrames={storyFrames(immunityEp as StoryEpisode, immunityTiming as FightTiming)}
     />
     <Composition
       id="ChainBeach"

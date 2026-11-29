@@ -47,6 +47,7 @@ def main() -> int:
     ap.add_argument("--tail", type=float, default=1.2)
     ap.add_argument("--bpm", type=float, default=100)
     ap.add_argument("--lift", action="append", default=[], help="word that gets a soft riser + crash (first match)")
+    ap.add_argument("--plan", action="store_true", help="per-line episode: take absolute word times from <id>.plan.json (story-plan.ts), lead ignored")
     ap.add_argument("--key", default="mystery", choices=["mystery", "warm"], help="mystery = Am-F-C-G, warm = C-G-Am-F (heartwarming stories)")
     a = ap.parse_args()
     global CHORDS, ROOTS
@@ -63,6 +64,9 @@ def main() -> int:
         for w in ln["words"]:
             words.append({"text": w["text"], "start": base + w["start"], "end": base + w["end"]})
         t0 = base + ln["duration"]
+    if a.plan:  # per-line episodes: the plan already has absolute starts (pauses + gaps included)
+        pw = json.load(open(a.episode.replace(".json", ".plan.json"), encoding="utf-8"))["words"]
+        words = [{"text": w["text"], "start": q["start"], "end": q["end"]} for w, q in zip(words, pw)]
     end = words[-1]["end"] + a.tail
     n = int(end * SR)
     norm = lambda s: "".join(ch for ch in s.lower() if ch.isalnum())  # noqa: E731
