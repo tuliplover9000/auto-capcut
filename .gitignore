@@ -61,3 +61,8 @@ my_sfx/*
 explainers/node_modules/
 explainers/out/
 explainers/public/sfx/
+
+# autopost runtime
+explainers/posting/autopost.log
+explainers/posting/.autopost.lock
+explainers/posting/autopost.tmp
