@@ -57,7 +57,8 @@ IG_TOKEN = SECRET / "instagram.json"
 YT_CLIENT = Path.home() / "storyshorts" / "yt_uploader" / "client_secret.json"
 YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
              "https://www.googleapis.com/auth/youtube.readonly"]
-IG_GRAPH = "https://graph.instagram.com/v23.0"
+YT_CHANNEL = "UCO6sT1v4YcwjGcxfAwAhkag"   # tuliptalks (@tuliptalks9000); uploads refuse any other channel
+IG_GRAPH ="https://graph.instagram.com/v23.0"
 TASK_NAME = "ExplainerAutopost"
 DEFAULT_SLOTS = [15, 23]          # UTC hours = 10:00 / 18:00 US Eastern (winter)
 YT_AHEAD = timedelta(days=7)
@@ -165,6 +166,10 @@ def yt_auth() -> None:
     SECRET.mkdir(parents=True, exist_ok=True)
     YT_TOKEN.write_text(creds.to_json(), encoding="utf-8")
     ch = yt_service().channels().list(part="snippet", mine=True).execute()["items"][0]
+    if ch["id"] != YT_CHANNEL:
+        YT_TOKEN.unlink(missing_ok=True)
+        sys.exit(f"WRONG CHANNEL: you picked '{ch['snippet']['title']}' ({ch['id']}). "
+                 f"Nothing was saved. Run again and pick tuliptalks ({YT_CHANNEL}).")
     meta = read_secret(SECRET / "youtube_channel.json") or {}
     meta.update({"id": ch["id"], "title": ch["snippet"]["title"]})
     write_secret(SECRET / "youtube_channel.json", meta)
@@ -187,11 +192,9 @@ def yt_upload(it: dict, publish_at: datetime | None, dry: bool) -> str:
         log(f"[dry] YouTube upload {Path(it['file']).name} publishAt={body['status'].get('publishAt')}")
         return "DRY"
     yt = yt_service()
-    expect = (read_secret(SECRET / "youtube_channel.json") or {}).get("id")
-    if expect:
-        mine = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
-        if mine != expect:
-            raise RuntimeError(f"token is for channel {mine}, expected {expect}; re-run auth")
+    mine = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    if mine != YT_CHANNEL:
+        raise RuntimeError(f"auth: token is for channel {mine}, not tuliptalks {YT_CHANNEL}; re-run auth")
     media = MediaFileUpload(it["file"], mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
