@@ -142,6 +142,62 @@ def next_slot(q: dict, after: datetime) -> datetime:
     raise RuntimeError("no free slot")
 
 
+# ---------------------------------------------------------------- phone alerts
+NOTIFY = SECRET / "notify.json"   # {"topic": "<random>"} -> ntfy.sh push to the phone app
+
+
+def notify(title: str, msg: str, click: str | None = None, tags: str = "", priority: int = 3) -> None:
+    c = read_secret(NOTIFY)
+    if not c:
+        return
+    body = {"topic": c["topic"], "title": title, "message": msg, "priority": priority}
+    if click:
+        body["click"] = click
+    if tags:
+        body["tags"] = tags.split(",")
+    try:
+        requests.post("https://ntfy.sh/", json=body, timeout=15)
+    except requests.RequestException as e:
+        log(f"notify failed: {e}")
+
+
+def alert_once(q: dict, key: str, title: str, msg: str, hours: int = 12) -> None:
+    """Problem alerts, at most once per `hours` per kind of problem."""
+    seen = q.setdefault("alerts", {})
+    if time.time() - seen.get(key, 0) > hours * 3600:
+        notify(title, msg, tags="warning", priority=4)
+        seen[key] = time.time()
+        save(q)
+
+
+def yt_announce_live(q: dict) -> None:
+    """Tell the phone when a scheduled YouTube video has actually gone public."""
+    due = [it for it in q["items"] if it.get("youtube", {}).get("status") == "posted"
+           and not it["youtube"].get("notified") and parse_iso(it["youtube"]["publishAt"]) <= now()]
+    if not due or not NOTIFY.exists():
+        return
+    ids = [it["youtube"]["id"] for it in due][:50]
+    st = {v["id"]: v["status"]["privacyStatus"]
+          for v in yt_service().videos().list(part="status", id=",".join(ids)).execute()["items"]}
+    for it in due:
+        y = it["youtube"]
+        if st.get(y["id"]) == "public":
+            notify("Live on YouTube", it["title"].replace(" #shorts", ""), click=y["url"], tags="tv")
+            y["notified"] = iso(now())
+            save(q)
+            log(f"notified live: {Path(it['file']).name}")
+
+
+def cmd_notify(a) -> None:
+    if a.action == "setup":
+        c = read_secret(NOTIFY) or {"topic": "explainers-" + secrets.token_hex(8)}
+        write_secret(NOTIFY, c)
+        print(f"ntfy topic: {c['topic']}\nIn the ntfy phone app: + -> Subscribe to topic -> paste it (server ntfy.sh).")
+    else:
+        notify("Autopost test", "Phone alerts are working.", tags="white_check_mark")
+        print("sent")
+
+
 # ---------------------------------------------------------------- YouTube
 def yt_service():
     from google.auth.transport.requests import Request
@@ -462,6 +518,13 @@ def _run(dry: bool) -> None:
         return
     t = now()
     yt_blocked = False
+    try:
+        yt_announce_live(q)
+    except Exception as e:  # noqa: BLE001
+        log(f"live check failed: {e}")
+        if "invalid_grant" in str(e) or "not signed in" in str(e):
+            alert_once(q, "yt-auth", "YouTube sign-in expired",
+                       "Uploads are stopped. Run: python scripts/autopost.py auth youtube")
     for it in sorted(q["items"], key=lambda i: i["slot"]):
         slot = parse_iso(it["slot"])
         name = Path(it["file"]).name
@@ -485,6 +548,7 @@ def _run(dry: bool) -> None:
                     y["status"] = "failed"
                 save(q)
                 log(f"YouTube ERROR {name}: {e}")
+                alert_once(q, "yt-err", "YouTube upload failed", f"{name}: {str(e)[:150]}")
                 if "auth" in str(e).lower() or "invalid_grant" in str(e):
                     yt_blocked = True
         g = it.get("instagram")
@@ -497,6 +561,7 @@ def _run(dry: bool) -> None:
                     g.update(status="posted", id=mid, at=iso(now()))
                     save(q)
                 log(f"Instagram OK  {name}  {mid}")
+                notify("Live on Instagram", it["title"].replace(" #shorts", ""), tags="camera")
             except Exception as e:  # noqa: BLE001
                 g["error"] = str(e)[:300]
                 g["tries"] = g.get("tries", 0) + 1
@@ -504,6 +569,7 @@ def _run(dry: bool) -> None:
                     g["status"] = "failed"
                 save(q)
                 log(f"Instagram ERROR {name}: {e}")
+                alert_once(q, "ig-err", "Instagram post failed", f"{name}: {str(e)[:150]}")
             break  # at most one Reel per run, so a late backlog trickles out hourly
 
 
@@ -566,11 +632,12 @@ def main() -> None:
     p = sp.add_parser("drop"); p.add_argument("n", type=int)
     sp.add_parser("pause"); sp.add_parser("resume")
     sp.add_parser("install"); sp.add_parser("uninstall")
+    p = sp.add_parser("notify"); p.add_argument("action", choices=["setup", "test"])
     a = ap.parse_args()
     {"add": cmd_add, "list": cmd_list, "run": cmd_run, "check": cmd_check, "drop": cmd_drop,
      "auth": lambda a: yt_auth() if a.platform == "youtube" else ig_auth(),
      "pause": lambda a: cmd_pause(a, True), "resume": lambda a: cmd_pause(a, False),
-     "install": cmd_install, "uninstall": cmd_uninstall}[a.cmd](a)
+     "install": cmd_install, "uninstall": cmd_uninstall, "notify": cmd_notify}[a.cmd](a)
 
 
 if __name__ == "__main__":

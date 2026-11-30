@@ -58,3 +58,14 @@ The YouTube OAuth client is reused from `~/storyshorts/yt_uploader/client_secret
 
 - **YouTube:** an unverified project gets about 6–9 uploads a day. The script stops and resumes on the next run.
 - **Instagram:** 100 API posts per 24 h.
+
+## Phone alerts (ntfy)
+
+`python scripts/autopost.py notify setup` creates a private topic, stored in `~/.autopost/notify.json`.
+
+In the free **ntfy** phone app, subscribe to that topic on the server ntfy.sh. You get:
+- "Live on YouTube" with a link, at most about 1 h after each video goes public (the hourly run checks it).
+- "Live on Instagram" for each Reel.
+- A warning if an upload fails or the YouTube sign-in expires (each kind at most once every 12 h).
+
+`notify test` sends a test message.
