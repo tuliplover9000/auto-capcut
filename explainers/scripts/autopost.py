@@ -554,6 +554,9 @@ def _run(dry: bool) -> None:
                 alert_once(q, "yt-err", "YouTube upload failed", f"{name}: {str(e)[:150]}")
                 if "auth" in str(e).lower() or "invalid_grant" in str(e):
                     yt_blocked = True
+        if y and y["status"] == "queued" and slot - t < timedelta(hours=12):
+            alert_once(q, "yt-late", "YouTube upload running late",
+                       f"{name} is due {slot.astimezone().strftime('%a %H:%M')} but isn't uploaded yet")
         g = it.get("instagram")
         if g and g["status"] == "queued" and parse_iso(g.get("slot", it["slot"])) <= t:
             if not IG_TOKEN.exists():
