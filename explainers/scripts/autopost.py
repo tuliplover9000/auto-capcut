@@ -517,7 +517,8 @@ def _run(dry: bool) -> None:
         print("paused")
         return
     t = now()
-    yt_blocked = False
+    # after a daily-limit hit, don't hammer the API every hour
+    yt_blocked = "yt_retry_after" in q and parse_iso(q["yt_retry_after"]) > t
     try:
         yt_announce_live(q)
     except Exception as e:  # noqa: BLE001
@@ -539,7 +540,9 @@ def _run(dry: bool) -> None:
                     save(q)
                 log(f"YouTube OK  {name}  {vid}  publishes {iso(pub) if pub else 'now'}")
             except LimitHit as e:
-                log(f"YouTube paused: {e}")
+                log(f"YouTube paused: {e}; next try in 6 h")
+                q["yt_retry_after"] = iso(t + timedelta(hours=6))
+                save(q)
                 yt_blocked = True
             except Exception as e:  # noqa: BLE001
                 y["error"] = str(e)[:300]
