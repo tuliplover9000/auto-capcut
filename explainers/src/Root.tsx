@@ -51,6 +51,9 @@ import {ChainBeach} from './chain/Beach';
 import {ChainCircus} from './chain/Circus';
 import circusEp from '../episodes/chain-circus.json';
 import circusTiming from '../episodes/chain-circus.timing.json';
+import {VolcanoCabin} from './upgrade/Volcano';
+import volcanoEp from '../episodes/volcano-cabin.json';
+import volcanoTiming from '../episodes/volcano-cabin.timing.json';
 import {Immunity} from './ladder/Immunity';
 import immunityEp from '../episodes/immunity.json';
 import immunityTiming from '../episodes/immunity.timing.json';
@@ -262,6 +265,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: circusEp as StoryEpisode, timing: circusTiming as FightTiming}}
       durationInFrames={storyFrames(circusEp as StoryEpisode, circusTiming as FightTiming)}
+    />
+    <Composition
+      id="VolcanoCabin"
+      component={VolcanoCabin}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: volcanoEp as StoryEpisode, timing: volcanoTiming as FightTiming}}
+      durationInFrames={storyFrames(volcanoEp as StoryEpisode, volcanoTiming as FightTiming)}
     />
     <Composition
       id="Immunity"
