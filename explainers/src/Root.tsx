@@ -52,6 +52,7 @@ import {ChainCircus} from './chain/Circus';
 import circusEp from '../episodes/chain-circus.json';
 import circusTiming from '../episodes/chain-circus.timing.json';
 import {VolcanoCabin} from './upgrade/Volcano';
+import {FindRounds, REVEAL_END, ROUNDS_END} from './rounds/Rounds';
 import volcanoEp from '../episodes/volcano-cabin.json';
 import volcanoTiming from '../episodes/volcano-cabin.timing.json';
 import {Immunity} from './ladder/Immunity';
@@ -265,6 +266,24 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: circusEp as StoryEpisode, timing: circusTiming as FightTiming}}
       durationInFrames={storyFrames(circusEp as StoryEpisode, circusTiming as FightTiming)}
+    />
+    <Composition
+      id="FindRounds"
+      component={FindRounds}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{reveal: false}}
+      durationInFrames={Math.ceil(ROUNDS_END * 30)}
+    />
+    <Composition
+      id="FindRoundsReveal"
+      component={FindRounds}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{reveal: true}}
+      durationInFrames={Math.ceil(REVEAL_END * 30)}
     />
     <Composition
       id="VolcanoCabin"
