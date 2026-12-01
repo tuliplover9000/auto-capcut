@@ -1,6 +1,6 @@
 """Unattended poster for the faceless-explainer channel: YouTube Shorts + Instagram Reels.
 
-Every queued video gets a time slot (default 2 a day). `run` is idempotent and is
+Every queued video gets the earliest free time slot (slots_utc in the queue file; 3 a day). `run` is idempotent and is
 meant to be called every hour by Windows Task Scheduler (see `install`):
   * YouTube  - uploaded up to 7 days ahead as PRIVATE with publishAt = slot, so
                YouTube itself publishes it on time (works even if this PC is off).
@@ -60,7 +60,7 @@ YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
 YT_CHANNEL = "UCO6sT1v4YcwjGcxfAwAhkag"   # tuliptalks (@tuliptalks9000); uploads refuse any other channel
 IG_GRAPH ="https://graph.instagram.com/v23.0"
 TASK_NAME = "ExplainerAutopost"
-DEFAULT_SLOTS = [15, 23]          # UTC hours = 10:00 / 18:00 US Eastern (winter)
+DEFAULT_SLOTS = [19, 23, 2]       # UTC hours = 11:00 / 15:00 / 18:00 US Pacific (winter)
 YT_AHEAD = timedelta(days=7)
 UTC = timezone.utc
 
@@ -455,7 +455,9 @@ def ig_publish(it: dict, dry: bool) -> str:
 def cmd_add(a) -> None:
     q = load()
     plats = [a.only] if a.only else ["youtube", "instagram"]
-    after = max([now() + timedelta(hours=2)] + [parse_iso(i["slot"]) for i in q["items"]])
+    # fill the earliest free slot (gaps left by a new slot hour or a dropped item) instead
+    # of always appending after the last queued video
+    after = now() + timedelta(hours=2)
     for f in a.files:
         p = Path(f).resolve()
         if not p.exists():

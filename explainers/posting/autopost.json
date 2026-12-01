@@ -1,7 +1,8 @@
 {
   "slots_utc": [
     2,
-    19
+    19,
+    23
   ],
   "paused": false,
   "items": [
@@ -68,7 +69,8 @@
         "status": "posted",
         "id": "p0TC275cHKc",
         "url": "https://youtube.com/shorts/p0TC275cHKc",
-        "publishAt": "2026-12-01T19:00:00Z"
+        "publishAt": "2026-12-01T19:00:00Z",
+        "notified": "2026-12-01T19:05:03Z"
       },
       "instagram": {
         "status": "queued"
@@ -177,7 +179,10 @@
       "slot": "2026-12-05T02:00:00Z",
       "added": "2026-11-29T23:32:05Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "_N-k9zCGhVk",
+        "url": "https://youtube.com/shorts/_N-k9zCGhVk",
+        "publishAt": "2026-12-05T02:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -190,7 +195,10 @@
       "slot": "2026-12-05T19:00:00Z",
       "added": "2026-11-29T23:32:05Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "4HexJ0Rt-vc",
+        "url": "https://youtube.com/shorts/4HexJ0Rt-vc",
+        "publishAt": "2026-12-05T19:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -203,7 +211,10 @@
       "slot": "2026-12-06T02:00:00Z",
       "added": "2026-11-29T23:32:05Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "tz0_IisDga8",
+        "url": "https://youtube.com/shorts/tz0_IisDga8",
+        "publishAt": "2026-12-06T02:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -216,7 +227,10 @@
       "slot": "2026-12-06T19:00:00Z",
       "added": "2026-11-29T23:32:05Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "9Zpcyj0WDK4",
+        "url": "https://youtube.com/shorts/9Zpcyj0WDK4",
+        "publishAt": "2026-12-06T19:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -229,6 +243,152 @@
       "slot": "2026-12-07T02:00:00Z",
       "added": "2026-12-01T04:57:42Z",
       "youtube": {
+        "status": "queued",
+        "replaced": "oy-gsaZotYw (slow first cut; owner must unschedule/delete in Studio)"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\16 Chain Reaction - Birthday Cake HARD MODE.mp4",
+      "title": "Chain Reaction HARD MODE: Can You Find What Starts It? #shorts",
+      "caption": "In 15 seconds this birthday cake gets destroyed. 10 things go wrong first. Can you find what starts it? Hard mode: don't trust your ears 👀\nDid you find it before the replay?\n#chainreaction #hardmode #observationtest #puzzle #brainteaser #spotit #eyetest",
+      "slot": "2026-12-02T23:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "posted",
+        "id": "BaaCfUG3buI",
+        "url": "https://youtube.com/shorts/BaaCfUG3buI",
+        "publishAt": "2026-12-02T23:00:00Z"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\08 Horde - 100 men vs 1 gorilla.mp4",
+      "title": "100 Men vs 1 Gorilla: Who Actually Wins? #shorts",
+      "caption": "The internet has argued about this for months 🦍 100 men vs one silverback.\n#gorilla #100menvs1gorilla #whowins #animation #animals",
+      "slot": "2026-12-03T23:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "posted",
+        "id": "b7kjbpoLeIw",
+        "url": "https://youtube.com/shorts/b7kjbpoLeIw",
+        "publishAt": "2026-12-03T23:00:00Z"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\09 Horde - Napoleon vs 3000 rabbits.mp4",
+      "title": "Napoleon vs 3,000 Rabbits (This Actually Happened) #shorts",
+      "caption": "1807: Napoleon's celebration rabbit hunt goes very wrong 🐇 The rabbits charge.\n#napoleon #history #rabbits #animation #funfacts",
+      "slot": "2026-12-04T23:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "posted",
+        "id": "__608onwcCY",
+        "url": "https://youtube.com/shorts/__608onwcCY",
+        "publishAt": "2026-12-04T23:00:00Z"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\07 Lift - How many balloons to lift a person.mp4",
+      "title": "How Many Balloons Does It Take to Lift a Person? #shorts",
+      "caption": "One party balloon lifts about 10 grams 🎈 So how many for a cat, you, a car, a blue whale... and the Titanic?\n#balloons #science #physics #animation #funfacts",
+      "slot": "2026-12-05T23:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "posted",
+        "id": "He1Fy38s2BQ",
+        "url": "https://youtube.com/shorts/He1Fy38s2BQ",
+        "publishAt": "2026-12-05T23:00:00Z"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\10 Story - Wojtek the soldier bear.mp4",
+      "title": "The Bear Who Became a Soldier in World War 2 #shorts",
+      "caption": "Private Wojtek: a bear with his own paybook, rank and serial number 🐻 He carried artillery shells at Monte Cassino.\n#wojtek #ww2 #history #animation #bear",
+      "slot": "2026-12-06T23:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "posted",
+        "id": "HhoBWW-Vjf0",
+        "url": "https://youtube.com/shorts/HhoBWW-Vjf0",
+        "publishAt": "2026-12-06T23:00:00Z"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\06 Odds - Fortnite pirate token vs real life.mp4",
+      "title": "Is the Fortnite Pirate Token Rarer Than Getting Struck by Lightning? #shorts",
+      "caption": "Fortnite pirate token odds vs real life: shiny Pokémon, hole-in-one, royal flush, lightning, Powerball 🎲\n#fortnite #odds #probability #animation #gaming",
+      "slot": "2026-12-07T19:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\11 What If - Dinosaurs never went extinct.mp4",
+      "title": "What If the Asteroid Missed and Dinosaurs Never Went Extinct? #shorts",
+      "caption": "What if the asteroid had missed? 🦖☄️ A world where dinosaurs never went extinct.\n#dinosaurs #whatif #science #animation #history",
+      "slot": "2026-12-07T23:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\03 Wind Test - what survives the strongest wind.mp4",
+      "title": "What Survives the Strongest Wind Ever Recorded? #shorts",
+      "caption": "A dandelion, a person, a tree, a car, a house... then the strongest wind ever measured 🌪️ Which one is still standing?\n#wind #tornado #science #animation #wouldyousurvive",
+      "slot": "2026-12-08T02:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\05 Fight - Jensen Huang vs Thomas Edison.mp4",
+      "title": "Jensen Huang vs Thomas Edison: Who Wins? #shorts",
+      "caption": "150 years apart, one fight ⚡ The GPU guy vs the light bulb guy.\n#nvidia #edison #whowins #animation #funfacts",
+      "slot": "2026-12-08T19:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\04 Fight - Tulip vs Sunflower.mp4",
+      "title": "Tulip vs Sunflower: Who Wins? #shorts",
+      "caption": "Tulip vs sunflower, a fight to the death 🌷🌻 Nobody saw the winner coming.\n#tulip #sunflower #whowins #animation #funfacts",
+      "slot": "2026-12-08T23:00:00Z",
+      "added": "2026-12-01T21:32:41Z",
+      "youtube": {
         "status": "queued"
       },
       "instagram": {
@@ -236,5 +396,5 @@
       }
     }
   ],
-  "yt_retry_after": "2026-12-01T06:05:01Z"
+  "yt_retry_after": "2026-12-02T03:32:51Z"
 }
