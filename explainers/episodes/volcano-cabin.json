@@ -1,43 +1,293 @@
 {
-  "id": "volcano-cabin",
-  "voice": "en-US-AndrewNeural",
-  "rate": "+0%",
-  "title": "Upgrade Ladder 1: a cabin vs a volcano (But... so you... format, NO MUSIC)",
-  "hot": ["volcano", "ash", "steep", "lava", "wall", "iceland", "bombs", "concrete", "japan", "gas", "filter", "cloud", "1902", "dig", "rock", "safe"],
-  "lines": [
-    {"text": "Build a cabin next to a volcano, and the view is amazing.", "rate": "+6%", "scene": "v", "chapter": "", "note": "",
-      "events": [{"cue": "cabin", "kind": "cabin"}, {"cue": "volcano", "kind": "volcano"}, {"cue": "amazing", "kind": "view"}]},
-    {"text": "But one rumble later, ash starts falling.", "scene": "v", "chapter": "", "note": "", "pause": 0.2,
-      "events": [{"cue": "rumble", "kind": "rumble"}, {"cue": "ash", "kind": "ash"}]},
-    {"text": "Wet ash is twice as heavy, and it crushes your flat roof.", "scene": "v", "chapter": "", "note": "",
-      "events": [{"cue": "heavy", "kind": "pile"}, {"cue": "crushes", "kind": "crush"}]},
-    {"text": "So you make the roof really steep, and the ash slides right off.", "scene": "v", "chapter": "", "note": "", "pause": 0.15,
-      "events": [{"cue": "steep", "kind": "steep"}, {"cue": "slides", "kind": "slide"}]},
-    {"text": "But then lava creeps down the mountain, straight at your door.", "scene": "v", "chapter": "", "note": "", "pause": 0.2,
-      "events": [{"cue": "lava", "kind": "lava"}, {"cue": "door", "kind": "door"}]},
-    {"text": "So you build a long dirt wall at an angle, and the lava turns away.", "scene": "v", "chapter": "", "note": "", "pause": 0.15,
-      "events": [{"cue": "wall", "kind": "wall"}, {"cue": "turns", "kind": "turn"}]},
-    {"text": "Iceland built walls just like this in 2024.", "scene": "v", "chapter": "", "note": "",
-      "events": [{"cue": "Iceland", "kind": "iceland"}]},
-    {"text": "But the volcano starts throwing lava bombs the size of a fridge.", "scene": "v", "chapter": "", "note": "", "pause": 0.2,
-      "events": [{"cue": "throwing", "kind": "throw"}, {"cue": "fridge", "kind": "bomb"}]},
-    {"text": "So you pour a thick concrete shell over everything, like the shelters in Japan.", "scene": "v", "chapter": "", "note": "", "pause": 0.15,
-      "events": [{"cue": "concrete", "kind": "shell"}, {"cue": "Japan", "kind": "japan"}]},
-    {"text": "But now the air fills with poison gas.", "scene": "v", "chapter": "", "note": "", "pause": 0.2,
-      "events": [{"cue": "poison", "kind": "gas"}]},
-    {"text": "So you seal the doors and pump clean air through a filter.", "scene": "v", "chapter": "", "note": "", "pause": 0.15,
-      "events": [{"cue": "seal", "kind": "seal"}, {"cue": "filter", "kind": "filter"}]},
-    {"text": "But then the whole side of the mountain collapses.", "scene": "v", "chapter": "", "note": "", "pause": 0.2,
-      "events": [{"cue": "collapses", "kind": "collapse"}]},
-    {"text": "A glowing cloud races down, hotter than an oven, faster than a car.", "scene": "v", "chapter": "", "note": "",
-      "events": [{"cue": "cloud", "kind": "cloud"}, {"cue": "oven", "kind": "oven"}, {"cue": "car", "kind": "car"}]},
-    {"text": "In 1902, one man survived a cloud like this, locked in an underground jail cell.", "scene": "v", "chapter": "", "note": "",
-      "events": [{"cue": "In 1902", "kind": "y1902"}, {"cue": "underground", "kind": "cell"}]},
-    {"text": "So you dig. The whole cabin sinks under three feet of rock.", "scene": "v", "chapter": "", "note": "", "pause": 0.15,
-      "events": [{"cue": "dig", "kind": "dig"}, {"cue": "sinks", "kind": "sink"}, {"cue": "rock", "kind": "rock"}]},
-    {"text": "The cloud rolls right over.", "scene": "v", "chapter": "", "note": "", "pause": 0.1,
-      "events": [{"cue": "rolls", "kind": "over"}]},
-    {"text": "Safe.", "scene": "v", "chapter": "", "note": "", "pause": 0.5,
-      "events": [{"cue": "Safe", "kind": "safe"}]}
-  ]
+ "id": "volcano-cabin",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+12%",
+ "title": "Upgrade Ladder 1: a cabin vs a volcano (But... so you... format, NO MUSIC)",
+ "hot": [
+  "volcano",
+  "ash",
+  "steep",
+  "lava",
+  "wall",
+  "iceland",
+  "bombs",
+  "concrete",
+  "japan",
+  "gas",
+  "filter",
+  "cloud",
+  "1902",
+  "dig",
+  "rock",
+  "safe"
+ ],
+ "lines": [
+  {
+   "text": "Build a cabin next to a volcano, and the view is amazing.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "cabin",
+     "kind": "cabin"
+    },
+    {
+     "cue": "volcano",
+     "kind": "volcano"
+    },
+    {
+     "cue": "amazing",
+     "kind": "view"
+    }
+   ]
+  },
+  {
+   "text": "But one rumble later, ash starts falling.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "rumble",
+     "kind": "rumble"
+    },
+    {
+     "cue": "ash",
+     "kind": "ash"
+    }
+   ]
+  },
+  {
+   "text": "Wet ash is twice as heavy, and it crushes your flat roof.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "heavy",
+     "kind": "pile"
+    },
+    {
+     "cue": "crushes",
+     "kind": "crush"
+    }
+   ]
+  },
+  {
+   "text": "So you make the roof really steep, and the ash slides right off.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "steep",
+     "kind": "steep"
+    },
+    {
+     "cue": "slides",
+     "kind": "slide"
+    }
+   ]
+  },
+  {
+   "text": "But then lava creeps down the mountain, straight at your door.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "lava",
+     "kind": "lava"
+    },
+    {
+     "cue": "door",
+     "kind": "door"
+    }
+   ]
+  },
+  {
+   "text": "So you build a long dirt wall at an angle, and the lava turns away.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "wall",
+     "kind": "wall"
+    },
+    {
+     "cue": "turns",
+     "kind": "turn"
+    }
+   ]
+  },
+  {
+   "text": "Iceland built walls just like this in 2024.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "Iceland",
+     "kind": "iceland"
+    }
+   ]
+  },
+  {
+   "text": "But the volcano starts throwing lava bombs the size of a fridge.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "throwing",
+     "kind": "throw"
+    },
+    {
+     "cue": "fridge",
+     "kind": "bomb"
+    }
+   ]
+  },
+  {
+   "text": "So you pour a thick concrete shell over everything, like the shelters in Japan.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "concrete",
+     "kind": "shell"
+    },
+    {
+     "cue": "Japan",
+     "kind": "japan"
+    }
+   ]
+  },
+  {
+   "text": "But now the air fills with poison gas.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "poison",
+     "kind": "gas"
+    }
+   ]
+  },
+  {
+   "text": "So you seal the doors and pump clean air through a filter.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "seal",
+     "kind": "seal"
+    },
+    {
+     "cue": "filter",
+     "kind": "filter"
+    }
+   ]
+  },
+  {
+   "text": "But then the whole side of the mountain collapses.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "collapses",
+     "kind": "collapse"
+    }
+   ]
+  },
+  {
+   "text": "A glowing cloud races down, hotter than an oven, faster than a car.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "cloud",
+     "kind": "cloud"
+    },
+    {
+     "cue": "oven",
+     "kind": "oven"
+    },
+    {
+     "cue": "car",
+     "kind": "car"
+    }
+   ]
+  },
+  {
+   "text": "In 1902, one man survived a cloud like this, locked in an underground jail cell.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "In 1902",
+     "kind": "y1902"
+    },
+    {
+     "cue": "underground",
+     "kind": "cell"
+    }
+   ]
+  },
+  {
+   "text": "So you dig. The whole cabin sinks under three feet of rock.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "dig",
+     "kind": "dig"
+    },
+    {
+     "cue": "sinks",
+     "kind": "sink"
+    },
+    {
+     "cue": "rock",
+     "kind": "rock"
+    }
+   ]
+  },
+  {
+   "text": "The cloud rolls right over.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "rolls",
+     "kind": "over"
+    }
+   ]
+  },
+  {
+   "text": "Safe.",
+   "scene": "v",
+   "chapter": "",
+   "note": "",
+   "events": [
+    {
+     "cue": "Safe",
+     "kind": "safe"
+    }
+   ],
+   "pause": 0.25
+  }
+ ],
+ "flow": true,
+ "gap": 0
 }

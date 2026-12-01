@@ -5,7 +5,7 @@ import type {Timing} from '../fight/timeline';
 
 export type SEvent = {cue: string; kind: string; text?: string};
 export type SLine = {text: string; scene: string; chapter: string; note: string; pause?: number; events: SEvent[]};
-export type StoryEpisode = {id: string; voice?: string; rate?: string; title: string; hot?: string[]; lines: SLine[]};
+export type StoryEpisode = {id: string; voice?: string; rate?: string; gap?: number; title: string; hot?: string[]; lines: SLine[]};
 export type STEvent = SEvent & {t: number; line: number};
 export type SPlan = {lineStarts: number[]; lineEnds: number[]; events: STEvent[]; cuts: {t: number; from: string; to: string}[]; end: number};
 
@@ -23,7 +23,7 @@ export const buildPlan = (ep: StoryEpisode, t: Timing): SPlan => {
   const cuts: SPlan['cuts'] = [];
   let cur = 0;
   ep.lines.forEach((ln, i) => {
-    if (i > 0) cur += GAP + (ln.pause ?? 0);
+    if (i > 0) cur += (ep.gap ?? GAP) + (ln.pause ?? 0);
     lineStarts.push(cur);
     if (i > 0 && ln.scene !== ep.lines[i - 1].scene) cuts.push({t: cur, from: ep.lines[i - 1].scene, to: ln.scene});
     for (const e of ln.events) {
