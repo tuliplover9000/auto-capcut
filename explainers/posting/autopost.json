@@ -86,7 +86,8 @@
         "status": "posted",
         "id": "fZEYPp-zz6c",
         "url": "https://youtube.com/shorts/fZEYPp-zz6c",
-        "publishAt": "2026-12-02T02:00:00Z"
+        "publishAt": "2026-12-02T02:00:00Z",
+        "notified": "2026-12-02T02:05:03Z"
       },
       "instagram": {
         "status": "queued"
@@ -102,7 +103,8 @@
         "status": "posted",
         "id": "_-tUUfiFnDQ",
         "url": "https://youtube.com/shorts/_-tUUfiFnDQ",
-        "publishAt": "2026-12-02T19:00:00Z"
+        "publishAt": "2026-12-02T19:00:00Z",
+        "notified": "2026-12-02T19:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -243,8 +245,11 @@
       "slot": "2026-12-07T02:00:00Z",
       "added": "2026-12-01T04:57:42Z",
       "youtube": {
-        "status": "queued",
-        "replaced": "oy-gsaZotYw (slow first cut; owner must unschedule/delete in Studio)"
+        "status": "posted",
+        "replaced": "oy-gsaZotYw (slow first cut; owner must unschedule/delete in Studio)",
+        "id": "4u8w3aCl3PQ",
+        "url": "https://youtube.com/shorts/4u8w3aCl3PQ",
+        "publishAt": "2026-12-07T02:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -337,7 +342,10 @@
       "slot": "2026-12-07T19:00:00Z",
       "added": "2026-12-01T21:32:41Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "JCXAqhn91IU",
+        "url": "https://youtube.com/shorts/JCXAqhn91IU",
+        "publishAt": "2026-12-07T19:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -350,7 +358,10 @@
       "slot": "2026-12-07T23:00:00Z",
       "added": "2026-12-01T21:32:41Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "BlEidPNZdzo",
+        "url": "https://youtube.com/shorts/BlEidPNZdzo",
+        "publishAt": "2026-12-07T23:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -363,7 +374,10 @@
       "slot": "2026-12-08T02:00:00Z",
       "added": "2026-12-01T21:32:41Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "gT0D6s6x0IU",
+        "url": "https://youtube.com/shorts/gT0D6s6x0IU",
+        "publishAt": "2026-12-08T02:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -376,7 +390,10 @@
       "slot": "2026-12-08T19:00:00Z",
       "added": "2026-12-01T21:32:41Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "mVpMix0VJhQ",
+        "url": "https://youtube.com/shorts/mVpMix0VJhQ",
+        "publishAt": "2026-12-08T19:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -389,7 +406,10 @@
       "slot": "2026-12-08T23:00:00Z",
       "added": "2026-12-01T21:32:41Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "LLw20AE5iII",
+        "url": "https://youtube.com/shorts/LLw20AE5iII",
+        "publishAt": "2026-12-08T23:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -402,7 +422,10 @@
       "slot": "2026-12-02T21:00:00Z",
       "added": "2026-12-01T21:47:26Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "210McHMp-kc",
+        "url": "https://youtube.com/shorts/210McHMp-kc",
+        "publishAt": "2026-12-02T21:00:00Z"
       },
       "instagram": {
         "status": "queued"
@@ -415,12 +438,18 @@
       "slot": "2026-12-03T21:00:00Z",
       "added": "2026-12-01T21:47:26Z",
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "id": "HyYLyVfHNfY",
+        "url": "https://youtube.com/shorts/HyYLyVfHNfY",
+        "publishAt": "2026-12-03T21:00:00Z"
       },
       "instagram": {
         "status": "queued"
       }
     }
   ],
-  "yt_retry_after": "2026-12-02T03:32:51Z"
+  "yt_retry_after": "2026-12-02T10:05:02Z",
+  "alerts": {
+    "yt-late": 1796202302.74124
+  }
 }
