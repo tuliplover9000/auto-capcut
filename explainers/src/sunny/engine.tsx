@@ -30,7 +30,7 @@ export const canvasTex = (w: number, h: number, paint: (c: CanvasRenderingContex
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
   return t;
 };
-const std = (color: string, o: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
+export const std = (color: string, o: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
   new THREE.MeshStandardMaterial({color, roughness: 0.8, metalness: 0, envMapIntensity: 0.7, ...o});
 
 // ───────────────────────── ink outline (inverted hull) ─────────────────────────
@@ -58,7 +58,7 @@ export const Ink: React.FC<{g: THREE.BufferGeometry; m: THREE.Material; w?: numb
 
 // ───────────────────────── limbs: stick segments with round joints ─────────────────────────
 const UNIT_CYL = new THREE.CylinderGeometry(1, 1, 1, 14, 1, true);
-const UNIT_SPH = new THREE.SphereGeometry(1, 20, 14);
+export const UNIT_SPH = new THREE.SphereGeometry(1, 20, 14);
 const UP = new THREE.Vector3(0, 1, 0);
 export const Seg: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; m: THREE.Material; ink?: number}> = ({a, b, r, m, ink = 0.01}) => {
   const d = b.clone().sub(a);
@@ -95,7 +95,7 @@ export const elbow = (a: THREE.Vector3, t: THREE.Vector3, l1: number, l2: number
 
 // ───────────────────────── hero: chunky cartoon kid with a drawn face ─────────────────────────
 export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug';
-export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean};
+export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string};
 export const PIP: Outfit = {coat: '#4f8f56', hat: '#d8432c', trim: '#f1e6cf', boots: '#6e4426', skin: '#f6f1e8'};
 export type Pose = {
   walk?: number; // phase in radians
@@ -107,12 +107,15 @@ export type Pose = {
   look?: number; // head yaw radians
   blink?: boolean;
   mood?: Mood;
+  tear?: number; // 0..1 watery eyes
+  handL?: THREE.Vector3; // local-space hand targets (override)
+  handR?: THREE.Vector3;
 };
-const HEAD_R = 0.27;
+export const HEAD_R = 0.27;
 // face cap on the head sphere: front 1.8 rad wide, 1.5 rad tall (u left->right, v bottom->top)
 const FACE_PHI = 1.8;
 const FACE_THETA = 1.5;
-const drawFace = (c: CanvasRenderingContext2D, mood: Mood, blink: boolean) => {
+const drawFace = (c: CanvasRenderingContext2D, mood: Mood, blink: boolean, tear = 0) => {
   const S = 512;
   c.clearRect(0, 0, S, S);
   c.lineCap = 'round';
@@ -169,6 +172,14 @@ const drawFace = (c: CanvasRenderingContext2D, mood: Mood, blink: boolean) => {
   } else {
     c.beginPath(); c.moveTo(204, 370); c.quadraticCurveTo(256, 424, 308, 370); c.stroke();
   }
+  if (tear > 0 && !blink) { // welling tears under both eyes
+    for (const x of [194, 318]) {
+      c.fillStyle = `rgba(120,190,255,${0.85 * tear})`; c.strokeStyle = `rgba(27,20,24,${tear})`; c.lineWidth = 6;
+      c.beginPath(); c.ellipse(x, 262 + ry - 4, rx * 0.8, 12, 0, 0, Math.PI); c.fill();
+      const ty = 262 + ry + 10 + tear * 40;
+      c.beginPath(); c.moveTo(x + rx * 0.5, ty - 22); c.quadraticCurveTo(x + rx * 0.5 + 14, ty, x + rx * 0.5, ty + 10); c.quadraticCurveTo(x + rx * 0.5 - 14, ty, x + rx * 0.5, ty - 22); c.fill(); c.stroke();
+    }
+  }
   // cheeks
   c.fillStyle = 'rgba(232,120,110,0.35)';
   c.beginPath(); c.ellipse(128, 356, 30, 17, 0, 0, Math.PI * 2); c.fill();
@@ -210,6 +221,8 @@ export const useHeroKit = (o: Outfit) => useMemo(() => {
   faceTex.anisotropy = 8;
   return {
     bare: !!o.bare,
+    beard: o.beard ? std(o.beard, {roughness: 0.95}) : null,
+    beardGeo: new THREE.IcosahedronGeometry(1, 3),
     cv, ctx: cv.getContext('2d')!, faceTex,
     faceGeo: new THREE.SphereGeometry(HEAD_R * 1.004, 48, 32, Math.PI / 2 - FACE_PHI / 2, FACE_PHI, Math.PI / 2 - FACE_THETA * 0.55, FACE_THETA),
     faceMat: new THREE.MeshStandardMaterial({map: faceTex, transparent: true, roughness: 0.55, envMapIntensity: 0.6, polygonOffset: true, polygonOffsetFactor: -2}),
@@ -234,8 +247,8 @@ export const useHeroKit = (o: Outfit) => useMemo(() => {
 }, [o]);
 
 export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: ReturnType<typeof useHeroKit>; scale?: number}> = ({at, rotY = 0, pose, kit, scale = 1}) => {
-  const {walk = 0, walkAmt = 0, wave = 0, t = 0, armsUp = 0, lean = 0, look = 0, blink = false, mood = 'smile'} = pose;
-  drawFace(kit.ctx, mood, blink);
+  const {walk = 0, walkAmt = 0, wave = 0, t = 0, armsUp = 0, lean = 0, look = 0, blink = false, mood = 'smile', tear = 0} = pose;
+  drawFace(kit.ctx, mood, blink, tear);
   kit.faceTex.needsUpdate = true;
   const bob = Math.abs(Math.sin(walk)) * 0.03 * walkAmt;
   const sway = Math.sin(walk) * 0.04 * walkAmt;
@@ -256,6 +269,8 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
   const hand = (s: number) => {
     let h = idleHand(s).lerp(upHand(s), armsUp);
     if (s > 0) h = h.lerp(waveHand, wave);
+    if (s > 0 && pose.handR) h = pose.handR.clone();
+    if (s < 0 && pose.handL) h = pose.handL.clone();
     return h;
   };
   const arms = [-1, 1].map((s) => {
@@ -292,6 +307,7 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
         <group position={[0, 1.42 + bob, 0.01]} rotation={[0, look, 0]}>
           <Ink g={kit.headGeo} m={kit.skin} w={0.012} />
           <mesh geometry={kit.faceGeo} material={kit.faceMat} renderOrder={2} />
+          {kit.beard ? <Ink g={kit.beardGeo} m={kit.beard} w={0.012} p={[0, -0.16, 0.12]} s={[0.2, 0.17, 0.15]} /> : null}
           <group rotation={[-0.2, 0, 0.08]} visible={!kit.bare}>
             <Ink g={kit.hatGeo} m={kit.hat} w={0.012} p={[0, 0.03, -0.01]} />
             <Ink g={kit.brimGeo} m={kit.brim} w={0.01} p={[0, 0.115, -0.01]} r={[Math.PI / 2, 0, 0]} />
@@ -304,10 +320,12 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
 };
 
 // ───────────────────────── sky + clouds + environment light ─────────────────────────
-export const SKY = {zenith: '#1c58c4', mid: '#4a8ce2', horizon: '#a8cdec'};
-const skyMat = () => new THREE.ShaderMaterial({
+export type SkyPal = {zenith: string; mid: string; horizon: string; ground?: string};
+export const SKY: SkyPal = {zenith: '#1c58c4', mid: '#4a8ce2', horizon: '#a8cdec', ground: '#7d8a4a'};
+export const NIGHT: SkyPal = {zenith: '#060b1e', mid: '#121d42', horizon: '#2c3a66', ground: '#151a22'};
+const skyMat = (P: SkyPal = SKY) => new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
-  uniforms: {z: {value: new THREE.Color(SKY.zenith)}, m: {value: new THREE.Color(SKY.mid)}, h: {value: new THREE.Color(SKY.horizon)}},
+  uniforms: {z: {value: new THREE.Color(P.zenith)}, m: {value: new THREE.Color(P.mid)}, h: {value: new THREE.Color(P.horizon)}},
   vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: 'uniform vec3 z; uniform vec3 m; uniform vec3 h; varying vec3 vP; void main(){ float y = max(vP.y, 0.); vec3 c = mix(h, m, smoothstep(0., .18, y)); c = mix(c, z, smoothstep(.18, .7, y)); gl_FragColor = vec4(c * 1.15, 1.); }',
 });
@@ -331,9 +349,9 @@ const cloudTex = (seed: number) => canvasTex(512, 256, (c) => {
   sh.addColorStop(1, 'rgba(150,170,205,0.75)');
   c.fillStyle = sh; c.fillRect(0, 0, 512, 256);
 });
-export const Sky: React.FC<{clouds?: {p: THREE.Vector3Tuple; s: number; seed: number}[]; t?: number}> = ({clouds = [], t = 0}) => {
-  const m = useMemo(() => ({sky: skyMat(), geo: new THREE.SphereGeometry(400, 32, 16), plane: new THREE.PlaneGeometry(2, 1)}), []);
-  const cl = useMemo(() => clouds.map((c) => new THREE.MeshBasicMaterial({map: cloudTex(c.seed), transparent: true, depthWrite: false, fog: false, color: new THREE.Color(1.0, 1.0, 1.02)})), [clouds]);
+export const Sky: React.FC<{clouds?: {p: THREE.Vector3Tuple; s: number; seed: number}[]; t?: number; pal?: SkyPal; cloudTint?: number}> = ({clouds = [], t = 0, pal = SKY, cloudTint = 1}) => {
+  const m = useMemo(() => ({sky: skyMat(pal), geo: new THREE.SphereGeometry(400, 32, 16), plane: new THREE.PlaneGeometry(2, 1)}), []);
+  const cl = useMemo(() => clouds.map((c) => new THREE.MeshBasicMaterial({map: cloudTex(c.seed), transparent: true, depthWrite: false, fog: false, color: new THREE.Color(cloudTint, cloudTint, cloudTint * 1.05)})), [clouds, cloudTint]);
   return (
     <>
       <mesh geometry={m.geo} material={m.sky} renderOrder={-10} />
@@ -345,18 +363,19 @@ export const Sky: React.FC<{clouds?: {p: THREE.Vector3Tuple; s: number; seed: nu
   );
 };
 /** image-based light from the sky gradient (PMREM), so standard materials pick up sky blue + ground bounce. */
-export const useSkyEnv = () => {
+export const useSkyEnv = (pal: SkyPal = SKY, intensity = 1) => {
   const {gl, scene} = useThree();
   useMemo(() => {
     const s = new THREE.Scene();
-    s.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), skyMat()));
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(9.9, 32), new THREE.MeshBasicMaterial({color: new THREE.Color('#7d8a4a')}));
+    s.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), skyMat(pal)));
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(9.9, 32), new THREE.MeshBasicMaterial({color: new THREE.Color(pal.ground ?? '#7d8a4a')}));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -1;
     s.add(ground);
     const pm = new THREE.PMREMGenerator(gl);
     scene.environment = pm.fromScene(s, 0.04).texture;
+    scene.environmentIntensity = intensity;
     pm.dispose();
-  }, [gl, scene]);
+  }, [gl, scene, pal, intensity]);
 };
 export const SunLight: React.FC<{dir?: THREE.Vector3Tuple; target?: THREE.Vector3Tuple; span?: number; k?: number}> = ({dir = [-9, 13, 9], target = [0, 0, 0], span = 12, k = 1}) => {
   const tgt = useMemo(() => new THREE.Object3D(), []);
@@ -402,7 +421,7 @@ const roadTex = () => canvasTex(256, 1024, (c) => {
     c.fillStyle = g; c.fillRect(Math.min(x0, x1), 0, 34, 1024);
   }
 }, [1, 14]);
-const tuftGeo = () => {
+export const tuftGeo = () => {
   const blades: THREE.BufferGeometry[] = [];
   for (let i = 0; i < 7; i++) {
     const g = new THREE.ConeGeometry(0.022, 0.32 + hash(i, 9) * 0.2, 3, 1);
@@ -416,7 +435,7 @@ const tuftGeo = () => {
 };
 type Tree = {p: THREE.Vector3Tuple; s: number; hue: number};
 const FOLIAGE = ['#e0892a', '#eeb040', '#d0612a', '#8fae3e', '#f2c64c'];
-const blobGeo = (seed: number) => {
+export const blobGeo = (seed: number) => {
   const g = mergeVertices(new THREE.IcosahedronGeometry(1, 4));
   const p = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) {
@@ -428,9 +447,9 @@ const blobGeo = (seed: number) => {
   g.computeVertexNormals();
   return g;
 };
-export const Countryside: React.FC<{trees: Tree[]; road?: {x: number; w: number}; tufts?: number; seed?: number}> = ({trees, road = {x: 0, w: 4.2}, tufts = 5200, seed = 1}) => {
+export const Countryside: React.FC<{trees: Tree[]; road?: {x: number; w: number}; tufts?: number; seed?: number; area?: [number, number, number, number]; holes?: [number, number, number, number][]; grassColor?: string}> = ({trees, road = {x: 0, w: 4.2}, tufts = 5200, seed = 1, area = [0, -23, 70, 70], holes = [], grassColor}) => {
   const m = useMemo(() => {
-    const ground = new THREE.MeshStandardMaterial({map: grassTex(), roughness: 1, envMapIntensity: 0.5});
+    const ground = new THREE.MeshStandardMaterial({map: grassTex(), roughness: 1, envMapIntensity: 0.5, color: grassColor ?? '#ffffff'});
     const roadM = new THREE.MeshStandardMaterial({map: roadTex(), roughness: 1, envMapIntensity: 0.5, transparent: true});
     const tuft = tuftGeo();
     const tuftM = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.9, envMapIntensity: 0.6});
@@ -439,9 +458,10 @@ export const Countryside: React.FC<{trees: Tree[]; road?: {x: number; w: number}
     const gcol = ['#7b9a3c', '#9bb04a', '#b7b25a', '#c9b267', '#6d8d36'];
     let n = 0;
     for (let i = 0; n < tufts && i < tufts * 3; i++) {
-      const x = (hash(i + seed * 1000, 20) - 0.5) * 70;
-      const z = 12 - hash(i + seed * 1000, 21) * 70;
+      const x = area[0] + (hash(i + seed * 1000, 20) - 0.5) * area[2];
+      const z = area[1] + (hash(i + seed * 1000, 21) - 0.5) * area[3];
       if (Math.abs(x - road.x) < road.w / 2 - 0.15) continue;
+      if (holes.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1)) continue;
       dummy.position.set(x, 0, z);
       dummy.rotation.set(0, hash(i, 22) * 6.28, 0);
       const s = 0.6 + hash(i, 23) * 0.9 + (Math.abs(x - road.x) < road.w / 2 + 0.6 ? 0.3 : 0);
@@ -457,9 +477,10 @@ export const Countryside: React.FC<{trees: Tree[]; road?: {x: number; w: number}
     const fcol = ['#f4f0e6', '#f2c43c', '#7a8fe0', '#e86a6a'];
     let fn = 0;
     for (let i = 0; fn < 900 && i < 3000; i++) {
-      const x = (hash(i, 30) - 0.5) * 40;
-      const z = 10 - hash(i, 31) * 40;
+      const x = area[0] + (hash(i, 30) - 0.5) * area[2] * 0.6;
+      const z = area[1] + (hash(i, 31) - 0.5) * area[3] * 0.6;
       if (Math.abs(x - road.x) < road.w / 2 + 0.1) continue;
+      if (holes.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1)) continue;
       dummy.position.set(x, 0.2 + hash(i, 32) * 0.2, z);
       dummy.scale.setScalar(1);
       dummy.updateMatrix();
@@ -473,7 +494,7 @@ export const Countryside: React.FC<{trees: Tree[]; road?: {x: number; w: number}
     const blobs = [0, 1, 2, 3].map(blobGeo);
     const trunkGeo = new THREE.CylinderGeometry(0.11, 0.17, 1, 8);
     return {ground, roadM, inst, flowers, trunk, fol, blobs, trunkGeo};
-  }, [trees, road.x, road.w, tufts, seed]);
+  }, [trees, road.x, road.w, tufts, seed, area, holes, grassColor]);
   return (
     <>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={m.ground}>

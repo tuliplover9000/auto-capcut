@@ -1,0 +1,223 @@
+{
+  "id": "rules-scarecrow",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "flow": true,
+  "title": "Rules #1: The Scarecrow (2nd-person horror rules dilemma, answer withheld, Sunny 3D look)",
+  "hot": [
+    "laugh",
+    "doesn't",
+    "scarecrow",
+    "1931",
+    "anyone",
+    "three",
+    "move",
+    "face",
+    "hat",
+    "sense",
+    "midnight",
+    "sneeze",
+    "opens",
+    "nobody",
+    "closer",
+    "post",
+    "leave",
+    "rule",
+    "yours",
+    "freeze"
+  ],
+  "lines": [
+    {
+      "text": "Your grandpa buries you in the hay. You laugh.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "He doesn't. Can you last till sunrise?",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.2,
+      "events": []
+    },
+    {
+      "text": "Shh. He's coming off his pole tonight.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "Every harvest moon, the Scarecrow walks.",
+      "scene": "field",
+      "chapter": "",
+      "note": "",
+      "pause": 0.15,
+      "events": []
+    },
+    {
+      "text": "He's been looking for a replacement since 1931.",
+      "scene": "field",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "He checks every barn, and anyone will do.",
+      "scene": "road",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "He knocks three times. If nobody answers, he leaves.",
+      "scene": "door",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "Rule one. Don't move.",
+      "scene": "rules",
+      "chapter": "",
+      "note": "",
+      "pause": 0.2,
+      "events": []
+    },
+    {
+      "text": "Rule two. Never look at his face.",
+      "scene": "rules",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "And if he offers you his hat, you take it.",
+      "scene": "rules",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "Rule three makes no sense.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.15,
+      "events": []
+    },
+    {
+      "text": "Grandpa climbs into the loft and pulls the ladder up.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "Midnight.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.25,
+      "events": []
+    },
+    {
+      "text": "Straw is stuck up your nose. You need to sneeze.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "The barn door opens.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.2,
+      "events": []
+    },
+    {
+      "text": "Nobody knocked.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.25,
+      "events": []
+    },
+    {
+      "text": "Straw crunches. Closer. Closer.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "He stops right next to your hay pile.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "He knocks on the post. Once. Twice. Three times.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "He doesn't leave.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.3,
+      "events": []
+    },
+    {
+      "text": "He takes off his hat, and holds it out.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "Take it, and you move. Stay still, and you break rule three.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "Then he bends down, until his face is right in front of yours.",
+      "scene": "barn",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "Take it, or freeze?",
+      "scene": "end",
+      "chapter": "",
+      "note": "",
+      "pause": 0.3,
+      "events": []
+    }
+  ]
+}

@@ -120,7 +120,8 @@
         "status": "posted",
         "id": "i3Dk10im4gc",
         "url": "https://youtube.com/shorts/i3Dk10im4gc",
-        "publishAt": "2026-12-03T02:00:00Z"
+        "publishAt": "2026-12-03T02:00:00Z",
+        "notified": "2026-12-03T02:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -136,7 +137,8 @@
         "status": "posted",
         "id": "dNpd-AYeNU4",
         "url": "https://youtube.com/shorts/dNpd-AYeNU4",
-        "publishAt": "2026-12-03T19:00:00Z"
+        "publishAt": "2026-12-03T19:00:00Z",
+        "notified": "2026-12-04T05:05:03Z"
       },
       "instagram": {
         "status": "queued"
@@ -152,7 +154,8 @@
         "status": "posted",
         "id": "FyPmjaERhjs",
         "url": "https://youtube.com/shorts/FyPmjaERhjs",
-        "publishAt": "2026-12-04T02:00:00Z"
+        "publishAt": "2026-12-04T02:00:00Z",
+        "notified": "2026-12-04T05:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -168,7 +171,8 @@
         "status": "posted",
         "id": "S3nTOxw7cx0",
         "url": "https://youtube.com/shorts/S3nTOxw7cx0",
-        "publishAt": "2026-12-04T19:00:00Z"
+        "publishAt": "2026-12-04T19:00:00Z",
+        "notified": "2026-12-04T19:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -184,7 +188,8 @@
         "status": "posted",
         "id": "_N-k9zCGhVk",
         "url": "https://youtube.com/shorts/_N-k9zCGhVk",
-        "publishAt": "2026-12-05T02:00:00Z"
+        "publishAt": "2026-12-05T02:00:00Z",
+        "notified": "2026-12-05T02:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -200,7 +205,8 @@
         "status": "posted",
         "id": "4HexJ0Rt-vc",
         "url": "https://youtube.com/shorts/4HexJ0Rt-vc",
-        "publishAt": "2026-12-05T19:00:00Z"
+        "publishAt": "2026-12-05T19:00:00Z",
+        "notified": "2026-12-05T19:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -265,7 +271,8 @@
         "status": "posted",
         "id": "BaaCfUG3buI",
         "url": "https://youtube.com/shorts/BaaCfUG3buI",
-        "publishAt": "2026-12-02T23:00:00Z"
+        "publishAt": "2026-12-02T23:00:00Z",
+        "notified": "2026-12-02T23:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -281,7 +288,8 @@
         "status": "posted",
         "id": "b7kjbpoLeIw",
         "url": "https://youtube.com/shorts/b7kjbpoLeIw",
-        "publishAt": "2026-12-03T23:00:00Z"
+        "publishAt": "2026-12-03T23:00:00Z",
+        "notified": "2026-12-04T05:05:05Z"
       },
       "instagram": {
         "status": "queued"
@@ -297,7 +305,8 @@
         "status": "posted",
         "id": "__608onwcCY",
         "url": "https://youtube.com/shorts/__608onwcCY",
-        "publishAt": "2026-12-04T23:00:00Z"
+        "publishAt": "2026-12-04T23:00:00Z",
+        "notified": "2026-12-04T23:05:03Z"
       },
       "instagram": {
         "status": "queued"
@@ -425,7 +434,8 @@
         "status": "posted",
         "id": "210McHMp-kc",
         "url": "https://youtube.com/shorts/210McHMp-kc",
-        "publishAt": "2026-12-02T21:00:00Z"
+        "publishAt": "2026-12-02T21:00:00Z",
+        "notified": "2026-12-02T21:05:03Z"
       },
       "instagram": {
         "status": "queued"
@@ -441,7 +451,21 @@
         "status": "posted",
         "id": "HyYLyVfHNfY",
         "url": "https://youtube.com/shorts/HyYLyVfHNfY",
-        "publishAt": "2026-12-03T21:00:00Z"
+        "publishAt": "2026-12-03T21:00:00Z",
+        "notified": "2026-12-04T05:05:05Z"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\30 Rules 1 - The Scarecrow.mp4",
+      "title": "3 Rules to Survive the Scarecrow (Rule 3 Makes No Sense) #shorts",
+      "caption": "Grandpa hid you in the hay and gave you 3 rules. Then the Scarecrow broke his own pattern 😨\nA: take the hat, or B: freeze? Comment A or B 👇 Answer in Part 2.\n#horrorstory #scarystories #creepy #rules #wouldyourather #scarecrow #animation #3danimation",
+      "slot": "2026-12-09T02:00:00Z",
+      "added": "2026-12-05T20:37:36Z",
+      "youtube": {
+        "status": "queued"
       },
       "instagram": {
         "status": "queued"

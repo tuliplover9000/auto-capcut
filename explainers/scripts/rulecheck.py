@@ -82,8 +82,11 @@ def main():
     t_task = None
     offset = lead
     for li, t in enumerate(tl[:2]):
-        for w in t.get("words", []):
-            if TASK.search(w["text"]):
+        ws = t.get("words", [])
+        for wi, w in enumerate(ws):
+            # also test the word + the next one, so two-word verbs like "can you" match
+            pair = w["text"] + (" " + ws[wi + 1]["text"] if wi + 1 < len(ws) else "")
+            if TASK.search(w["text"]) or TASK.search(re.sub(r"[^\w' ]", "", pair)):
                 t_task = offset + w["start"]; break
         if t_task is not None:
             break
