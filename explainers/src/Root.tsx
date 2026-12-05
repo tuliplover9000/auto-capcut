@@ -3,6 +3,7 @@ import {AbsoluteFill, Composition} from 'remotion';
 import {CoolTest, COOL_FRAMES} from './three/CoolTest';
 import {TodThree, TOD3_FRAMES} from './three/TodThree';
 import {Turkey, TURKEY_FRAMES} from './three/Turkey';
+import {LookTest, LOOK_FRAMES} from './sunny/LookTest';
 import {Poison, POISON_FRAMES} from './three/Poison';
 import {Cheese, CHEESE_FRAMES} from './three/Cheese';
 import {Pictogram, ArtKey} from './art/Pictograms';
@@ -153,6 +154,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Poison" component={Poison} durationInFrames={POISON_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Cheese" component={Cheese} durationInFrames={CHEESE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SunnyLook" component={LookTest} durationInFrames={LOOK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Turkey" component={Turkey} durationInFrames={TURKEY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TodThree" component={TodThree} durationInFrames={TOD3_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CoolTest" component={CoolTest} durationInFrames={COOL_FRAMES} fps={30} width={1080} height={1920} />
