@@ -1,0 +1,173 @@
+{
+  "id": "rules-scarecrow-2",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "flow": true,
+  "title": "Rules #1 Part 2: The Scarecrow (answer: A, take the hat) + Grandpa twist",
+  "hot": [
+    "froze",
+    "guess",
+    "head",
+    "itch",
+    "straw",
+    "sunrise",
+    "face",
+    "answer",
+    "move",
+    "hands",
+    "collar",
+    "together",
+    "hay",
+    "walk",
+    "hugs",
+    "feel",
+    "sleeve",
+    "1931"
+  ],
+  "lines": [
+    {
+      "text": "If you froze, guess what happens.",
+      "pause": 0,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "He waits. Ten seconds. Twenty. The hat stays out.",
+      "pause": 0.15,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Then he leans in, and gently puts it on your head.",
+      "pause": 0.1,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Your fingers start to itch.",
+      "pause": 0.25,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Straw is poking out of your sleeves.",
+      "pause": 0.1,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "By sunrise, there's a new scarecrow on the pole. And it has your face.",
+      "pause": 0.2,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "So the answer is A. Take the hat.",
+      "pause": 0.4,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Yes, you move. Rule one is broken.",
+      "pause": 0.1,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "But watch his hands.",
+      "pause": 0.15,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Straw starts falling out of his sleeves. Then his collar.",
+      "pause": 0.1,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Without his hat, nothing holds him together.",
+      "pause": 0.1,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "He sags, and drops into a pile of hay.",
+      "pause": 0.1,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Rule three was never nonsense. The hat is what makes him walk.",
+      "pause": 0.25,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "You stay in the hay until sunrise, holding his hat.",
+      "pause": 0.2,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Grandpa climbs down and hugs you.",
+      "pause": 0.1,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "That's when you feel it.",
+      "pause": 0.25,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Straw, poking out of his sleeve.",
+      "pause": 0.2,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    },
+    {
+      "text": "Grandpa took the hat in 1931.",
+      "pause": 0.35,
+      "scene": "",
+      "chapter": "",
+      "note": "",
+      "events": []
+    }
+  ]
+}

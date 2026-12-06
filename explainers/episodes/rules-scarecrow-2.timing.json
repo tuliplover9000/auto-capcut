@@ -1,0 +1,855 @@
+{
+ "lines": [
+  {
+   "file": "narration/rules-scarecrow-2/line_0.wav",
+   "duration": 2.09,
+   "words": [
+    {
+     "text": "If",
+     "start": 0.104,
+     "end": 0.195
+    },
+    {
+     "text": "you",
+     "start": 0.195,
+     "end": 0.286
+    },
+    {
+     "text": "froze",
+     "start": 0.286,
+     "end": 0.898
+    },
+    {
+     "text": "guess",
+     "start": 0.964,
+     "end": 1.159
+    },
+    {
+     "text": "what",
+     "start": 1.159,
+     "end": 1.263
+    },
+    {
+     "text": "happens",
+     "start": 1.263,
+     "end": 1.875
+    }
+   ],
+   "takeStart": 0.0,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_1.wav",
+   "duration": 4.57,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.215,
+     "end": 0.28
+    },
+    {
+     "text": "waits",
+     "start": 0.28,
+     "end": 0.801
+    },
+    {
+     "text": "Ten",
+     "start": 1.23,
+     "end": 1.504
+    },
+    {
+     "text": "seconds",
+     "start": 1.517,
+     "end": 2.22
+    },
+    {
+     "text": "Twenty",
+     "start": 2.624,
+     "end": 3.014
+    },
+    {
+     "text": "The",
+     "start": 3.431,
+     "end": 3.483
+    },
+    {
+     "text": "hat",
+     "start": 3.496,
+     "end": 3.73
+    },
+    {
+     "text": "stays",
+     "start": 3.73,
+     "end": 4.043
+    },
+    {
+     "text": "out",
+     "start": 4.043,
+     "end": 4.355
+    }
+   ],
+   "takeStart": 2.09,
+   "pauseBefore": 0.15
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_2.wav",
+   "duration": 3.438,
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.215,
+     "end": 0.293
+    },
+    {
+     "text": "he",
+     "start": 0.293,
+     "end": 0.436
+    },
+    {
+     "text": "leans",
+     "start": 0.436,
+     "end": 0.892
+    },
+    {
+     "text": "in",
+     "start": 0.892,
+     "end": 1.205
+    },
+    {
+     "text": "and",
+     "start": 1.517,
+     "end": 1.699
+    },
+    {
+     "text": "gently",
+     "start": 2.012,
+     "end": 2.35
+    },
+    {
+     "text": "puts",
+     "start": 2.363,
+     "end": 2.611
+    },
+    {
+     "text": "it",
+     "start": 2.624,
+     "end": 2.689
+    },
+    {
+     "text": "on",
+     "start": 2.689,
+     "end": 2.806
+    },
+    {
+     "text": "your",
+     "start": 2.806,
+     "end": 2.884
+    },
+    {
+     "text": "head",
+     "start": 2.884,
+     "end": 3.223
+    }
+   ],
+   "takeStart": 6.66,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_3.wav",
+   "duration": 1.726,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.214,
+     "end": 0.319
+    },
+    {
+     "text": "fingers",
+     "start": 0.319,
+     "end": 0.761
+    },
+    {
+     "text": "start",
+     "start": 0.774,
+     "end": 1.035
+    },
+    {
+     "text": "to",
+     "start": 1.049,
+     "end": 1.152
+    },
+    {
+     "text": "itch",
+     "start": 1.152,
+     "end": 1.518
+    }
+   ],
+   "takeStart": 10.098,
+   "pauseBefore": 0.25
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_4.wav",
+   "duration": 2.2,
+   "words": [
+    {
+     "text": "Straw",
+     "start": 0.208,
+     "end": 0.547
+    },
+    {
+     "text": "is",
+     "start": 0.56,
+     "end": 0.664
+    },
+    {
+     "text": "poking",
+     "start": 0.664,
+     "end": 1.068
+    },
+    {
+     "text": "out",
+     "start": 1.081,
+     "end": 1.146
+    },
+    {
+     "text": "of",
+     "start": 1.159,
+     "end": 1.211
+    },
+    {
+     "text": "your",
+     "start": 1.211,
+     "end": 1.302
+    },
+    {
+     "text": "sleeves",
+     "start": 1.302,
+     "end": 1.979
+    }
+   ],
+   "takeStart": 11.823,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_5.wav",
+   "duration": 4.961,
+   "words": [
+    {
+     "text": "By",
+     "start": 0.222,
+     "end": 0.326
+    },
+    {
+     "text": "sunrise",
+     "start": 0.326,
+     "end": 1.185
+    },
+    {
+     "text": "there's",
+     "start": 1.433,
+     "end": 1.602
+    },
+    {
+     "text": "a",
+     "start": 1.602,
+     "end": 1.628
+    },
+    {
+     "text": "new",
+     "start": 1.628,
+     "end": 1.875
+    },
+    {
+     "text": "scarecrow",
+     "start": 1.888,
+     "end": 2.526
+    },
+    {
+     "text": "on",
+     "start": 2.526,
+     "end": 2.617
+    },
+    {
+     "text": "the",
+     "start": 2.617,
+     "end": 2.67
+    },
+    {
+     "text": "pole",
+     "start": 2.683,
+     "end": 3.086
+    },
+    {
+     "text": "And",
+     "start": 3.503,
+     "end": 3.568
+    },
+    {
+     "text": "it",
+     "start": 3.568,
+     "end": 3.633
+    },
+    {
+     "text": "has",
+     "start": 3.646,
+     "end": 3.907
+    },
+    {
+     "text": "your",
+     "start": 3.907,
+     "end": 4.024
+    },
+    {
+     "text": "face",
+     "start": 4.024,
+     "end": 4.753
+    }
+   ],
+   "takeStart": 14.023,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_6.wav",
+   "duration": 2.598,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.209,
+     "end": 0.299
+    },
+    {
+     "text": "the",
+     "start": 0.299,
+     "end": 0.39
+    },
+    {
+     "text": "answer",
+     "start": 0.404,
+     "end": 0.781
+    },
+    {
+     "text": "is",
+     "start": 0.794,
+     "end": 0.963
+    },
+    {
+     "text": "A",
+     "start": 0.963,
+     "end": 1.341
+    },
+    {
+     "text": "Take",
+     "start": 1.77,
+     "end": 1.939
+    },
+    {
+     "text": "the",
+     "start": 1.953,
+     "end": 2.018
+    },
+    {
+     "text": "hat",
+     "start": 2.018,
+     "end": 2.395
+    }
+   ],
+   "takeStart": 18.985,
+   "pauseBefore": 0.4
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_7.wav",
+   "duration": 2.565,
+   "words": [
+    {
+     "text": "Yes",
+     "start": 0.202,
+     "end": 0.501
+    },
+    {
+     "text": "you",
+     "start": 0.514,
+     "end": 0.619
+    },
+    {
+     "text": "move",
+     "start": 0.619,
+     "end": 1.061
+    },
+    {
+     "text": "Rule",
+     "start": 1.478,
+     "end": 1.673
+    },
+    {
+     "text": "one",
+     "start": 1.673,
+     "end": 1.79
+    },
+    {
+     "text": "is",
+     "start": 1.79,
+     "end": 1.882
+    },
+    {
+     "text": "broken",
+     "start": 1.882,
+     "end": 2.35
+    }
+   ],
+   "takeStart": 21.582,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_8.wav",
+   "duration": 1.465,
+   "words": [
+    {
+     "text": "But",
+     "start": 0.215,
+     "end": 0.293
+    },
+    {
+     "text": "watch",
+     "start": 0.306,
+     "end": 0.554
+    },
+    {
+     "text": "his",
+     "start": 0.554,
+     "end": 0.671
+    },
+    {
+     "text": "hands",
+     "start": 0.671,
+     "end": 1.257
+    }
+   ],
+   "takeStart": 24.147,
+   "pauseBefore": 0.15
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_9.wav",
+   "duration": 3.541,
+   "words": [
+    {
+     "text": "Straw",
+     "start": 0.208,
+     "end": 0.56
+    },
+    {
+     "text": "starts",
+     "start": 0.56,
+     "end": 0.833
+    },
+    {
+     "text": "falling",
+     "start": 0.846,
+     "end": 1.315
+    },
+    {
+     "text": "out",
+     "start": 1.328,
+     "end": 1.406
+    },
+    {
+     "text": "of",
+     "start": 1.406,
+     "end": 1.445
+    },
+    {
+     "text": "his",
+     "start": 1.445,
+     "end": 1.549
+    },
+    {
+     "text": "sleeves",
+     "start": 1.549,
+     "end": 2.24
+    },
+    {
+     "text": "Then",
+     "start": 2.669,
+     "end": 2.747
+    },
+    {
+     "text": "his",
+     "start": 2.747,
+     "end": 2.878
+    },
+    {
+     "text": "collar",
+     "start": 2.878,
+     "end": 3.32
+    }
+   ],
+   "takeStart": 25.612,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_10.wav",
+   "duration": 3.294,
+   "words": [
+    {
+     "text": "Without",
+     "start": 0.221,
+     "end": 0.56
+    },
+    {
+     "text": "his",
+     "start": 0.56,
+     "end": 0.703
+    },
+    {
+     "text": "hat",
+     "start": 0.703,
+     "end": 1.041
+    },
+    {
+     "text": "nothing",
+     "start": 1.537,
+     "end": 1.941
+    },
+    {
+     "text": "holds",
+     "start": 1.953,
+     "end": 2.317
+    },
+    {
+     "text": "him",
+     "start": 2.317,
+     "end": 2.474
+    },
+    {
+     "text": "together",
+     "start": 2.474,
+     "end": 3.073
+    }
+   ],
+   "takeStart": 29.154,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_11.wav",
+   "duration": 2.936,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.221,
+     "end": 0.338
+    },
+    {
+     "text": "sags",
+     "start": 0.338,
+     "end": 1.003
+    },
+    {
+     "text": "and",
+     "start": 1.237,
+     "end": 1.328
+    },
+    {
+     "text": "drops",
+     "start": 1.328,
+     "end": 1.693
+    },
+    {
+     "text": "into",
+     "start": 1.693,
+     "end": 1.862
+    },
+    {
+     "text": "a",
+     "start": 1.862,
+     "end": 1.914
+    },
+    {
+     "text": "pile",
+     "start": 1.927,
+     "end": 2.279
+    },
+    {
+     "text": "of",
+     "start": 2.279,
+     "end": 2.357
+    },
+    {
+     "text": "hay",
+     "start": 2.357,
+     "end": 2.721
+    }
+   ],
+   "takeStart": 32.448,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_12.wav",
+   "duration": 4.232,
+   "words": [
+    {
+     "text": "Rule",
+     "start": 0.215,
+     "end": 0.553
+    },
+    {
+     "text": "three",
+     "start": 0.736,
+     "end": 1.061
+    },
+    {
+     "text": "was",
+     "start": 1.074,
+     "end": 1.244
+    },
+    {
+     "text": "never",
+     "start": 1.257,
+     "end": 1.53
+    },
+    {
+     "text": "nonsense",
+     "start": 1.53,
+     "end": 2.298
+    },
+    {
+     "text": "The",
+     "start": 2.715,
+     "end": 2.767
+    },
+    {
+     "text": "hat",
+     "start": 2.767,
+     "end": 3.053
+    },
+    {
+     "text": "is",
+     "start": 3.067,
+     "end": 3.171
+    },
+    {
+     "text": "what",
+     "start": 3.171,
+     "end": 3.275
+    },
+    {
+     "text": "makes",
+     "start": 3.275,
+     "end": 3.496
+    },
+    {
+     "text": "him",
+     "start": 3.496,
+     "end": 3.613
+    },
+    {
+     "text": "walk",
+     "start": 3.626,
+     "end": 4.03
+    }
+   ],
+   "takeStart": 35.384,
+   "pauseBefore": 0.25
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_13.wav",
+   "duration": 3.659,
+   "words": [
+    {
+     "text": "You",
+     "start": 0.202,
+     "end": 0.293
+    },
+    {
+     "text": "stay",
+     "start": 0.293,
+     "end": 0.527
+    },
+    {
+     "text": "in",
+     "start": 0.527,
+     "end": 0.592
+    },
+    {
+     "text": "the",
+     "start": 0.605,
+     "end": 0.657
+    },
+    {
+     "text": "hay",
+     "start": 0.657,
+     "end": 1.113
+    },
+    {
+     "text": "until",
+     "start": 1.178,
+     "end": 1.556
+    },
+    {
+     "text": "sunrise",
+     "start": 1.556,
+     "end": 2.415
+    },
+    {
+     "text": "holding",
+     "start": 2.572,
+     "end": 2.91
+    },
+    {
+     "text": "his",
+     "start": 2.91,
+     "end": 3.027
+    },
+    {
+     "text": "hat",
+     "start": 3.04,
+     "end": 3.444
+    }
+   ],
+   "takeStart": 39.616,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_14.wav",
+   "duration": 2.461,
+   "words": [
+    {
+     "text": "Grandpa",
+     "start": 0.215,
+     "end": 0.605
+    },
+    {
+     "text": "climbs",
+     "start": 0.605,
+     "end": 0.944
+    },
+    {
+     "text": "down",
+     "start": 0.944,
+     "end": 1.373
+    },
+    {
+     "text": "and",
+     "start": 1.543,
+     "end": 1.621
+    },
+    {
+     "text": "hugs",
+     "start": 1.621,
+     "end": 1.998
+    },
+    {
+     "text": "you",
+     "start": 2.011,
+     "end": 2.246
+    }
+   ],
+   "takeStart": 43.275,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_15.wav",
+   "duration": 1.315,
+   "words": [
+    {
+     "text": "That's",
+     "start": 0.215,
+     "end": 0.345
+    },
+    {
+     "text": "when",
+     "start": 0.345,
+     "end": 0.436
+    },
+    {
+     "text": "you",
+     "start": 0.449,
+     "end": 0.579
+    },
+    {
+     "text": "feel",
+     "start": 0.579,
+     "end": 0.944
+    },
+    {
+     "text": "it",
+     "start": 0.944,
+     "end": 1.1
+    }
+   ],
+   "takeStart": 45.736,
+   "pauseBefore": 0.25
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_16.wav",
+   "duration": 2.441,
+   "words": [
+    {
+     "text": "Straw",
+     "start": 0.215,
+     "end": 0.709
+    },
+    {
+     "text": "poking",
+     "start": 1.152,
+     "end": 1.504
+    },
+    {
+     "text": "out",
+     "start": 1.517,
+     "end": 1.608
+    },
+    {
+     "text": "of",
+     "start": 1.608,
+     "end": 1.647
+    },
+    {
+     "text": "his",
+     "start": 1.647,
+     "end": 1.751
+    },
+    {
+     "text": "sleeve",
+     "start": 1.751,
+     "end": 2.233
+    }
+   ],
+   "takeStart": 47.051,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/rules-scarecrow-2/line_17.wav",
+   "duration": 3.139,
+   "words": [
+    {
+     "text": "Grandpa",
+     "start": 0.209,
+     "end": 0.624
+    },
+    {
+     "text": "took",
+     "start": 0.638,
+     "end": 0.873
+    },
+    {
+     "text": "the",
+     "start": 0.886,
+     "end": 0.964
+    },
+    {
+     "text": "hat",
+     "start": 0.964,
+     "end": 1.38
+    },
+    {
+     "text": "in 1931",
+     "start": 1.484,
+     "end": 2.709
+    }
+   ],
+   "takeStart": 49.492,
+   "pauseBefore": 0.35
+  }
+ ],
+ "flow": true,
+ "take": "narration/rules-scarecrow-2/take.mp3"
+}

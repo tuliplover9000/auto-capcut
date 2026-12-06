@@ -222,7 +222,8 @@
         "status": "posted",
         "id": "tz0_IisDga8",
         "url": "https://youtube.com/shorts/tz0_IisDga8",
-        "publishAt": "2026-12-06T02:00:00Z"
+        "publishAt": "2026-12-06T02:00:00Z",
+        "notified": "2026-12-06T02:05:03Z"
       },
       "instagram": {
         "status": "queued"
@@ -322,7 +323,8 @@
         "status": "posted",
         "id": "He1Fy38s2BQ",
         "url": "https://youtube.com/shorts/He1Fy38s2BQ",
-        "publishAt": "2026-12-05T23:00:00Z"
+        "publishAt": "2026-12-05T23:00:00Z",
+        "notified": "2026-12-05T23:05:04Z"
       },
       "instagram": {
         "status": "queued"
@@ -464,6 +466,22 @@
       "caption": "Grandpa hid you in the hay and gave you 3 rules. Then the Scarecrow broke his own pattern 😨\nA: take the hat, or B: freeze? Comment A or B 👇 Answer in Part 2.\n#horrorstory #scarystories #creepy #rules #wouldyourather #scarecrow #animation #3danimation",
       "slot": "2026-12-09T02:00:00Z",
       "added": "2026-12-05T20:37:36Z",
+      "youtube": {
+        "status": "posted",
+        "id": "Lim2u75wl10",
+        "url": "https://youtube.com/shorts/Lim2u75wl10",
+        "publishAt": "2026-12-09T02:00:00Z"
+      },
+      "instagram": {
+        "status": "queued"
+      }
+    },
+    {
+      "file": "C:\\Users\\zhrui\\Capcut Video\\Faceless Explainers\\31 Rules 1 - Part 2 the answer.mp4",
+      "title": "The Scarecrow Rules: Part 2, the Answer (Watch Grandpa's Sleeve) #shorts",
+      "caption": "B gets you a pole and a hat. A breaks rule one... and the Scarecrow falls apart 😳\nBut why does Grandpa have straw in his sleeve? Did you pick right?\n#horrorstory #scarystories #creepy #rules #scarecrow #plottwist #animation #3danimation",
+      "slot": "2026-12-09T19:00:00Z",
+      "added": "2026-12-06T07:41:07Z",
       "youtube": {
         "status": "queued"
       },

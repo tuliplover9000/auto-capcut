@@ -11,41 +11,41 @@ import {Bale, BARN, Barn, Cornfield, CrowPose, HayPile, Ladder, Lantern, Moon, P
 import {captions, FightEpisode, Timing} from '../fight/timeline';
 import {FPS, StoryEpisode, buildPlan} from '../story/timeline';
 
-const heavy = loadMontserrat('normal', {weights: ['800', '900'], subsets: ['latin']}).fontFamily;
+export const heavy = loadMontserrat('normal', {weights: ['800', '900'], subsets: ['latin']}).fontFamily;
 export const END_EXTRA = 2.2;
 
 // ───────────────────────── world layout ─────────────────────────
-const HAY = V(-1.4, 0, 1.3);
-const PIP_AT = V(-1.4, -0.42, 1.36);
-const PIP_HEAD = V(-1.4, 1.0, 1.36);
-const GP0 = V(-2.7, 0, 1.15);
-const LAD_BASE = V(1.5, 0, -0.75);
-const LAD_TOP = V(1.5, 3.0, -1.3);
-const POLE = V(30, 0, -30);
-const ROAD_X = 60;
-const DOOR_BARN = V(70.5, 0, -14);
-const DOOR_X = DOOR_BARN.x - BARN.hd; // world x of that barn's door
-const STOP = V(0.4, 0, 1.0);
-const LEAN_AT = V(0.1, 0, 1.2);
-const LEAN_HEAD = V(-0.66, 1.45, 1.22);
-const MOON_DIR = V(0.12, 0.5, -1).normalize();
-const MOON_P: THREE.Vector3Tuple = [POLE.x + MOON_DIR.x * 300, MOON_DIR.y * 300, POLE.z + MOON_DIR.z * 300];
-const GRANDPA: Outfit = {coat: '#7b5a3a', hat: '#5a6a7a', trim: '#e6dcc8', boots: '#3b2a20', skin: '#f3ece0', bare: true, beard: '#f1efe9'};
-const TREES = [
+export const HAY = V(-1.4, 0, 1.3);
+export const PIP_AT = V(-1.4, -0.42, 1.36);
+export const PIP_HEAD = V(-1.4, 1.0, 1.36);
+export const GP0 = V(-2.7, 0, 1.15);
+export const LAD_BASE = V(1.5, 0, -0.75);
+export const LAD_TOP = V(1.5, 3.0, -1.3);
+export const POLE = V(30, 0, -30);
+export const ROAD_X = 60;
+export const DOOR_BARN = V(70.5, 0, -14);
+export const DOOR_X = DOOR_BARN.x - BARN.hd; // world x of that barn's door
+export const STOP = V(0.4, 0, 1.0);
+export const LEAN_AT = V(0.1, 0, 1.2);
+export const LEAN_HEAD = V(-0.66, 1.45, 1.22);
+export const MOON_DIR = V(0.12, 0.5, -1).normalize();
+export const MOON_P: THREE.Vector3Tuple = [POLE.x + MOON_DIR.x * 300, MOON_DIR.y * 300, POLE.z + MOON_DIR.z * 300];
+export const GRANDPA: Outfit = {coat: '#7b5a3a', hat: '#5a6a7a', trim: '#e6dcc8', boots: '#3b2a20', skin: '#f3ece0', bare: true, beard: '#f1efe9'};
+export const TREES = [
   {p: [8, 0, -12] as THREE.Vector3Tuple, s: 1.5, hue: 3}, {p: [-9, 0, -16] as THREE.Vector3Tuple, s: 1.7, hue: 2},
   {p: [24, 0, -42] as THREE.Vector3Tuple, s: 1.8, hue: 3}, {p: [38, 0, -45] as THREE.Vector3Tuple, s: 2.0, hue: 2},
   {p: [52, 0, -30] as THREE.Vector3Tuple, s: 1.6, hue: 0}, {p: [67, 0, -32] as THREE.Vector3Tuple, s: 1.9, hue: 3},
   {p: [54, 0, -6] as THREE.Vector3Tuple, s: 1.5, hue: 1}, {p: [66, 0, -2] as THREE.Vector3Tuple, s: 1.7, hue: 2},
 ];
-const HOLES: [number, number, number, number][] = [[-5.4, 5.4, -7.4, 7.4], [62, 78, -22, -6], [41, 56, -32, -16], [24, 36, -36, -24]];
+export const HOLES: [number, number, number, number][] = [[-5.4, 5.4, -7.4, 7.4], [62, 78, -22, -6], [41, 56, -32, -16], [24, 36, -36, -24]];
 
 // ───────────────────────── per-line shot data ─────────────────────────
 type SceneId = 'barn' | 'field' | 'road' | 'door' | 'end';
 type ShotFn = (u: number, d: number) => Cam; // u = seconds into the line, d = line duration
-const cam = (pos: THREE.Vector3, look: THREE.Vector3, fov: number, focus: number, coc: number): Cam => ({pos, look, fov, focus, coc});
-const push = (a: Cam, b: Cam, k: number): Cam => ({pos: a.pos.clone().lerp(b.pos, k), look: a.look.clone().lerp(b.look, k), fov: lerp(a.fov, b.fov, k), focus: lerp(a.focus, b.focus, k), coc: lerp(a.coc, b.coc, k)});
+export const cam = (pos: THREE.Vector3, look: THREE.Vector3, fov: number, focus: number, coc: number): Cam => ({pos, look, fov, focus, coc});
+export const push = (a: Cam, b: Cam, k: number): Cam => ({pos: a.pos.clone().lerp(b.pos, k), look: a.look.clone().lerp(b.look, k), fov: lerp(a.fov, b.fov, k), focus: lerp(a.focus, b.focus, k), coc: lerp(a.coc, b.coc, k)});
 const dist = (a: THREE.Vector3, b: THREE.Vector3) => a.distanceTo(b);
-const ecu = (from: THREE.Vector3, at: THREE.Vector3, fov: number, coc: number) => cam(from, at, fov, dist(from, at), coc);
+export const ecu = (from: THREE.Vector3, at: THREE.Vector3, fov: number, coc: number) => cam(from, at, fov, dist(from, at), coc);
 const crowHeadAt = (base: THREE.Vector3) => base.clone().add(V(0, 1.78, 0));
 
 const SHOTS: {scene: SceneId; shot: ShotFn}[] = [
@@ -234,8 +234,8 @@ const Scene: React.FC<{c: Ctx; shot: Cam; scene: SceneId; f: number}> = ({c, sho
 };
 
 // ───────────────────────── HUD ─────────────────────────
-const RULES = [{n: 1, text: "DON'T MOVE"}, {n: 2, text: 'NEVER LOOK AT HIS FACE'}, {n: 3, text: 'IF HE OFFERS HIS HAT, TAKE IT'}];
-const Badge: React.FC<{n: number; text: string; big: boolean; flash: number; pop: number}> = ({n, text, big, flash, pop}) => {
+export const RULES = [{n: 1, text: "DON'T MOVE"}, {n: 2, text: 'NEVER LOOK AT HIS FACE'}, {n: 3, text: 'IF HE OFFERS HIS HAT, TAKE IT'}];
+export const Badge: React.FC<{n: number; text: string; big: boolean; flash: number; pop: number}> = ({n, text, big, flash, pop}) => {
   const red = `rgba(214,40,40,${0.35 + 0.65 * flash})`;
   return big ? (
     <div style={{transform: `scale(${pop})`, textAlign: 'center', fontFamily: heavy, fontWeight: 900}}>

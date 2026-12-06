@@ -104,6 +104,8 @@ export type CrowPose = {
   armsOut?: number; // 0..1 crucifix pose (on the pole)
   handR?: THREE.Vector3; handL?: THREE.Vector3; // local targets
   hatInHand?: boolean;
+  hatless?: boolean; // no hat anywhere (it is drawn by the caller)
+  wilt?: number; // 0..1 straw falls out: tufts shrink, limbs and head droop
   bend?: number; // 0..1 fold forward at the hips
   tilt?: number; // head roll (radians)
   look?: number; // head yaw
@@ -169,8 +171,9 @@ export const CrowHat: React.FC<{kit: ReturnType<typeof useCrowKit>}> = ({kit}) =
   </group>
 );
 export const Scarecrow: React.FC<{at: THREE.Vector3; rotY?: number; pose: CrowPose; kit: ReturnType<typeof useCrowKit>; scale?: number}> = ({at, rotY = 0, pose, kit, scale = 1}) => {
-  const {walk = 0, walkAmt = 0, armsOut = 0, hatInHand = false, bend = 0, tilt = 0, look = 0, glint = 0.6, grin = 0.4} = pose;
-  drawCrowFace(kit.ctx, glint, grin);
+  const {walk = 0, walkAmt = 0, armsOut = 0, hatInHand = false, hatless = false, bend = 0, tilt = 0, look = 0, glint = 0.6, grin = 0.4, wilt = 0} = pose;
+  drawCrowFace(kit.ctx, glint * (1 - wilt), grin * (1 - wilt * 0.6));
+  const sk = 1 - wilt * 0.92; // straw scale
   kit.faceTex.needsUpdate = true;
   const rock = Math.sin(walk) * 0.09 * walkAmt; // stiff side-to-side rock
   const step = (s: number) => ({z: Math.sin(walk + (s > 0 ? 0 : Math.PI)) * 0.16 * walkAmt, y: Math.max(0, Math.cos(walk + (s > 0 ? 0 : Math.PI))) * 0.07 * walkAmt});
@@ -183,6 +186,7 @@ export const Scarecrow: React.FC<{at: THREE.Vector3; rotY?: number; pose: CrowPo
     let h = idle.clone().lerp(out, armsOut);
     if (s > 0 && pose.handR) h = pose.handR.clone();
     if (s < 0 && pose.handL) h = pose.handL.clone();
+    h.lerp(V(0.26 * s, 0.62, 0.22), wilt * 0.75);
     const e = elbow(a, h, 0.32, 0.34, V(0.5 * s, -0.6, -0.4));
     return {a, e, h, s};
   });
@@ -195,21 +199,21 @@ export const Scarecrow: React.FC<{at: THREE.Vector3; rotY?: number; pose: CrowPo
           <group key={'b' + l.s} position={[l.ankle.x, l.ankle.y - 0.04, l.ankle.z + 0.04]}>
             <mesh geometry={kit.bootGeo} material={kit.boot} scale={[0.95, 0.6, 1.5]} castShadow />
             <mesh geometry={kit.bootGeo} material={hullMat(0.012)} scale={[0.95, 0.6, 1.5]} />
-            <mesh geometry={kit.handGeo} material={kit.straw} position={[0, 0.1, -0.03]} rotation={[Math.PI, 0, 0]} scale={0.6} />
+            <mesh geometry={kit.handGeo} material={kit.straw} position={[0, 0.1, -0.03]} rotation={[Math.PI, 0, 0]} scale={0.6 * sk} />
           </group>
         ))}
         {/* upper body folds forward at the hips */}
         <group position={[0, hip, 0]} rotation={[bend * 0.95, 0, 0]}>
           <group position={[0, -hip, 0]}>
             <Ink g={kit.coatGeo} m={kit.coat} w={0.014} />
-            <mesh geometry={kit.hemGeo} material={kit.straw} castShadow />
-            <mesh geometry={kit.collarGeo} material={kit.straw} position={[0, 1.33, 0]} castShadow />
+            <mesh geometry={kit.hemGeo} material={kit.straw} castShadow scale={[1, 1 - wilt * 0.6, 1]} position={[0, wilt * 0.24, 0]} />
+            <mesh geometry={kit.collarGeo} material={kit.straw} position={[0, 1.33, 0]} scale={sk} castShadow />
             <mesh geometry={kit.ropeGeo} material={kit.rope} position={[0, 1.4, 0]} rotation={[Math.PI / 2, 0, 0]} />
             {arms.map((a) => <Seg key={a.s} a={a.a} b={a.e} r={0.028} m={kit.wood} />)}
             {arms.map((a) => <Seg key={'f' + a.s} a={a.e} b={a.h} r={0.026} m={kit.wood} />)}
             {arms.map((a) => (
               <group key={'h' + a.s} position={a.h} rotation={[0, 0, a.s * 0.4]}>
-                <mesh geometry={kit.handGeo} material={kit.straw} castShadow />
+                <mesh geometry={kit.handGeo} material={kit.straw} scale={sk} castShadow />
               </group>
             ))}
             {hatInHand ? (
@@ -217,12 +221,12 @@ export const Scarecrow: React.FC<{at: THREE.Vector3; rotY?: number; pose: CrowPo
                 <CrowHat kit={kit} />
               </group>
             ) : null}
-            <group position={[0, 1.72, 0.02]} rotation={[bend * 0.5, look, tilt]}>
+            <group position={[0, 1.72, 0.02]} rotation={[bend * 0.5 + wilt * 0.5, look, tilt + wilt * 0.4]}>
               <group scale={[1, 1.08, 0.96]}>
                 <Ink g={kit.headGeo} m={kit.burlap} w={0.012} />
                 <mesh geometry={kit.faceGeo} material={kit.faceMat} renderOrder={2} />
               </group>
-              {!hatInHand ? <group position={[0, 0.25, -0.02]} rotation={[-0.12, 0, 0.12]}><CrowHat kit={kit} /></group> : null}
+              {!hatInHand && !hatless ? <group position={[0, 0.25, -0.02]} rotation={[-0.12, 0, 0.12]}><CrowHat kit={kit} /></group> : null}
             </group>
           </group>
         </group>

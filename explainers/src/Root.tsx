@@ -54,6 +54,9 @@ import circusEp from '../episodes/chain-circus.json';
 import circusTiming from '../episodes/chain-circus.timing.json';
 import {VolcanoCabin} from './upgrade/Volcano';
 import {RulesScarecrow, rulesFrames} from './sunny/Rules';
+import {RulesScarecrow2, rules2Frames} from './sunny/Rules2';
+import rules2Ep from '../episodes/rules-scarecrow-2.json';
+import rules2Timing from '../episodes/rules-scarecrow-2.timing.json';
 import rulesEp from '../episodes/rules-scarecrow.json';
 import rulesTiming from '../episodes/rules-scarecrow.timing.json';
 import {FindRounds, REVEAL_END, ROUNDS_END} from './rounds/Rounds';
@@ -298,6 +301,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: rulesEp as StoryEpisode, timing: rulesTiming as FightTiming}}
       durationInFrames={rulesFrames(rulesEp as StoryEpisode, rulesTiming as FightTiming)}
+    />
+    <Composition
+      id="RulesScarecrow2"
+      component={RulesScarecrow2}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: rules2Ep as unknown as StoryEpisode, timing: rules2Timing as FightTiming}}
+      durationInFrames={rules2Frames(rules2Ep as unknown as StoryEpisode, rules2Timing as FightTiming)}
     />
     <Composition
       id="VolcanoCabin"
