@@ -110,12 +110,33 @@ def _store_token(tok: dict) -> None:
     _save(TOKEN_FILE, tok)
 
 
-def cmd_setup(_args) -> None:
-    print("Paste the values from developers.tiktok.com > your app > Credentials.")
-    key = input("Client key: ").strip()
-    sec = getpass("Client secret (hidden): ").strip()
-    if not key or not sec:
-        raise SystemExit("Both values are required.")
+def _clip(clear: bool = False) -> str:
+    """Read (and optionally wipe) the Windows clipboard without echoing it."""
+    import subprocess
+    ps = ["powershell", "-NoProfile", "-Command"]
+    val = subprocess.run(ps + ["Get-Clipboard -Raw"], capture_output=True, text=True).stdout.strip()
+    if clear:
+        subprocess.run(ps + ["Set-Clipboard -Value ' '"], capture_output=True)
+    return val
+
+
+def cmd_setup(args) -> None:
+    print("Values come from developers.tiktok.com > your app > Sandbox > Credentials.")
+    if "--paste" in args:  # old behaviour, for a real console window
+        key = input("Client key: ").strip()
+        sec = getpass("Client secret (hidden): ").strip()
+    else:
+        # Clipboard mode: nothing is pasted or printed, so it works in any terminal.
+        input("1) Copy the CLIENT KEY in Chrome, then press Enter here... ")
+        key = _clip()
+        print(f"   got a key, {len(key)} characters")
+        input("2) Copy the CLIENT SECRET in Chrome, then press Enter here... ")
+        sec = _clip(clear=True)
+        if sec == key:
+            raise SystemExit("The clipboard still held the client key - copy the SECRET, then run setup again.")
+        print(f"   got a secret, {len(sec)} characters (clipboard wiped)")
+    if not key or not sec or " " in key or " " in sec:
+        raise SystemExit("Both values are required (and contain no spaces) - run setup again.")
     _save(APP_FILE, {"client_key": key, "client_secret": sec})
     print(f"Saved to {APP_FILE} (outside the repo). Next: python scripts/tiktok_drafts.py auth")
 
