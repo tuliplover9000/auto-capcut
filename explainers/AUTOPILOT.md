@@ -15,10 +15,15 @@ to run only when they aren't using Claude heavily, so the gate in step 0 is bind
 Stop (log the reason, no notification) if ANY of these holds:
 1. `posting/autopilot.lock` exists and is under 8 h old (another run is building).
    Otherwise create it now with the current time; delete it at the end of the run, also on failure.
-2. Usage: call `mcp__ccd_session_mgmt__get_usage`. Skip if the **5-hour window is over 20 %**
-   (the user is active) or **weekly is over 65 %** (save what is left for the user).
+2. Usage: call `mcp__ccd_session_mgmt__get_usage`. Skip if the **5-hour window is over 50 %**
+   (the user is active) or **weekly is over 85 %** (save what is left for the user).
+   Record both numbers at the start and at the end of the run in the log line
+   (`usage 5h a%→b%, week c%→d%`).
 3. Another Claude session was active in the last 30 min
    (`mcp__ccd_session_mgmt__list_sessions`; ignore this run's own session and other scheduled runs).
+
+Override: if `posting/autopilot-force` exists, skip checks 2–5 (the user asked for a run
+right now), delete that file, and go.
 4. Backlog: `python scripts/autopost.py list`. Skip if 6 or more rows are not `YO:posted`
    (YouTube) (3 slots a day; building more only stacks up).
 5. Already 3 episodes BUILT today in the log.
