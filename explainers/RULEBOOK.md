@@ -1,6 +1,6 @@
 # The Rule Book: retention rules for every explainer Short
 
-v1, 2026-11-28. It is built from 7 independent research tracks plus a cross-check round in which each track audited the other six.
+v1.1, 2026-12-12 (adds decoy-construction rules, H6, rig camera, M7 critic, M8 YouTube curves; source: research/skills-review-2026-12-12.md). v1, 2026-11-28. It is built from 7 independent research tracks plus a cross-check round in which each track audited the other six.
 - Evidence: `research/retention-2026-11/` (01–07 findings, xcheck-01…07, ERRATA).
 - Every rule is tagged with its strongest evidence:
   - **[OWN]**: our 15 TikTok posts.
@@ -78,6 +78,7 @@ Our channel splits cleanly:
   - Challenge formats also show a task card (≤6 words, top edge at y ≥ 240) and the timer at frame 0.
   - The card alone predicts nothing (7/11 flops had one). It is hygiene, and it only works on top of H1. [OWN]
   - Passive formats print no question. [S niche-data]
+- **H6 DEFAULT (A/B, v1.1): frame-0 motion.** Frame 0 is already moving; the largest element fills ≥40% of the frame and moves from frame 1; the first spoken word starts ≤0.5 s; every spoken line gets a visual change. [C Ootto virality: one creator, 262 posts / 3.5M views; same hook scored 522 vs 35,834 views and the difference was on-screen motion] Test against our hits before promoting to MUST.
 - **H5 MUST: every promise in the hook happens on screen**, and every number in it is literally true.
   - "In 15 seconds" means the victim's event lands at 15 s.
   - YouTube penalises openings that don't deliver; it predicts satisfaction from surveys. [A]
@@ -94,11 +95,18 @@ Our channel splits cleanly:
   - show a countdown on screen, with an audible tick every 1 s.
   - Our hits' longest gaps are 2.3–3.7 s. [OWN, B suspense research]
 - **S3 DEFAULT: outside the test window, something new every ≤3 s** (a camera move, a caption pulse, a new object, a new number).
+  - Camera: use `src/lib/rig.ts` (v1.1): always-on breathing + Ken Burns pushes + beat kicks + whip pans between reveal steps; calm (no kicks/whips) inside the read window. We were static 95% of the time vs ~80% moving for the benchmark channel.
   - Cuts are not required: a 75.3M hit has 1 cut. [S]
   - `metrics.py` misses dissolves, so don't trust its cut count alone.
 - **S4 MUST: build one decoy that catches most viewers.**
   - This is the trap, not a trick: a visible, plausible wrong answer most first-time viewers commit to. The Sandcastle crab ("If you said the crab… watch again") is the template.
   - **If no decoy exists, drop the idea.** [B near-miss & curiosity research · S Zack D. hits]
+  - **How to build the decoy** (v1.1, mystery-fiction conventions [C wordflowlab mystery-novel-conventions], matched by our own #32 cold test):
+    - It has **real visible evidence** on screen (the swimming rat sits right next to elephant A), and the hook primes it ("a rat can eat an elephant").
+    - **One taught rule kills it.** If no teach-phase rule disproves the decoy, it is a cheat, not a trap.
+    - Every clue for the real answer is **visible before 75% of runtime**; nothing hidden, nothing introduced after the countdown.
+    - Mix clue difficulty: one obvious, the key one subtle-but-visible (C5), never hidden.
+    - Optional experiment: the narrator confidently states the decoy mid-video, then overturns it (comment magnet without a CTA). Label it.
 - **S5 MUST 🤖: the core answer lands at 75–85% of runtime**, and the video ends at most 11 s after it. [OWN: chain hits 79–84%; flops resolved at 56–68%, then talked for 18–32 s]
 - **S6 DEFAULT: reveal as a ladder.** Rewind or replay, one link per step, a new step every ≤3.5 s, with a zoom push on each key link.
 - **S7 MUST: chain links are "but" / "therefore", never "and then".** Every link physically causes the next one. [C Parker/Stone · OWN]
@@ -197,6 +205,11 @@ Our channel splits cleanly:
 
 ---
 
+- **M7 MUST (v1.1): independent critic pass before posting.** A fresh agent that did not build the episode watches contact sheets + the phone-size test frame, scores it against this RULEBOOK, and ties every lost point to a timestamp. Fix only what it flags, then re-render. (Builder self-review is lenient: one published comparison scored the same render 6.5 by its builder vs 4.2 by an independent critic [C nocodehack/make-short].) Procedure: the `explainer-critic` skill.
+- **M8 (v1.1): YouTube retention curves** come from `scripts/yt_retention.py pull` (official Analytics API, read-only). Read "half gone at X%" and the biggest drop next to the beat map.
+
+---
+
 ## Pre-post checklist (paste into every Episode Brief)
 
 ```
@@ -204,7 +217,7 @@ FORMAT  [ ] F1 look-task  [ ] F2 verifiable by eye  [ ] F4 not a known riddle ke
 HOOK    [ ] H1 frame0 = playable field   [ ] H2 🤖 ≤13 words, ends ≤3.6s, event/mystery, no "learn" in sent. 1
         [ ] H3 🤖 task verb ≤5.5s  [ ] H4 arrow ≤2s + card + timer   [ ] H5 promise shown, numbers true
 STRUCT  [ ] S1 test ≤5s (teach ≤10s)  [ ] S2 event ≤1.5s avg / ≤4s gap, still ≤6s, ticking countdown
-        [ ] S4 decoy scripted: ____   [ ] S5 🤖 answer at 75–85%, ≤11s after
+        [ ] S4 decoy scripted: ____ (visible evidence + the rule that kills it: ____)   [ ] S5 🤖 answer at 75–85%, ≤11s after
         [ ] S7 every link causes the next  [ ] S8 statement kicker ≤3s, no new question, no CTA
 HARD    [ ] D1 cold test: commit __/5  solve __/5  verify __/5   [ ] D2 no size/hidden/reading
 VISUAL  [ ] C5 clue: motion ≥40px & travels ≥80px, or static ≥80px; contrast ≥3:1
@@ -213,5 +226,5 @@ VISUAL  [ ] C5 clue: motion ≥40px & travels ≥80px, or static ≥80px; contra
 AUDIO   [ ] A1 🤖 ≤200 wpm line-level  [ ] A2 no audio-only clue  [ ] A3 music ≥10 dB under VO
         [ ] A4 🤖 −14±1 LUFS, TP ≤ −1 dBTP
 PACKAGE [ ] P1 title  [ ] P2 description + 3–5 tags, no #fyp  [ ] P3 noun spoken ≤3s + on screen
-MEASURE [ ] M2 the ONE variable this post tests: ____   [ ] 24 h check booked
+MEASURE [ ] M2 the ONE variable this post tests: ____   [ ] 24 h check booked   [ ] M7 critic score __/10, fixes done
 ```
