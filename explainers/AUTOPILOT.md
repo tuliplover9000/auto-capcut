@@ -12,6 +12,8 @@ to run only when they aren't using Claude heavily, so the gate in step 0 is bind
 
 ## 0. Gate: stop early and cheaply when it isn't a good time
 
+The numbers in THIS file win over any numbers quoted in the scheduled task's prompt.
+
 Stop (log the reason, no notification) if ANY of these holds:
 1. `posting/autopilot.lock` exists and is under 8 h old (another run is building).
    Otherwise create it now with the current time; delete it at the end of the run, also on failure.
