@@ -356,7 +356,7 @@ export const Jungle: React.FC<{episode: StoryEpisode; timing: Timing}> = ({episo
       {slam}
 
       {/* audio */}
-      <Audio src={staticFile(`music/${ep.id}.wav`)} volume={0.55} />
+      <Audio src={staticFile(`music/${ep.id}.wav`)} volume={0.62} />
       {timing.lines.map((ln, i) => (
         <Sequence key={i} from={Math.round(plan.lineStarts[i] * FPS)}><Audio src={staticFile(ln.file)} /></Sequence>
       ))}
