@@ -36,7 +36,7 @@ const B_ELE: [number, number] = [cx(0), cy(2)];
 const B_LION: [number, number] = [cx(0), cy(1)];
 const C_ELE: [number, number] = [cx(4), cy(0)];
 const C_CAT: [number, number] = [cx(5), cy(0)];
-const CHIP: Record<string, [number, number]> = {A: [A_ELE[0], A_ELE[1] + 64], B: [B_ELE[0], B_ELE[1] + 64], C: [C_ELE[0], C_ELE[1] + 64]};
+const CHIP: Record<string, [number, number]> = {A: [A_ELE[0], A_ELE[1] + 80], B: [B_ELE[0], B_ELE[1] + 80], C: [C_ELE[0], C_ELE[1] + 80]};
 
 /** lunge toward a target and bounce back: returns 0..1..0 */
 const lungeK = (s: number, t0: number) => {
@@ -80,8 +80,8 @@ const Splash: React.FC<{x: number; y: number; s: number; t0: number}> = ({x, y, 
 };
 const Chip: React.FC<{L: string; x: number; y: number; k: number; state: 'q' | 'no' | 'yes'}> = ({L, x, y, k, state}) => (
   <g transform={`translate(${x} ${y}) scale(${k})`}>
-    <circle r={32} fill={state === 'yes' ? '#7be07b' : state === 'no' ? '#c9c4ba' : '#ffd23f'} stroke="#1b1b22" strokeWidth={6} />
-    <text y={14} textAnchor="middle" fontFamily={heavy} fontWeight={900} fontSize={40} fill="#1b1b22">{L}</text>
+    <circle r={27} fill={state === 'yes' ? '#7be07b' : state === 'no' ? '#c9c4ba' : '#ffd23f'} stroke="#1b1b22" strokeWidth={6} />
+    <text y={12} textAnchor="middle" fontFamily={heavy} fontWeight={900} fontSize={34} fill="#1b1b22">{L}</text>
   </g>
 );
 
@@ -314,7 +314,9 @@ export const Jungle: React.FC<{episode: StoryEpisode; timing: Timing}> = ({episo
       <div style={camStyle}>
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           <Board x0={BX} y0={BY} t={s} trapGlow={trapGlow} />
-          {/* A: rat swimming beside the elephant */}
+          {/* A: rat swimming beside the elephant - a wake so 'in the water' reads at phone size */}
+          <ellipse cx={A_RAT[0]} cy={A_RAT[1] + 6} rx={50} ry={47} fill="#bfe6fb" opacity={0.9} />
+          {[0, 0.5].map((d) => { const u = (s * 0.8 + d) % 1; return <ellipse key={d} cx={A_RAT[0]} cy={A_RAT[1] + 6} rx={46 + u * 14} ry={43 + u * 12} fill="none" stroke="#fff" strokeWidth={5 * (1 - u)} opacity={1 - u} />; })}
           <Piece a="elephant" team="blue" x={A_ELE[0]} y={A_ELE[1]} s={PS} />
           <Piece a="rat" team="red" x={lerp(A_RAT[0], A_RAT[0] + 70, ratA)} y={A_RAT[1]} s={PS} />
           <Splash x={A_RAT[0]} y={A_RAT[1]} s={s} t0={T('swim')} />
