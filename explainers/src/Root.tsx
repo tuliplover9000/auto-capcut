@@ -74,6 +74,9 @@ import irrTiming from '../episodes/irredeemable.timing.json';
 import beachEp from '../episodes/chain-beach.json';
 import beachTiming from '../episodes/chain-beach.timing.json';
 import {Blood} from './blood/Blood';
+import {Jungle} from './jungle/Jungle';
+import animalEp from '../episodes/animal-chess.json';
+import animalTiming from '../episodes/animal-chess.timing.json';
 import {PrintSheet} from './prints/PrintSheet';
 import {Prints} from './prints/Prints';
 import {Liar} from './liar/Liar';
@@ -419,6 +422,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: printEp as StoryEpisode, timing: printTiming as FightTiming}}
       durationInFrames={storyFrames(printEp as StoryEpisode, printTiming as FightTiming)}
+    />
+    <Composition
+      id="AnimalChess"
+      component={Jungle}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: animalEp as unknown as StoryEpisode, timing: animalTiming as FightTiming}}
+      durationInFrames={storyFrames(animalEp as unknown as StoryEpisode, animalTiming as FightTiming)}
     />
     <Composition
       id="BloodSpatter"

@@ -1,0 +1,208 @@
+{
+ "id": "animal-chess",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+4%",
+ "flow": true,
+ "gap": 0,
+ "title": "Chinese animal chess: which elephant gets eaten?",
+ "hot": [
+  "rat",
+  "elephant",
+  "spot",
+  "bigger",
+  "water",
+  "trap",
+  "anyone",
+  "which",
+  "a",
+  "swimming",
+  "b",
+  "smaller",
+  "c",
+  "cat",
+  "never"
+ ],
+ "lines": [
+  {
+   "text": "In Chinese animal chess, a rat can eat an elephant.",
+   "scene": "board",
+   "chapter": "ANIMAL CHESS",
+   "note": "",
+   "events": [
+    {
+     "cue": "rat",
+     "kind": "hookRat"
+    },
+    {
+     "cue": "elephant",
+     "kind": "hookEle"
+    }
+   ]
+  },
+  {
+   "text": "Three rules, then you spot which elephant gets eaten.",
+   "scene": "board",
+   "chapter": "ANIMAL CHESS",
+   "note": "",
+   "events": [
+    {
+     "cue": "rules",
+     "kind": "rules"
+    },
+    {
+     "cue": "spot",
+     "kind": "spot"
+    }
+   ]
+  },
+  {
+   "text": "One: bigger animals eat smaller ones.",
+   "scene": "board",
+   "chapter": "RULE 1",
+   "note": "",
+   "events": [
+    {
+     "cue": "bigger",
+     "kind": "r1"
+    },
+    {
+     "cue": "smaller",
+     "kind": "r1eat"
+    }
+   ]
+  },
+  {
+   "text": "Two: the rat eats the elephant, but never from the water.",
+   "scene": "board",
+   "chapter": "RULE 2",
+   "note": "",
+   "events": [
+    {
+     "cue": "rat",
+     "kind": "r2"
+    },
+    {
+     "cue": "elephant",
+     "kind": "r2eat"
+    },
+    {
+     "cue": "never",
+     "kind": "r2water"
+    }
+   ]
+  },
+  {
+   "text": "Three: stand in an enemy trap, and anyone can eat you.",
+   "scene": "board",
+   "chapter": "RULE 3",
+   "note": "",
+   "events": [
+    {
+     "cue": "trap",
+     "kind": "r3"
+    },
+    {
+     "cue": "anyone",
+     "kind": "r3zero"
+    }
+   ]
+  },
+  {
+   "text": "Three elephants. Only one gets eaten. Which one?",
+   "scene": "board",
+   "chapter": "YOUR TURN",
+   "note": "",
+   "pause": 0.2,
+   "events": [
+    {
+     "cue": "elephants",
+     "kind": "test"
+    },
+    {
+     "cue": "Which",
+     "kind": "ask"
+    }
+   ]
+  },
+  {
+   "text": "If you said A, that rat is swimming. It can't bite from the water.",
+   "scene": "board",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 6.0,
+   "events": [
+    {
+     "cue": "A",
+     "kind": "decoyA"
+    },
+    {
+     "cue": "swimming",
+     "kind": "swim"
+    },
+    {
+     "cue": "bite",
+     "kind": "biteA"
+    }
+   ]
+  },
+  {
+   "text": "B? The lion is smaller than the elephant.",
+   "scene": "board",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 0.1,
+   "events": [
+    {
+     "cue": "B",
+     "kind": "decoyB"
+    },
+    {
+     "cue": "smaller",
+     "kind": "biteB"
+    }
+   ]
+  },
+  {
+   "text": "It's C! That elephant is standing in a trap, so even a tiny cat eats it.",
+   "scene": "board",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 0.1,
+   "events": [
+    {
+     "cue": "C",
+     "kind": "answer"
+    },
+    {
+     "cue": "trap",
+     "kind": "trapC"
+    },
+    {
+     "cue": "cat",
+     "kind": "catC"
+    },
+    {
+     "cue": "eats",
+     "kind": "eatC"
+    }
+   ]
+  },
+  {
+   "text": "And the elephant? It can never eat the rat.",
+   "scene": "board",
+   "chapter": "BONUS",
+   "note": "",
+   "pause": 0.2,
+   "events": [
+    {
+     "cue": "elephant",
+     "kind": "kick"
+    },
+    {
+     "cue": "never",
+     "kind": "kickNo"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,596 @@
+{
+ "lines": [
+  {
+   "file": "narration/animal-chess/line_0.wav",
+   "duration": 3.51,
+   "words": [
+    {
+     "text": "In",
+     "start": 0.084,
+     "end": 0.18
+    },
+    {
+     "text": "Chinese",
+     "start": 0.18,
+     "end": 0.613
+    },
+    {
+     "text": "animal",
+     "start": 0.613,
+     "end": 0.877
+    },
+    {
+     "text": "chess",
+     "start": 0.877,
+     "end": 1.442
+    },
+    {
+     "text": "a",
+     "start": 1.647,
+     "end": 1.719
+    },
+    {
+     "text": "rat",
+     "start": 1.719,
+     "end": 2.127
+    },
+    {
+     "text": "can",
+     "start": 2.236,
+     "end": 2.44
+    },
+    {
+     "text": "eat",
+     "start": 2.608,
+     "end": 2.716
+    },
+    {
+     "text": "an",
+     "start": 2.716,
+     "end": 2.788
+    },
+    {
+     "text": "elephant",
+     "start": 2.788,
+     "end": 3.281
+    }
+   ],
+   "takeStart": 0.0,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/animal-chess/line_1.wav",
+   "duration": 3.474,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.228,
+     "end": 0.469
+    },
+    {
+     "text": "rules",
+     "start": 0.469,
+     "end": 1.082
+    },
+    {
+     "text": "then",
+     "start": 1.322,
+     "end": 1.431
+    },
+    {
+     "text": "you",
+     "start": 1.431,
+     "end": 1.538
+    },
+    {
+     "text": "spot",
+     "start": 1.538,
+     "end": 2.032
+    },
+    {
+     "text": "which",
+     "start": 2.043,
+     "end": 2.236
+    },
+    {
+     "text": "elephant",
+     "start": 2.38,
+     "end": 2.74
+    },
+    {
+     "text": "gets",
+     "start": 2.74,
+     "end": 2.933
+    },
+    {
+     "text": "eaten",
+     "start": 2.944,
+     "end": 3.282
+    }
+   ],
+   "takeStart": 3.51,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/animal-chess/line_2.wav",
+   "duration": 2.818,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.192,
+     "end": 0.468
+    },
+    {
+     "text": "bigger",
+     "start": 0.768,
+     "end": 1.058
+    },
+    {
+     "text": "animals",
+     "start": 1.058,
+     "end": 1.478
+    },
+    {
+     "text": "eat",
+     "start": 1.622,
+     "end": 1.766
+    },
+    {
+     "text": "smaller",
+     "start": 1.766,
+     "end": 2.176
+    },
+    {
+     "text": "ones",
+     "start": 2.176,
+     "end": 2.619
+    }
+   ],
+   "takeStart": 6.984,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/animal-chess/line_3.wav",
+   "duration": 4.026,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.198,
+     "end": 0.535
+    },
+    {
+     "text": "the",
+     "start": 0.991,
+     "end": 1.075
+    },
+    {
+     "text": "rat",
+     "start": 1.075,
+     "end": 1.4
+    },
+    {
+     "text": "eats",
+     "start": 1.628,
+     "end": 1.833
+    },
+    {
+     "text": "the",
+     "start": 1.833,
+     "end": 1.929
+    },
+    {
+     "text": "elephant",
+     "start": 1.929,
+     "end": 2.434
+    },
+    {
+     "text": "but",
+     "start": 2.662,
+     "end": 2.806
+    },
+    {
+     "text": "never",
+     "start": 2.806,
+     "end": 3.131
+    },
+    {
+     "text": "from",
+     "start": 3.143,
+     "end": 3.275
+    },
+    {
+     "text": "the",
+     "start": 3.275,
+     "end": 3.347
+    },
+    {
+     "text": "water",
+     "start": 3.347,
+     "end": 3.804
+    }
+   ],
+   "takeStart": 9.802,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/animal-chess/line_4.wav",
+   "duration": 3.858,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.222,
+     "end": 0.547
+    },
+    {
+     "text": "stand",
+     "start": 0.944,
+     "end": 1.268
+    },
+    {
+     "text": "in",
+     "start": 1.268,
+     "end": 1.328
+    },
+    {
+     "text": "an",
+     "start": 1.328,
+     "end": 1.424
+    },
+    {
+     "text": "enemy",
+     "start": 1.436,
+     "end": 1.701
+    },
+    {
+     "text": "trap",
+     "start": 1.701,
+     "end": 2.158
+    },
+    {
+     "text": "and",
+     "start": 2.434,
+     "end": 2.59
+    },
+    {
+     "text": "anyone",
+     "start": 2.722,
+     "end": 3.071
+    },
+    {
+     "text": "can",
+     "start": 3.071,
+     "end": 3.227
+    },
+    {
+     "text": "eat",
+     "start": 3.239,
+     "end": 3.396
+    },
+    {
+     "text": "you",
+     "start": 3.396,
+     "end": 3.636
+    }
+   ],
+   "takeStart": 13.828,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/animal-chess/line_5.wav",
+   "duration": 3.54,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.223,
+     "end": 0.439
+    },
+    {
+     "text": "elephants",
+     "start": 0.523,
+     "end": 1.123
+    },
+    {
+     "text": "Only",
+     "start": 1.509,
+     "end": 1.677
+    },
+    {
+     "text": "one",
+     "start": 1.677,
+     "end": 1.965
+    },
+    {
+     "text": "gets",
+     "start": 1.977,
+     "end": 2.194
+    },
+    {
+     "text": "eaten",
+     "start": 2.194,
+     "end": 2.53
+    },
+    {
+     "text": "Which",
+     "start": 2.915,
+     "end": 3.047
+    },
+    {
+     "text": "one",
+     "start": 3.047,
+     "end": 3.348
+    }
+   ],
+   "takeStart": 17.686,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/animal-chess/line_6.wav",
+   "duration": 3.925,
+   "words": [
+    {
+     "text": "If",
+     "start": 0.192,
+     "end": 0.276
+    },
+    {
+     "text": "you",
+     "start": 0.288,
+     "end": 0.348
+    },
+    {
+     "text": "said",
+     "start": 0.349,
+     "end": 0.577
+    },
+    {
+     "text": "A",
+     "start": 0.589,
+     "end": 0.853
+    },
+    {
+     "text": "that",
+     "start": 1.178,
+     "end": 1.358
+    },
+    {
+     "text": "rat",
+     "start": 1.37,
+     "end": 1.562
+    },
+    {
+     "text": "is",
+     "start": 1.574,
+     "end": 1.659
+    },
+    {
+     "text": "swimming",
+     "start": 1.659,
+     "end": 2.067
+    },
+    {
+     "text": "It",
+     "start": 2.452,
+     "end": 2.536
+    },
+    {
+     "text": "can't",
+     "start": 2.536,
+     "end": 2.812
+    },
+    {
+     "text": "bite",
+     "start": 2.812,
+     "end": 3.077
+    },
+    {
+     "text": "from",
+     "start": 3.089,
+     "end": 3.233
+    },
+    {
+     "text": "the",
+     "start": 3.233,
+     "end": 3.305
+    },
+    {
+     "text": "water",
+     "start": 3.305,
+     "end": 3.726
+    }
+   ],
+   "takeStart": 21.226,
+   "pauseBefore": 6.0
+  },
+  {
+   "file": "narration/animal-chess/line_7.wav",
+   "duration": 3.076,
+   "words": [
+    {
+     "text": "B",
+     "start": 0.198,
+     "end": 0.45
+    },
+    {
+     "text": "The",
+     "start": 0.835,
+     "end": 0.907
+    },
+    {
+     "text": "lion",
+     "start": 0.907,
+     "end": 1.328
+    },
+    {
+     "text": "is",
+     "start": 1.424,
+     "end": 1.556
+    },
+    {
+     "text": "smaller",
+     "start": 1.569,
+     "end": 2.181
+    },
+    {
+     "text": "than",
+     "start": 2.181,
+     "end": 2.277
+    },
+    {
+     "text": "the",
+     "start": 2.277,
+     "end": 2.337
+    },
+    {
+     "text": "elephant",
+     "start": 2.349,
+     "end": 2.878
+    }
+   ],
+   "takeStart": 25.151,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/animal-chess/line_8.wav",
+   "duration": 5.156,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0.198,
+     "end": 0.319
+    },
+    {
+     "text": "C",
+     "start": 0.319,
+     "end": 0.679
+    },
+    {
+     "text": "That",
+     "start": 1.064,
+     "end": 1.208
+    },
+    {
+     "text": "elephant",
+     "start": 1.22,
+     "end": 1.689
+    },
+    {
+     "text": "is",
+     "start": 1.833,
+     "end": 1.941
+    },
+    {
+     "text": "standing",
+     "start": 1.953,
+     "end": 2.386
+    },
+    {
+     "text": "in",
+     "start": 2.386,
+     "end": 2.458
+    },
+    {
+     "text": "a",
+     "start": 2.458,
+     "end": 2.482
+    },
+    {
+     "text": "trap",
+     "start": 2.494,
+     "end": 2.963
+    },
+    {
+     "text": "so",
+     "start": 3.203,
+     "end": 3.372
+    },
+    {
+     "text": "even",
+     "start": 3.432,
+     "end": 3.648
+    },
+    {
+     "text": "a",
+     "start": 3.66,
+     "end": 3.72
+    },
+    {
+     "text": "tiny",
+     "start": 3.72,
+     "end": 4.189
+    },
+    {
+     "text": "cat",
+     "start": 4.189,
+     "end": 4.513
+    },
+    {
+     "text": "eats",
+     "start": 4.525,
+     "end": 4.766
+    },
+    {
+     "text": "it",
+     "start": 4.766,
+     "end": 4.958
+    }
+   ],
+   "takeStart": 28.227,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/animal-chess/line_9.wav",
+   "duration": 2.593,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.199,
+     "end": 0.259
+    },
+    {
+     "text": "the",
+     "start": 0.259,
+     "end": 0.306
+    },
+    {
+     "text": "elephant",
+     "start": 0.306,
+     "end": 0.86
+    },
+    {
+     "text": "It",
+     "start": 1.244,
+     "end": 1.303
+    },
+    {
+     "text": "can",
+     "start": 1.305,
+     "end": 1.389
+    },
+    {
+     "text": "never",
+     "start": 1.401,
+     "end": 1.629
+    },
+    {
+     "text": "eat",
+     "start": 1.629,
+     "end": 1.809
+    },
+    {
+     "text": "the",
+     "start": 1.809,
+     "end": 1.881
+    },
+    {
+     "text": "rat",
+     "start": 1.881,
+     "end": 2.278
+    }
+   ],
+   "takeStart": 33.383,
+   "pauseBefore": 0.2
+  }
+ ],
+ "flow": true,
+ "take": "narration/animal-chess/take.mp3"
+}
