@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame, useV
 import {loadFont as loadMontserrat} from '@remotion/google-fonts/Montserrat';
 import {Slam} from '../fight/Fight';
 import {camAt, Shot} from '../fight/camera';
+import {camTransform, composeCam, flash, parallax, whipBlurStd} from '../lib/rig';
 import {captions, FightEpisode, Timing} from '../fight/timeline';
 import {FPS, StoryEpisode, at, buildPlan, lineAt} from '../story/timeline';
 import {Animal, Badge, Board, CELL, Piece, RED, TrapTile} from './art';
@@ -111,22 +112,31 @@ export const Jungle: React.FC<{episode: StoryEpisode; timing: Timing}> = ({episo
   // ── director
   const shots: Shot[] = [];
   const shot = (t: number, blend: number, c: Partial<Shot>) => shots.push({t, blend, x: 540, y: 960, z: 1, r: 0, ...c});
-  shot(0, 0.01, {x: 540, y: 1010, z: 1.07});
-  shot(0.05, 3.2, {x: 540, y: 1000, z: 1.0});
+  const SHOT_A = {x: (A_ELE[0] + A_RAT[0]) / 2, y: A_ELE[1] - 60};
+  const SHOT_B = {x: B_ELE[0] + 170, y: (B_ELE[1] + B_LION[1]) / 2 + 60};
+  const SHOT_C = {x: (C_ELE[0] + C_CAT[0]) / 2 - 40, y: C_ELE[1] + 90};
+  const tWhipB = T('decoyB') - 0.15;
+  const tWhipC = T('answer') - 0.15;
+  shot(-1, 0.01, {x: 540, y: BY + 3 * CELL, z: 1.12}); // hook: board big from frame 0 (critic H1); the rig's Ken Burns does the push
   shot(T('test') - 0.1, 0.5, {x: 540, y: BY + 3 * CELL + 20, z: 1.16}); // push in for the 6 s look
-  shot(T('decoyA') - 0.15, 0.5, {x: (A_ELE[0] + A_RAT[0]) / 2, y: A_ELE[1] - 60, z: 1.6});
-  shot(T('decoyB') - 0.15, 0.5, {x: B_ELE[0] + 170, y: (B_ELE[1] + B_LION[1]) / 2 + 60, z: 1.6});
-  shot(T('answer') - 0.15, 0.45, {x: (C_ELE[0] + C_CAT[0]) / 2 - 40, y: C_ELE[1] + 90, z: 1.6});
+  shot(T('decoyA') - 0.15, 0.5, {...SHOT_A, z: 1.6});
+  shot(tWhipB, 0.01, {...SHOT_B, z: 1.6}); // hard cut hidden by a whip pan
+  shot(tWhipC, 0.01, {...SHOT_C, z: 1.6}); // hard cut hidden by a whip pan
   shot(T('eatC') + 0.6, 0.6, {x: C_ELE[0], y: C_ELE[1] + 100, z: 1.35});
   shot(LS[9], 0.5, {x: 540, y: 1000, z: 1.0});
   shots.sort((a, b) => a.t - b.t);
-  const cam = camAt(shots, s);
-  const kick = (t0: number, amp: number, decay: number) => (s >= t0 ? amp * Math.exp(-(s - t0) * decay) : 0);
-  const shake = kick(T('test'), 9, 7) + kick(T('answer'), 8, 7) + kick(T('eatC'), 12, 6) + kick(T('r2eat'), 5, 8) + kick(T('r1eat'), 5, 8);
-  const shx = Math.sin(frame * 2.3) * shake;
-  const shy = Math.cos(frame * 2.9) * shake;
-  const camStyle: React.CSSProperties = {position: 'absolute', inset: 0, transformOrigin: `${cam.x}px ${cam.y}px`,
-    transform: `translate(${540 - cam.x + shx}px, ${960 - cam.y + shy}px) scale(${cam.z})`};
+  const cam = composeCam(camAt(shots, s), s, {
+    breathe: 1,
+    readWindows: [[tTest, tTest + TEST_SECS]],
+    kicks: [T('test'), T('answer'), {t: T('eatC'), amp: 0.04, shake: 12}, {t: T('r1eat'), shake: 5}, {t: T('r2eat'), shake: 5}],
+    whips: [
+      {t: tWhipB, dir: [SHOT_B.x - SHOT_A.x, SHOT_B.y - SHOT_A.y]},
+      {t: tWhipC, dir: [SHOT_C.x - SHOT_B.x, SHOT_C.y - SHOT_B.y]},
+    ],
+    kenBurns: [{t0: 0, t1: LE[1], dir: 1}, {t0: LS[9], t1: plan.end, dir: -1}],
+  });
+  const camStyle = camTransform(cam, 'rig-whip');
+  const flashK = flash(s, T('answer')) + flash(s, T('eatC'));
 
   // ── board pieces through the reveal
   const ratA = lungeK(s, T('biteA'));
@@ -306,11 +316,18 @@ export const Jungle: React.FC<{episode: StoryEpisode; timing: Timing}> = ({episo
   const late = s >= tTest + TEST_SECS && s < T('decoyA');
   const ticks = Array.from({length: TEST_SECS}).map((_, k) => tTest + k);
   const chipState = (L: string): 'q' | 'no' | 'yes' => (L === 'A' && s >= T('biteA') ? 'no' : L === 'B' && s >= T('biteB') ? 'no' : L === 'C' && answered ? 'yes' : 'q');
-  const chipK = (L: string) => (s >= T('test') ? (L === 'C' && answered ? pop(s, T('answer')) : 1) : clamp01((s - 0.15) / 0.25));
+  // countdown: each chip pulses in turn (A, B, C) so the 6 s still has an event every 1.5 s (critic S2)
+  const tick3 = (L: string) => tTest + 1.5 * (1 + ['A', 'B', 'C'].indexOf(L));
+  const chipK = (L: string) => (L === 'C' && answered ? pop(s, T('answer')) : s >= tTest && s < tTest + TEST_SECS ? pop(s, tick3(L), 0.45) : 1);
 
   return (
     <AbsoluteFill style={{background: '#f3e6c4', overflow: 'hidden'}}>
-      <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 55%, #fff6dc 0%, #ead7a8 75%)'}} />
+      <div style={{position: 'absolute', inset: -160, background: 'radial-gradient(circle at 50% 55%, #fff6dc 0%, #ead7a8 75%)', ...parallax(cam, 0.3)}} />
+      <svg width={0} height={0} style={{position: 'absolute'}}>
+        <filter id="rig-whip" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur stdDeviation={whipBlurStd(cam)} />
+        </filter>
+      </svg>
       <div style={camStyle}>
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           <Board x0={BX} y0={BY} t={s} trapGlow={trapGlow} />
@@ -344,6 +361,7 @@ export const Jungle: React.FC<{episode: StoryEpisode; timing: Timing}> = ({episo
           {panel}
         </svg>
       </div>
+      {flashK > 0 ? <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: flashK}} /> : null}
       {late ? <div style={{position: 'absolute', left: 0, top: 1060, width: W, textAlign: 'center', fontFamily: heavy, fontWeight: 900, fontSize: 120, color: '#fff', WebkitTextStroke: '11px #111', paintOrder: 'stroke fill', transform: `rotate(-3deg) scale(${pop(s, tTest + TEST_SECS)})`}}>TIME!</div> : null}
       {s >= T('test') && s < T('answer') ? <div style={{position: 'absolute', left: 120, top: 420, width: 840 * ringK, height: 10, borderRadius: 5, background: urgent ? '#ff4f5e' : '#ffd23f'}} /> : null}
       {card}
