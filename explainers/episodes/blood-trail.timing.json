@@ -1,0 +1,581 @@
+{
+ "lines": [
+  {
+   "file": "narration/blood-trail/line_0.wav",
+   "duration": 2.867,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.096,
+     "end": 0.144
+    },
+    {
+     "text": "thief",
+     "start": 0.144,
+     "end": 0.481
+    },
+    {
+     "text": "left",
+     "start": 0.493,
+     "end": 0.709
+    },
+    {
+     "text": "this",
+     "start": 0.709,
+     "end": 0.853
+    },
+    {
+     "text": "blood",
+     "start": 0.853,
+     "end": 1.142
+    },
+    {
+     "text": "trail",
+     "start": 1.154,
+     "end": 1.623
+    },
+    {
+     "text": "stealing",
+     "start": 1.719,
+     "end": 2.127
+    },
+    {
+     "text": "a",
+     "start": 2.139,
+     "end": 2.175
+    },
+    {
+     "text": "diamond",
+     "start": 2.175,
+     "end": 2.632
+    }
+   ],
+   "takeStart": 0.0,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/blood-trail/line_1.wav",
+   "duration": 3.425,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.234,
+     "end": 0.51
+    },
+    {
+     "text": "blood",
+     "start": 0.51,
+     "end": 0.835
+    },
+    {
+     "text": "rules",
+     "start": 0.835,
+     "end": 1.34
+    },
+    {
+     "text": "then",
+     "start": 1.556,
+     "end": 1.652
+    },
+    {
+     "text": "you",
+     "start": 1.652,
+     "end": 1.736
+    },
+    {
+     "text": "pick",
+     "start": 1.748,
+     "end": 1.941
+    },
+    {
+     "text": "the",
+     "start": 1.954,
+     "end": 2.037
+    },
+    {
+     "text": "door",
+     "start": 2.05,
+     "end": 2.313
+    },
+    {
+     "text": "he",
+     "start": 2.313,
+     "end": 2.421
+    },
+    {
+     "text": "escaped",
+     "start": 2.421,
+     "end": 2.806
+    },
+    {
+     "text": "through",
+     "start": 2.806,
+     "end": 3.239
+    }
+   ],
+   "takeStart": 2.867,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/blood-trail/line_2.wav",
+   "duration": 2.777,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.186,
+     "end": 0.475
+    },
+    {
+     "text": "round",
+     "start": 0.92,
+     "end": 1.172
+    },
+    {
+     "text": "drops",
+     "start": 1.184,
+     "end": 1.508
+    },
+    {
+     "text": "mean",
+     "start": 1.509,
+     "end": 1.653
+    },
+    {
+     "text": "he",
+     "start": 1.653,
+     "end": 1.701
+    },
+    {
+     "text": "was",
+     "start": 1.713,
+     "end": 1.821
+    },
+    {
+     "text": "standing",
+     "start": 1.821,
+     "end": 2.146
+    },
+    {
+     "text": "still",
+     "start": 2.158,
+     "end": 2.59
+    }
+   ],
+   "takeStart": 6.292,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/blood-trail/line_3.wav",
+   "duration": 2.735,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.187,
+     "end": 0.426
+    },
+    {
+     "text": "the",
+     "start": 0.908,
+     "end": 0.992
+    },
+    {
+     "text": "tail",
+     "start": 0.992,
+     "end": 1.232
+    },
+    {
+     "text": "points",
+     "start": 1.232,
+     "end": 1.521
+    },
+    {
+     "text": "the",
+     "start": 1.521,
+     "end": 1.604
+    },
+    {
+     "text": "way",
+     "start": 1.617,
+     "end": 1.809
+    },
+    {
+     "text": "he",
+     "start": 1.809,
+     "end": 1.893
+    },
+    {
+     "text": "was",
+     "start": 1.905,
+     "end": 2.05
+    },
+    {
+     "text": "moving",
+     "start": 2.05,
+     "end": 2.53
+    }
+   ],
+   "takeStart": 9.069,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/blood-trail/line_4.wav",
+   "duration": 2.686,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.204,
+     "end": 0.493
+    },
+    {
+     "text": "drops",
+     "start": 0.901,
+     "end": 1.214
+    },
+    {
+     "text": "far",
+     "start": 1.214,
+     "end": 1.418
+    },
+    {
+     "text": "apart",
+     "start": 1.418,
+     "end": 1.731
+    },
+    {
+     "text": "mean",
+     "start": 1.731,
+     "end": 1.887
+    },
+    {
+     "text": "he",
+     "start": 1.887,
+     "end": 1.959
+    },
+    {
+     "text": "was",
+     "start": 1.971,
+     "end": 2.115
+    },
+    {
+     "text": "running",
+     "start": 2.127,
+     "end": 2.452
+    }
+   ],
+   "takeStart": 11.803,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/blood-trail/line_5.wav",
+   "duration": 3.209,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.235,
+     "end": 0.415
+    },
+    {
+     "text": "doors",
+     "start": 0.415,
+     "end": 0.908
+    },
+    {
+     "text": "He",
+     "start": 1.292,
+     "end": 1.328
+    },
+    {
+     "text": "got",
+     "start": 1.328,
+     "end": 1.46
+    },
+    {
+     "text": "out",
+     "start": 1.473,
+     "end": 1.64
+    },
+    {
+     "text": "through",
+     "start": 1.64,
+     "end": 1.832
+    },
+    {
+     "text": "one",
+     "start": 1.845,
+     "end": 2.206
+    },
+    {
+     "text": "Which",
+     "start": 2.578,
+     "end": 2.698
+    },
+    {
+     "text": "one",
+     "start": 2.698,
+     "end": 3.011
+    }
+   ],
+   "takeStart": 14.489,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/blood-trail/line_6.wav",
+   "duration": 4.327,
+   "words": [
+    {
+     "text": "If",
+     "start": 0.198,
+     "end": 0.283
+    },
+    {
+     "text": "you",
+     "start": 0.283,
+     "end": 0.355
+    },
+    {
+     "text": "said",
+     "start": 0.355,
+     "end": 0.57
+    },
+    {
+     "text": "A",
+     "start": 0.582,
+     "end": 0.764
+    },
+    {
+     "text": "look",
+     "start": 1.015,
+     "end": 1.16
+    },
+    {
+     "text": "at",
+     "start": 1.16,
+     "end": 1.207
+    },
+    {
+     "text": "the",
+     "start": 1.207,
+     "end": 1.268
+    },
+    {
+     "text": "tails",
+     "start": 1.268,
+     "end": 1.845
+    },
+    {
+     "text": "They",
+     "start": 2.23,
+     "end": 2.277
+    },
+    {
+     "text": "point",
+     "start": 2.277,
+     "end": 2.494
+    },
+    {
+     "text": "away",
+     "start": 2.494,
+     "end": 2.723
+    },
+    {
+     "text": "from",
+     "start": 2.735,
+     "end": 2.89
+    },
+    {
+     "text": "A",
+     "start": 2.902,
+     "end": 3.119
+    },
+    {
+     "text": "He",
+     "start": 3.504,
+     "end": 3.564
+    },
+    {
+     "text": "came",
+     "start": 3.564,
+     "end": 3.768
+    },
+    {
+     "text": "in",
+     "start": 3.768,
+     "end": 3.852
+    },
+    {
+     "text": "there",
+     "start": 3.852,
+     "end": 4.129
+    }
+   ],
+   "takeStart": 17.698,
+   "pauseBefore": 6.0
+  },
+  {
+   "file": "narration/blood-trail/line_7.wav",
+   "duration": 2.476,
+   "words": [
+    {
+     "text": "B",
+     "start": 0.198,
+     "end": 0.438
+    },
+    {
+     "text": "Not",
+     "start": 0.811,
+     "end": 0.944
+    },
+    {
+     "text": "one",
+     "start": 0.944,
+     "end": 1.087
+    },
+    {
+     "text": "drop",
+     "start": 1.087,
+     "end": 1.508
+    },
+    {
+     "text": "goes",
+     "start": 1.592,
+     "end": 1.845
+    },
+    {
+     "text": "near",
+     "start": 1.845,
+     "end": 2.133
+    },
+    {
+     "text": "it",
+     "start": 2.145,
+     "end": 2.277
+    }
+   ],
+   "takeStart": 22.026,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/blood-trail/line_8.wav",
+   "duration": 5.006,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0.198,
+     "end": 0.331
+    },
+    {
+     "text": "C",
+     "start": 0.343,
+     "end": 0.703
+    },
+    {
+     "text": "Every",
+     "start": 1.076,
+     "end": 1.328
+    },
+    {
+     "text": "tail",
+     "start": 1.328,
+     "end": 1.581
+    },
+    {
+     "text": "points",
+     "start": 1.581,
+     "end": 1.869
+    },
+    {
+     "text": "to",
+     "start": 1.869,
+     "end": 1.953
+    },
+    {
+     "text": "C",
+     "start": 1.953,
+     "end": 2.361
+    },
+    {
+     "text": "and",
+     "start": 2.806,
+     "end": 2.89
+    },
+    {
+     "text": "the",
+     "start": 2.902,
+     "end": 2.974
+    },
+    {
+     "text": "drops",
+     "start": 2.974,
+     "end": 3.36
+    },
+    {
+     "text": "spread",
+     "start": 3.36,
+     "end": 3.66
+    },
+    {
+     "text": "out",
+     "start": 3.671,
+     "end": 3.96
+    },
+    {
+     "text": "He",
+     "start": 4.357,
+     "end": 4.441
+    },
+    {
+     "text": "ran",
+     "start": 4.441,
+     "end": 4.814
+    }
+   ],
+   "takeStart": 24.502,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/blood-trail/line_9.wav",
+   "duration": 2.485,
+   "words": [
+    {
+     "text": "Real",
+     "start": 0.192,
+     "end": 0.433
+    },
+    {
+     "text": "analysts",
+     "start": 0.445,
+     "end": 0.829
+    },
+    {
+     "text": "call",
+     "start": 0.829,
+     "end": 1.117
+    },
+    {
+     "text": "this",
+     "start": 1.117,
+     "end": 1.297
+    },
+    {
+     "text": "a",
+     "start": 1.309,
+     "end": 1.357
+    },
+    {
+     "text": "drip",
+     "start": 1.369,
+     "end": 1.683
+    },
+    {
+     "text": "trail",
+     "start": 1.683,
+     "end": 2.151
+    }
+   ],
+   "takeStart": 29.508,
+   "pauseBefore": 0.2
+  }
+ ],
+ "flow": true,
+ "take": "narration/blood-trail/take.mp3"
+}

@@ -1,0 +1,209 @@
+{
+ "id": "blood-trail",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+4%",
+ "flow": true,
+ "gap": 0,
+ "title": "Blood spatter 2: which door did the thief escape through?",
+ "hot": [
+  "thief",
+  "glass",
+  "door",
+  "pick",
+  "round",
+  "still",
+  "tail",
+  "moving",
+  "far",
+  "running",
+  "which",
+  "a",
+  "b",
+  "c",
+  "ran",
+  "drip",
+  "away",
+  "came",
+  "blood",
+  "trail"
+ ],
+ "lines": [
+  {
+   "text": "A thief left this blood trail stealing a diamond.",
+   "scene": "room",
+   "chapter": "BLOOD TRAIL",
+   "note": "",
+   "events": [
+    {
+     "cue": "thief",
+     "kind": "hookThief"
+    },
+    {
+     "cue": "diamond",
+     "kind": "hookGlass"
+    }
+   ]
+  },
+  {
+   "text": "Three blood rules, then you pick the door he escaped through.",
+   "scene": "room",
+   "chapter": "BLOOD TRAIL",
+   "note": "",
+   "events": [
+    {
+     "cue": "rules",
+     "kind": "rules"
+    },
+    {
+     "cue": "pick",
+     "kind": "pick"
+    }
+   ]
+  },
+  {
+   "text": "One: round drops mean he was standing still.",
+   "scene": "room",
+   "chapter": "RULE 1",
+   "note": "",
+   "events": [
+    {
+     "cue": "round",
+     "kind": "r1"
+    },
+    {
+     "cue": "still",
+     "kind": "r1still"
+    }
+   ]
+  },
+  {
+   "text": "Two: the tail points the way he was moving.",
+   "scene": "room",
+   "chapter": "RULE 2",
+   "note": "",
+   "events": [
+    {
+     "cue": "tail",
+     "kind": "r2"
+    },
+    {
+     "cue": "moving",
+     "kind": "r2move"
+    }
+   ]
+  },
+  {
+   "text": "Three: drops far apart mean he was running.",
+   "scene": "room",
+   "chapter": "RULE 3",
+   "note": "",
+   "events": [
+    {
+     "cue": "far",
+     "kind": "r3"
+    },
+    {
+     "cue": "running",
+     "kind": "r3run"
+    }
+   ]
+  },
+  {
+   "text": "Three doors. He got out through one. Which one?",
+   "scene": "room",
+   "chapter": "YOUR TURN",
+   "note": "",
+   "pause": 0.2,
+   "events": [
+    {
+     "cue": "doors",
+     "kind": "test"
+    },
+    {
+     "cue": "Which",
+     "kind": "ask"
+    }
+   ]
+  },
+  {
+   "text": "If you said A, look at the tails. They point away from A. He came in there.",
+   "scene": "room",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 6.0,
+   "events": [
+    {
+     "cue": "A",
+     "kind": "decoyA"
+    },
+    {
+     "cue": "tails",
+     "kind": "tailsA"
+    },
+    {
+     "cue": "came",
+     "kind": "inA"
+    }
+   ]
+  },
+  {
+   "text": "B? Not one drop goes near it.",
+   "scene": "room",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 0.1,
+   "events": [
+    {
+     "cue": "B",
+     "kind": "decoyB"
+    },
+    {
+     "cue": "drop",
+     "kind": "noB"
+    }
+   ]
+  },
+  {
+   "text": "It's C! Every tail points to C, and the drops spread out. He ran.",
+   "scene": "room",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 0.1,
+   "events": [
+    {
+     "cue": "C",
+     "kind": "answer"
+    },
+    {
+     "cue": "tail",
+     "kind": "tailsC"
+    },
+    {
+     "cue": "spread",
+     "kind": "spreadC"
+    },
+    {
+     "cue": "ran",
+     "kind": "ranC"
+    }
+   ]
+  },
+  {
+   "text": "Real analysts call this a drip trail.",
+   "scene": "room",
+   "chapter": "BONUS",
+   "note": "",
+   "pause": 0.2,
+   "events": [
+    {
+     "cue": "Real",
+     "kind": "kick"
+    },
+    {
+     "cue": "drip",
+     "kind": "kickDrip"
+    }
+   ]
+  }
+ ]
+}
