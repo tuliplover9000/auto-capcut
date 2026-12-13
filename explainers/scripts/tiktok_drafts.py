@@ -264,6 +264,8 @@ def wait_status(publish_id: str, timeout: int = 300) -> str:
 
 # ---------------------------------------------------------------- commands
 def cmd_add(args) -> None:
+    front = "--front" in args
+    args = [x for x in args if x != "--front"]
     q = load_queue()
     have = {e["file"] for e in q}
     for a in args:
@@ -274,9 +276,13 @@ def cmd_add(args) -> None:
         if str(p) in have:
             print(f"already queued: {p.name}")
             continue
-        q.append({"file": str(p), "caption": caption_for(p), "status": "queued",
-                  "added": datetime.now().isoformat(timespec="seconds")})
-        print(f"queued: {p.name}" + ("" if q[-1]["caption"] else "  (WARNING: no caption file)"))
+        e = {"file": str(p), "caption": caption_for(p), "status": "queued",
+             "added": datetime.now().isoformat(timespec="seconds")}
+        if front:  # next `push` sends this one first
+            q.insert(0, e)
+        else:
+            q.append(e)
+        print(f"queued{' (front)' if front else ''}: {p.name}" + ("" if e["caption"] else "  (WARNING: no caption file)"))
     _save(QUEUE_FILE, q)
 
 
