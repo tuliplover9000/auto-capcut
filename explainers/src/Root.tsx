@@ -80,6 +80,9 @@ import animalTiming from '../episodes/animal-chess.timing.json';
 import {Trail} from './trail/Trail';
 import trailEp from '../episodes/blood-trail.json';
 import trailTiming from '../episodes/blood-trail.timing.json';
+import {Footprints} from './footprints/Footprints';
+import footEp from '../episodes/footprints.json';
+import footTiming from '../episodes/footprints.timing.json';
 import {PrintSheet} from './prints/PrintSheet';
 import {Prints} from './prints/Prints';
 import {Liar} from './liar/Liar';
@@ -434,6 +437,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: animalEp as unknown as StoryEpisode, timing: animalTiming as FightTiming}}
       durationInFrames={storyFrames(animalEp as unknown as StoryEpisode, animalTiming as FightTiming)}
+    />
+    <Composition
+      id="Footprints"
+      component={Footprints}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: footEp as unknown as StoryEpisode, timing: footTiming as FightTiming}}
+      durationInFrames={storyFrames(footEp as unknown as StoryEpisode, footTiming as FightTiming)}
     />
     <Composition
       id="BloodTrail"

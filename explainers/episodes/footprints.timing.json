@@ -1,0 +1,596 @@
+{
+ "lines": [
+  {
+   "file": "narration/footprints/line_0.wav",
+   "duration": 3.311,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.096,
+     "end": 0.144
+    },
+    {
+     "text": "thief",
+     "start": 0.144,
+     "end": 0.445
+    },
+    {
+     "text": "ran",
+     "start": 0.457,
+     "end": 0.757
+    },
+    {
+     "text": "from",
+     "start": 0.769,
+     "end": 0.925
+    },
+    {
+     "text": "this",
+     "start": 0.938,
+     "end": 1.058
+    },
+    {
+     "text": "shop",
+     "start": 1.058,
+     "end": 1.394
+    },
+    {
+     "text": "His",
+     "start": 1.767,
+     "end": 1.875
+    },
+    {
+     "text": "footprints",
+     "start": 1.875,
+     "end": 2.356
+    },
+    {
+     "text": "are",
+     "start": 2.368,
+     "end": 2.5
+    },
+    {
+     "text": "in",
+     "start": 2.5,
+     "end": 2.56
+    },
+    {
+     "text": "the",
+     "start": 2.572,
+     "end": 2.632
+    },
+    {
+     "text": "snow",
+     "start": 2.632,
+     "end": 3.077
+    }
+   ],
+   "takeStart": 0.0,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/footprints/line_1.wav",
+   "duration": 2.855,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.235,
+     "end": 0.559
+    },
+    {
+     "text": "footprint",
+     "start": 0.559,
+     "end": 0.98
+    },
+    {
+     "text": "rules",
+     "start": 0.98,
+     "end": 1.473
+    },
+    {
+     "text": "then",
+     "start": 1.689,
+     "end": 1.785
+    },
+    {
+     "text": "you",
+     "start": 1.785,
+     "end": 1.893
+    },
+    {
+     "text": "pick",
+     "start": 1.905,
+     "end": 2.098
+    },
+    {
+     "text": "his",
+     "start": 2.098,
+     "end": 2.194
+    },
+    {
+     "text": "trail",
+     "start": 2.194,
+     "end": 2.663
+    }
+   ],
+   "takeStart": 3.311,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/footprints/line_2.wav",
+   "duration": 2.271,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.192,
+     "end": 0.445
+    },
+    {
+     "text": "steps",
+     "start": 0.853,
+     "end": 1.118
+    },
+    {
+     "text": "far",
+     "start": 1.118,
+     "end": 1.31
+    },
+    {
+     "text": "apart",
+     "start": 1.31,
+     "end": 1.574
+    },
+    {
+     "text": "mean",
+     "start": 1.586,
+     "end": 1.755
+    },
+    {
+     "text": "running",
+     "start": 1.767,
+     "end": 2.079
+    }
+   ],
+   "takeStart": 6.166,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/footprints/line_3.wav",
+   "duration": 3.293,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.193,
+     "end": 0.421
+    },
+    {
+     "text": "deep",
+     "start": 0.914,
+     "end": 1.142
+    },
+    {
+     "text": "prints",
+     "start": 1.153,
+     "end": 1.443
+    },
+    {
+     "text": "mean",
+     "start": 1.454,
+     "end": 1.742
+    },
+    {
+     "text": "he",
+     "start": 1.874,
+     "end": 2.031
+    },
+    {
+     "text": "carried",
+     "start": 2.031,
+     "end": 2.319
+    },
+    {
+     "text": "something",
+     "start": 2.319,
+     "end": 2.656
+    },
+    {
+     "text": "heavy",
+     "start": 2.656,
+     "end": 3.076
+    }
+   ],
+   "takeStart": 8.438,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/footprints/line_4.wav",
+   "duration": 2.446,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.216,
+     "end": 0.482
+    },
+    {
+     "text": "the",
+     "start": 0.866,
+     "end": 0.95
+    },
+    {
+     "text": "toes",
+     "start": 0.95,
+     "end": 1.263
+    },
+    {
+     "text": "point",
+     "start": 1.263,
+     "end": 1.575
+    },
+    {
+     "text": "the",
+     "start": 1.575,
+     "end": 1.635
+    },
+    {
+     "text": "way",
+     "start": 1.635,
+     "end": 1.816
+    },
+    {
+     "text": "he",
+     "start": 1.816,
+     "end": 1.924
+    },
+    {
+     "text": "went",
+     "start": 1.924,
+     "end": 2.26
+    }
+   ],
+   "takeStart": 11.73,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/footprints/line_5.wav",
+   "duration": 3.6,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.186,
+     "end": 0.258
+    },
+    {
+     "text": "ran",
+     "start": 0.258,
+     "end": 0.498
+    },
+    {
+     "text": "off",
+     "start": 0.498,
+     "end": 0.823
+    },
+    {
+     "text": "with",
+     "start": 0.835,
+     "end": 0.955
+    },
+    {
+     "text": "a",
+     "start": 0.967,
+     "end": 1.003
+    },
+    {
+     "text": "heavy",
+     "start": 1.015,
+     "end": 1.352
+    },
+    {
+     "text": "bag",
+     "start": 1.352,
+     "end": 1.628
+    },
+    {
+     "text": "of",
+     "start": 1.628,
+     "end": 1.7
+    },
+    {
+     "text": "gold",
+     "start": 1.712,
+     "end": 2.073
+    },
+    {
+     "text": "Which",
+     "start": 2.47,
+     "end": 2.578
+    },
+    {
+     "text": "trail",
+     "start": 2.578,
+     "end": 2.938
+    },
+    {
+     "text": "is",
+     "start": 2.938,
+     "end": 3.035
+    },
+    {
+     "text": "his",
+     "start": 3.035,
+     "end": 3.407
+    }
+   ],
+   "takeStart": 14.177,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/footprints/line_6.wav",
+   "duration": 3.798,
+   "words": [
+    {
+     "text": "If",
+     "start": 0.193,
+     "end": 0.277
+    },
+    {
+     "text": "you",
+     "start": 0.289,
+     "end": 0.349
+    },
+    {
+     "text": "said",
+     "start": 0.349,
+     "end": 0.553
+    },
+    {
+     "text": "A",
+     "start": 0.553,
+     "end": 0.637
+    },
+    {
+     "text": "look",
+     "start": 0.637,
+     "end": 0.818
+    },
+    {
+     "text": "at",
+     "start": 0.818,
+     "end": 0.878
+    },
+    {
+     "text": "the",
+     "start": 0.878,
+     "end": 0.938
+    },
+    {
+     "text": "toes",
+     "start": 0.938,
+     "end": 1.503
+    },
+    {
+     "text": "They",
+     "start": 1.887,
+     "end": 1.948
+    },
+    {
+     "text": "point",
+     "start": 1.948,
+     "end": 2.188
+    },
+    {
+     "text": "at",
+     "start": 2.188,
+     "end": 2.248
+    },
+    {
+     "text": "the",
+     "start": 2.248,
+     "end": 2.296
+    },
+    {
+     "text": "shop",
+     "start": 2.296,
+     "end": 2.705
+    },
+    {
+     "text": "He",
+     "start": 3.101,
+     "end": 3.149
+    },
+    {
+     "text": "ran",
+     "start": 3.149,
+     "end": 3.366
+    },
+    {
+     "text": "in",
+     "start": 3.378,
+     "end": 3.594
+    }
+   ],
+   "takeStart": 17.776,
+   "pauseBefore": 6.0
+  },
+  {
+   "file": "narration/footprints/line_7.wav",
+   "duration": 3.348,
+   "words": [
+    {
+     "text": "B",
+     "start": 0.204,
+     "end": 0.444
+    },
+    {
+     "text": "The",
+     "start": 0.841,
+     "end": 0.889
+    },
+    {
+     "text": "steps",
+     "start": 0.901,
+     "end": 1.25
+    },
+    {
+     "text": "are",
+     "start": 1.262,
+     "end": 1.395
+    },
+    {
+     "text": "close",
+     "start": 1.395,
+     "end": 1.779
+    },
+    {
+     "text": "together",
+     "start": 1.79,
+     "end": 2.271
+    },
+    {
+     "text": "He",
+     "start": 2.668,
+     "end": 2.729
+    },
+    {
+     "text": "walked",
+     "start": 2.729,
+     "end": 3.149
+    }
+   ],
+   "takeStart": 21.575,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/footprints/line_8.wav",
+   "duration": 5.235,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0.198,
+     "end": 0.33
+    },
+    {
+     "text": "C",
+     "start": 0.33,
+     "end": 0.691
+    },
+    {
+     "text": "Far",
+     "start": 1.1,
+     "end": 1.316
+    },
+    {
+     "text": "apart",
+     "start": 1.316,
+     "end": 1.773
+    },
+    {
+     "text": "deep",
+     "start": 2.037,
+     "end": 2.362
+    },
+    {
+     "text": "and",
+     "start": 2.626,
+     "end": 2.686
+    },
+    {
+     "text": "the",
+     "start": 2.686,
+     "end": 2.758
+    },
+    {
+     "text": "toes",
+     "start": 2.77,
+     "end": 3.095
+    },
+    {
+     "text": "point",
+     "start": 3.095,
+     "end": 3.323
+    },
+    {
+     "text": "away",
+     "start": 3.323,
+     "end": 3.732
+    },
+    {
+     "text": "He",
+     "start": 4.128,
+     "end": 4.201
+    },
+    {
+     "text": "ran",
+     "start": 4.201,
+     "end": 4.465
+    },
+    {
+     "text": "with",
+     "start": 4.465,
+     "end": 4.585
+    },
+    {
+     "text": "the",
+     "start": 4.585,
+     "end": 4.645
+    },
+    {
+     "text": "gold",
+     "start": 4.645,
+     "end": 5.042
+    }
+   ],
+   "takeStart": 24.922,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/footprints/line_9.wav",
+   "duration": 3.108,
+   "words": [
+    {
+     "text": "Detectives",
+     "start": 0.192,
+     "end": 0.732
+    },
+    {
+     "text": "call",
+     "start": 0.744,
+     "end": 0.997
+    },
+    {
+     "text": "the",
+     "start": 0.997,
+     "end": 1.057
+    },
+    {
+     "text": "gap",
+     "start": 1.057,
+     "end": 1.405
+    },
+    {
+     "text": "between",
+     "start": 1.418,
+     "end": 1.814
+    },
+    {
+     "text": "steps",
+     "start": 1.826,
+     "end": 2.212
+    },
+    {
+     "text": "the",
+     "start": 2.212,
+     "end": 2.283
+    },
+    {
+     "text": "stride",
+     "start": 2.283,
+     "end": 2.788
+    }
+   ],
+   "takeStart": 30.157,
+   "pauseBefore": 0.2
+  }
+ ],
+ "flow": true,
+ "take": "narration/footprints/take.mp3"
+}

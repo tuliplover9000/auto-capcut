@@ -1,0 +1,141 @@
+{
+ "id": "footprints",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+4%",
+ "flow": true,
+ "gap": 0,
+ "title": "Footprints in the snow: which trail is the thief's?",
+ "hot": [
+  "thief",
+  "footprints",
+  "snow",
+  "pick",
+  "far",
+  "running",
+  "deep",
+  "heavy",
+  "toes",
+  "went",
+  "which",
+  "a",
+  "b",
+  "c",
+  "in",
+  "walked",
+  "ran",
+  "gold",
+  "stride"
+ ],
+ "lines": [
+  {
+   "text": "A thief ran from this shop. His footprints are in the snow.",
+   "scene": "snow",
+   "chapter": "FOOTPRINTS",
+   "note": "",
+   "events": [
+    {"cue": "thief", "kind": "hookThief"},
+    {"cue": "footprints", "kind": "hookPrints"}
+   ]
+  },
+  {
+   "text": "Three footprint rules, then you pick his trail.",
+   "scene": "snow",
+   "chapter": "FOOTPRINTS",
+   "note": "",
+   "events": [
+    {"cue": "rules", "kind": "rules"},
+    {"cue": "pick", "kind": "pick"}
+   ]
+  },
+  {
+   "text": "One: steps far apart mean running.",
+   "scene": "snow",
+   "chapter": "RULE 1",
+   "note": "",
+   "events": [
+    {"cue": "far", "kind": "r1"},
+    {"cue": "running", "kind": "r1run"}
+   ]
+  },
+  {
+   "text": "Two: deep prints mean he carried something heavy.",
+   "scene": "snow",
+   "chapter": "RULE 2",
+   "note": "",
+   "events": [
+    {"cue": "deep", "kind": "r2"},
+    {"cue": "heavy", "kind": "r2heavy"}
+   ]
+  },
+  {
+   "text": "Three: the toes point the way he went.",
+   "scene": "snow",
+   "chapter": "RULE 3",
+   "note": "",
+   "events": [
+    {"cue": "toes", "kind": "r3"},
+    {"cue": "went", "kind": "r3went"}
+   ]
+  },
+  {
+   "text": "He ran off with a heavy bag of gold. Which trail is his?",
+   "scene": "snow",
+   "chapter": "YOUR TURN",
+   "note": "",
+   "pause": 0.2,
+   "events": [
+    {"cue": "ran", "kind": "test"},
+    {"cue": "Which", "kind": "ask"}
+   ]
+  },
+  {
+   "text": "If you said A, look at the toes. They point at the shop. He ran in.",
+   "scene": "snow",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 6.0,
+   "events": [
+    {"cue": "A", "kind": "decoyA"},
+    {"cue": "toes", "kind": "toesA"},
+    {"cue": "in", "kind": "inA"}
+   ]
+  },
+  {
+   "text": "B? The steps are close together. He walked.",
+   "scene": "snow",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 0.1,
+   "events": [
+    {"cue": "B", "kind": "decoyB"},
+    {"cue": "close", "kind": "closeB"},
+    {"cue": "walked", "kind": "walkB"}
+   ]
+  },
+  {
+   "text": "It's C! Far apart, deep, and the toes point away. He ran with the gold.",
+   "scene": "snow",
+   "chapter": "THE ANSWER",
+   "note": "",
+   "pause": 0.1,
+   "events": [
+    {"cue": "C", "kind": "answer"},
+    {"cue": "Far", "kind": "farC"},
+    {"cue": "deep", "kind": "deepC"},
+    {"cue": "away", "kind": "awayC"},
+    {"cue": "ran", "kind": "ranC"}
+   ]
+  },
+  {
+   "text": "Detectives call the gap between steps the stride.",
+   "scene": "snow",
+   "chapter": "BONUS",
+   "note": "",
+   "pause": 0.2,
+   "events": [
+    {"cue": "Detectives", "kind": "kick"},
+    {"cue": "stride", "kind": "kickStride"}
+   ]
+  }
+ ]
+}
