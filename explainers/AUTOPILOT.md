@@ -116,6 +116,10 @@ Steps (same as every episode; see RULEBOOK and memory notes in the repo history)
 1. `SendUserFile` with the phone mp4 and the `.caption.txt`, status `proactive`, caption
    "New episode #NN ready: on YouTube at <slot>, TikTok draft in your inbox. Caption attached."
 2. `PushNotification`: "Episode #NN <title> ready. TikTok draft waiting: paste the caption and post."
+   (Neither of these reaches the phone from a scheduled run. What does: `tiktok_drafts.py
+   push` itself sends an ntfy push whose body IS the caption, every time it drafts. Check
+   its output says `phone   : caption sent (ntfy)`; if not, send the caption with
+   `autopost.notify('TikTok caption', <caption text>)`.)
 3. Phone push through ntfy:
    `python -c "import sys;sys.path.insert(0,'scripts');import autopost;autopost.notify('Episode #NN ready','<title> - TikTok draft waiting')"`
 

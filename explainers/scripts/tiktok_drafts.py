@@ -297,6 +297,19 @@ def pending_24h(q: list[dict]) -> int:
                and datetime.fromisoformat(e["drafted"]).timestamp() > cutoff)
 
 
+def phone_caption(mp4: Path, caption: str) -> None:
+    """ntfy push whose BODY is exactly the caption, so it can be copied on the phone.
+    Scheduled sessions can't reach the phone any other way (no Remote Control)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import autopost
+        autopost.notify(f"TikTok draft ready: {mp4.stem[:60]}", caption or "(no caption file)",
+                        tags="clapper", priority=4)
+        print("phone   : caption sent (ntfy)")
+    except Exception as ex:  # never let the alert break the queue
+        print(f"phone   : caption push failed: {ex}")
+
+
 def cmd_push(args) -> None:
     n = int(args[args.index("--n") + 1]) if "--n" in args else 1
     q = load_queue()
@@ -327,6 +340,7 @@ def cmd_push(args) -> None:
         LAST_CAPTION.write_text(caption, encoding="utf-8")
         print(f"DRAFTED ({status}): {mp4.name}")
         print("CAPTION TO PASTE:\n" + caption)
+        phone_caption(mp4, caption)
     left = sum(1 for e in q if e["status"] == "queued")
     print(f"Queue: {left} video(s) left" + ("  LOW: make more episodes" if left < 3 else ""))
 
