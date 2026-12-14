@@ -1,0 +1,33 @@
+{
+  "id": "chain-pool",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "flow": true,
+  "gap": 0,
+  "title": "Chain reaction: this guy ends up in the pool, find what starts it (two chains, one decoy)",
+  "hot": ["15", "pool", "guy", "starts", "chain", "late", "back", "umbrella", "tray", "waiter", "dog", "ball", "sunbather", "cannonball", "nope", "goose", "sprinkler", "timer", "eight", "one", "finished"],
+  "lines": [
+    {"text": "In 15 seconds, this guy ends up in the pool. Find what starts the chain reaction.", "scene": "pool", "chapter": "CHAIN REACTION", "note": "",
+      "events": [{"cue": "guy", "kind": "arrow"}, {"cue": "starts", "kind": "go"}]},
+    {"text": "Too late! Did you catch it?", "scene": "pool", "chapter": "TIME'S UP", "note": "", "pause": 15.0,
+      "events": [{"cue": "late", "kind": "late"}]},
+    {"text": "Let's trace it back.", "scene": "pool", "chapter": "REPLAY", "note": "",
+      "events": [{"cue": "back", "kind": "rewind"}]},
+    {"text": "He fell in when a patio umbrella tipped onto him.", "scene": "pool", "chapter": "REPLAY", "note": "",
+      "events": [{"cue": "fell", "kind": "l8"}, {"cue": "umbrella", "kind": "l7"}]},
+    {"text": "A flying tray knocked it over, dropped by a waiter.", "scene": "pool", "chapter": "REPLAY", "note": "", "pause": 0.25,
+      "events": [{"cue": "tray", "kind": "l6"}, {"cue": "waiter", "kind": "l5"}]},
+    {"text": "He tripped over a dog, chasing a beach ball.", "scene": "pool", "chapter": "REPLAY", "note": "", "pause": 0.25,
+      "events": [{"cue": "dog", "kind": "l4"}, {"cue": "ball", "kind": "l3"}]},
+    {"text": "The ball got kicked by a soaked sunbather.", "scene": "pool", "chapter": "REPLAY", "note": "", "pause": 0.25,
+      "events": [{"cue": "sunbather", "kind": "l2"}]},
+    {"text": "Think the cannonball started it? Nope. That chain stopped at the goose.", "scene": "pool", "chapter": "THE TWIST", "note": "", "pause": 0.3,
+      "events": [{"cue": "Nope", "kind": "nope"}, {"cue": "goose", "kind": "dgoose"}]},
+    {"text": "It started with a sprinkler, right when the timer began.", "scene": "pool", "chapter": "IT STARTED HERE", "note": "", "pause": 0.2,
+      "events": [{"cue": "started", "kind": "here"}, {"cue": "sprinkler", "kind": "l1"}, {"cue": "timer", "kind": "first"}]},
+    {"text": "Eight links, while you watched the cannonball.", "scene": "pool", "chapter": "THE CHAIN", "note": "", "pause": 0.4,
+      "events": [{"cue": "Eight", "kind": "map"}, {"cue": "cannonball", "kind": "ten"}]},
+    {"text": "Two chain reactions. Only one finished.", "scene": "pool", "chapter": "THE CHAIN", "note": "", "pause": 0.35,
+      "events": [{"cue": "finished", "kind": "fine"}]}
+  ]
+}

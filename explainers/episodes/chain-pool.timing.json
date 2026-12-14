@@ -1,0 +1,579 @@
+{
+ "lines": [
+  {
+   "file": "narration/chain-pool/line_0.wav",
+   "duration": 4.581,
+   "words": [
+    {
+     "text": "In",
+     "start": 0.1,
+     "end": 0.225
+    },
+    {
+     "text": "15 seconds",
+     "start": 0.237,
+     "end": 1.2
+    },
+    {
+     "text": "this",
+     "start": 1.212,
+     "end": 1.35
+    },
+    {
+     "text": "guy",
+     "start": 1.35,
+     "end": 1.6
+    },
+    {
+     "text": "ends",
+     "start": 1.675,
+     "end": 1.8
+    },
+    {
+     "text": "up",
+     "start": 1.8,
+     "end": 1.938
+    },
+    {
+     "text": "in",
+     "start": 1.95,
+     "end": 2.0
+    },
+    {
+     "text": "the",
+     "start": 2.0,
+     "end": 2.075
+    },
+    {
+     "text": "pool",
+     "start": 2.087,
+     "end": 2.475
+    },
+    {
+     "text": "Find",
+     "start": 2.925,
+     "end": 3.087
+    },
+    {
+     "text": "what",
+     "start": 3.087,
+     "end": 3.175
+    },
+    {
+     "text": "starts",
+     "start": 3.175,
+     "end": 3.475
+    },
+    {
+     "text": "the",
+     "start": 3.475,
+     "end": 3.55
+    },
+    {
+     "text": "chain",
+     "start": 3.55,
+     "end": 3.825
+    },
+    {
+     "text": "reaction",
+     "start": 3.825,
+     "end": 4.375
+    }
+   ],
+   "takeStart": 0.0,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/chain-pool/line_1.wav",
+   "duration": 1.888,
+   "words": [
+    {
+     "text": "Too",
+     "start": 0.206,
+     "end": 0.394
+    },
+    {
+     "text": "late",
+     "start": 0.394,
+     "end": 0.681
+    },
+    {
+     "text": "Did",
+     "start": 1.094,
+     "end": 1.182
+    },
+    {
+     "text": "you",
+     "start": 1.182,
+     "end": 1.257
+    },
+    {
+     "text": "catch",
+     "start": 1.257,
+     "end": 1.532
+    },
+    {
+     "text": "it",
+     "start": 1.531,
+     "end": 1.694
+    }
+   ],
+   "takeStart": 4.581,
+   "pauseBefore": 15.0
+  },
+  {
+   "file": "narration/chain-pool/line_2.wav",
+   "duration": 1.237,
+   "words": [
+    {
+     "text": "Let's",
+     "start": 0.193,
+     "end": 0.318
+    },
+    {
+     "text": "trace",
+     "start": 0.318,
+     "end": 0.593
+    },
+    {
+     "text": "it",
+     "start": 0.606,
+     "end": 0.669
+    },
+    {
+     "text": "back",
+     "start": 0.669,
+     "end": 1.031
+    }
+   ],
+   "takeStart": 6.469,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/chain-pool/line_3.wav",
+   "duration": 3.163,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.206,
+     "end": 0.269
+    },
+    {
+     "text": "fell",
+     "start": 0.269,
+     "end": 0.544
+    },
+    {
+     "text": "in",
+     "start": 0.544,
+     "end": 0.706
+    },
+    {
+     "text": "when",
+     "start": 0.869,
+     "end": 0.994
+    },
+    {
+     "text": "a",
+     "start": 0.994,
+     "end": 1.044
+    },
+    {
+     "text": "patio",
+     "start": 1.056,
+     "end": 1.719
+    },
+    {
+     "text": "umbrella",
+     "start": 1.719,
+     "end": 2.219
+    },
+    {
+     "text": "tipped",
+     "start": 2.232,
+     "end": 2.519
+    },
+    {
+     "text": "onto",
+     "start": 2.532,
+     "end": 2.794
+    },
+    {
+     "text": "him",
+     "start": 2.794,
+     "end": 2.969
+    }
+   ],
+   "takeStart": 7.706,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/chain-pool/line_4.wav",
+   "duration": 3.513,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.193,
+     "end": 0.244
+    },
+    {
+     "text": "flying",
+     "start": 0.256,
+     "end": 0.643
+    },
+    {
+     "text": "tray",
+     "start": 0.656,
+     "end": 1.168
+    },
+    {
+     "text": "knocked",
+     "start": 1.268,
+     "end": 1.643
+    },
+    {
+     "text": "it",
+     "start": 1.643,
+     "end": 1.693
+    },
+    {
+     "text": "over",
+     "start": 1.693,
+     "end": 2.056
+    },
+    {
+     "text": "dropped",
+     "start": 2.268,
+     "end": 2.643
+    },
+    {
+     "text": "by",
+     "start": 2.643,
+     "end": 2.793
+    },
+    {
+     "text": "a",
+     "start": 2.793,
+     "end": 2.881
+    },
+    {
+     "text": "waiter",
+     "start": 2.881,
+     "end": 3.306
+    }
+   ],
+   "takeStart": 10.869,
+   "pauseBefore": 0.25
+  },
+  {
+   "file": "narration/chain-pool/line_5.wav",
+   "duration": 2.706,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.207,
+     "end": 0.257
+    },
+    {
+     "text": "tripped",
+     "start": 0.269,
+     "end": 0.569
+    },
+    {
+     "text": "over",
+     "start": 0.569,
+     "end": 0.781
+    },
+    {
+     "text": "a",
+     "start": 0.794,
+     "end": 0.832
+    },
+    {
+     "text": "dog",
+     "start": 0.844,
+     "end": 1.269
+    },
+    {
+     "text": "chasing",
+     "start": 1.519,
+     "end": 1.869
+    },
+    {
+     "text": "a",
+     "start": 1.869,
+     "end": 1.907
+    },
+    {
+     "text": "beach",
+     "start": 1.919,
+     "end": 2.194
+    },
+    {
+     "text": "ball",
+     "start": 2.194,
+     "end": 2.506
+    }
+   ],
+   "takeStart": 14.381,
+   "pauseBefore": 0.25
+  },
+  {
+   "file": "narration/chain-pool/line_6.wav",
+   "duration": 2.625,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.201,
+     "end": 0.251
+    },
+    {
+     "text": "ball",
+     "start": 0.263,
+     "end": 0.526
+    },
+    {
+     "text": "got",
+     "start": 0.526,
+     "end": 0.738
+    },
+    {
+     "text": "kicked",
+     "start": 0.738,
+     "end": 1.038
+    },
+    {
+     "text": "by",
+     "start": 1.05,
+     "end": 1.2
+    },
+    {
+     "text": "a",
+     "start": 1.201,
+     "end": 1.251
+    },
+    {
+     "text": "soaked",
+     "start": 1.25,
+     "end": 1.649
+    },
+    {
+     "text": "sunbather",
+     "start": 1.651,
+     "end": 2.425
+    }
+   ],
+   "takeStart": 17.087,
+   "pauseBefore": 0.25
+  },
+  {
+   "file": "narration/chain-pool/line_7.wav",
+   "duration": 4.188,
+   "words": [
+    {
+     "text": "Think",
+     "start": 0.201,
+     "end": 0.338
+    },
+    {
+     "text": "the",
+     "start": 0.35,
+     "end": 0.413
+    },
+    {
+     "text": "cannonball",
+     "start": 0.413,
+     "end": 0.976
+    },
+    {
+     "text": "started",
+     "start": 0.976,
+     "end": 1.338
+    },
+    {
+     "text": "it",
+     "start": 1.338,
+     "end": 1.526
+    },
+    {
+     "text": "Nope",
+     "start": 1.938,
+     "end": 2.238
+    },
+    {
+     "text": "That",
+     "start": 2.638,
+     "end": 2.751
+    },
+    {
+     "text": "chain",
+     "start": 2.75,
+     "end": 3.038
+    },
+    {
+     "text": "stopped",
+     "start": 3.05,
+     "end": 3.388
+    },
+    {
+     "text": "at",
+     "start": 3.388,
+     "end": 3.438
+    },
+    {
+     "text": "the",
+     "start": 3.438,
+     "end": 3.5
+    },
+    {
+     "text": "goose",
+     "start": 3.513,
+     "end": 3.988
+    }
+   ],
+   "takeStart": 19.712,
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/chain-pool/line_8.wav",
+   "duration": 3.206,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.2,
+     "end": 0.275
+    },
+    {
+     "text": "started",
+     "start": 0.275,
+     "end": 0.625
+    },
+    {
+     "text": "with",
+     "start": 0.625,
+     "end": 0.725
+    },
+    {
+     "text": "a",
+     "start": 0.725,
+     "end": 0.775
+    },
+    {
+     "text": "sprinkler",
+     "start": 0.775,
+     "end": 1.412
+    },
+    {
+     "text": "right",
+     "start": 1.838,
+     "end": 2.1
+    },
+    {
+     "text": "when",
+     "start": 2.112,
+     "end": 2.187
+    },
+    {
+     "text": "the",
+     "start": 2.2,
+     "end": 2.263
+    },
+    {
+     "text": "timer",
+     "start": 2.263,
+     "end": 2.55
+    },
+    {
+     "text": "began",
+     "start": 2.55,
+     "end": 3.012
+    }
+   ],
+   "takeStart": 23.9,
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/chain-pool/line_9.wav",
+   "duration": 2.581,
+   "words": [
+    {
+     "text": "Eight",
+     "start": 0.194,
+     "end": 0.357
+    },
+    {
+     "text": "links",
+     "start": 0.356,
+     "end": 0.894
+    },
+    {
+     "text": "while",
+     "start": 1.119,
+     "end": 1.257
+    },
+    {
+     "text": "you",
+     "start": 1.257,
+     "end": 1.357
+    },
+    {
+     "text": "watched",
+     "start": 1.369,
+     "end": 1.719
+    },
+    {
+     "text": "the",
+     "start": 1.731,
+     "end": 1.794
+    },
+    {
+     "text": "cannonball",
+     "start": 1.794,
+     "end": 2.381
+    }
+   ],
+   "takeStart": 27.106,
+   "pauseBefore": 0.4
+  },
+  {
+   "file": "narration/chain-pool/line_10.wav",
+   "duration": 3.265,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.2,
+     "end": 0.363
+    },
+    {
+     "text": "chain",
+     "start": 0.363,
+     "end": 0.651
+    },
+    {
+     "text": "reactions",
+     "start": 0.65,
+     "end": 1.413
+    },
+    {
+     "text": "Only",
+     "start": 1.825,
+     "end": 2.038
+    },
+    {
+     "text": "one",
+     "start": 2.038,
+     "end": 2.288
+    },
+    {
+     "text": "finished",
+     "start": 2.301,
+     "end": 2.9
+    }
+   ],
+   "takeStart": 29.687,
+   "pauseBefore": 0.35
+  }
+ ],
+ "flow": true,
+ "take": "narration/chain-pool/take.mp3"
+}

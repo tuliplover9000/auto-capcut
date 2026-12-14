@@ -73,6 +73,9 @@ import irrEp from '../episodes/irredeemable.json';
 import irrTiming from '../episodes/irredeemable.timing.json';
 import beachEp from '../episodes/chain-beach.json';
 import beachTiming from '../episodes/chain-beach.timing.json';
+import {ChainPool} from './chain/Pool';
+import poolEp from '../episodes/chain-pool.json';
+import poolTiming from '../episodes/chain-pool.timing.json';
 import {Blood} from './blood/Blood';
 import {Jungle} from './jungle/Jungle';
 import animalEp from '../episodes/animal-chess.json';
@@ -346,6 +349,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: beachEp as StoryEpisode, timing: beachTiming as FightTiming}}
       durationInFrames={storyFrames(beachEp as StoryEpisode, beachTiming as FightTiming)}
+    />
+    <Composition
+      id="ChainPool"
+      component={ChainPool}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: poolEp as StoryEpisode, timing: poolTiming as FightTiming}}
+      durationInFrames={storyFrames(poolEp as StoryEpisode, poolTiming as FightTiming)}
     />
     <Composition
       id="ChainKarma"
