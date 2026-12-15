@@ -146,19 +146,22 @@ def next_slot(q: dict, after: datetime) -> datetime:
 NOTIFY = SECRET / "notify.json"   # {"topic": "<random>"} -> ntfy.sh push to the phone app
 
 
-def notify(title: str, msg: str, click: str | None = None, tags: str = "", priority: int = 3) -> None:
+def notify(title: str, msg: str, click: str | None = None, tags: str = "", priority: int = 3) -> bool:
+    """True = the ntfy SERVER accepted it. That does not prove the phone is subscribed."""
     c = read_secret(NOTIFY)
     if not c:
-        return
+        return False
     body = {"topic": c["topic"], "title": title, "message": msg, "priority": priority}
     if click:
         body["click"] = click
     if tags:
         body["tags"] = tags.split(",")
     try:
-        requests.post("https://ntfy.sh/", json=body, timeout=15)
+        requests.post("https://ntfy.sh/", json=body, timeout=15).raise_for_status()
+        return True
     except requests.RequestException as e:
         log(f"notify failed: {e}")
+        return False
 
 
 def alert_once(q: dict, key: str, title: str, msg: str, hours: int = 12) -> None:

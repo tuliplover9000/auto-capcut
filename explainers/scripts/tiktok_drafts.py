@@ -303,9 +303,9 @@ def phone_caption(mp4: Path, caption: str) -> None:
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import autopost
-        autopost.notify(f"TikTok draft ready: {mp4.stem[:60]}", caption or "(no caption file)",
+        ok = autopost.notify(f"TikTok draft ready: {mp4.stem[:60]}", caption or "(no caption file)",
                         tags="clapper", priority=4)
-        print("phone   : caption sent (ntfy)")
+        print("phone   : caption sent (ntfy)" if ok else "phone   : caption NOT sent (ntfy refused or not set up)")
     except Exception as ex:  # never let the alert break the queue
         print(f"phone   : caption push failed: {ex}")
 
