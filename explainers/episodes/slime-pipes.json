@@ -1,0 +1,27 @@
+{
+ "id": "slime-pipes",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+2%",
+ "flow": true,
+ "gap": 0,
+ "title": "Who Gets Slimed? Can You Solve This Pipe Puzzle?",
+ "hot": ["slimed", "pick", "lowest", "climb", "lower", "go", "c", "a", "blocked", "climbs", "path", "left"],
+ "lines": [
+  {"text": "In this pipe puzzle, one of these guys gets slimed.", "scene": "lab", "chapter": "PIPE PUZZLE", "note": "",
+   "events": [{"cue": "guys", "kind": "guys"}, {"cue": "slimed", "kind": "hookSlime"}]},
+  {"text": "Can you pick who?", "scene": "lab", "chapter": "PIPE PUZZLE", "note": "",
+   "events": [{"cue": "pick", "kind": "pick"}]},
+  {"text": "Slime takes the lowest way out. It won't climb if it can go lower.", "scene": "lab", "chapter": "THE RULES", "note": "", "pause": 0.1,
+   "events": [{"cue": "Slime", "kind": "teach"}, {"cue": "lowest", "kind": "r1"}, {"cue": "climb", "kind": "r2"}]},
+  {"text": "Your turn. Go!", "scene": "lab", "chapter": "YOUR TURN", "note": "", "pause": 0.15,
+   "events": [{"cue": "Your", "kind": "test"}, {"cue": "Go", "kind": "go"}]},
+  {"text": "If you said C, its pipe starts the lowest. But then it climbs.", "scene": "lab", "chapter": "THE ANSWER", "note": "", "pause": 6.0,
+   "events": [{"cue": "If", "kind": "pour"}, {"cue": "C", "kind": "decoyC"}, {"cue": "lowest", "kind": "startsLow"}, {"cue": "climbs", "kind": "climbs"}]},
+  {"text": "So the slime goes left. B is blocked.", "scene": "lab", "chapter": "THE ANSWER", "note": "", "pause": 0.15,
+   "events": [{"cue": "left", "kind": "left"}, {"cue": "B", "kind": "decoyB"}, {"cue": "blocked", "kind": "blocked"}]},
+  {"text": "And A gets slimed!", "scene": "lab", "chapter": "THE ANSWER", "note": "", "pause": 0.35,
+   "events": [{"cue": "A", "kind": "answer"}, {"cue": "slimed", "kind": "splat"}]},
+  {"text": "The lowest pipe doesn't win. The lowest path does.", "scene": "lab", "chapter": "THE TRICK", "note": "", "pause": 0.5,
+   "events": [{"cue": "lowest", "kind": "kick"}, {"cue": "path", "kind": "path"}]}
+ ]
+}

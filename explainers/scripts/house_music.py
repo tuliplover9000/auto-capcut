@@ -53,7 +53,7 @@ def main() -> int:
     ap.add_argument("episode")
     ap.add_argument("--bpm", type=float, default=124)
     ap.add_argument("--break", dest="brk", type=float, nargs=2, action="append", default=[], help="breakdown span A Z (s); drop at Z")
-    ap.add_argument("--lift", action="append", default=[], help="word that gets a riser + crash (first match)")
+    ap.add_argument("--lift", action="append", default=[], help="word (first match) or a time in seconds that gets a riser + crash")
     ap.add_argument("--tail", type=float, default=1.4)
     a = ap.parse_args()
     ep = json.load(open(a.episode, encoding="utf-8"))
@@ -68,7 +68,7 @@ def main() -> int:
     end = words[-1]["end"] + a.tail
     n = int(end * SR)
     norm = lambda s: "".join(ch for ch in s.lower() if ch.isalnum())  # noqa: E731
-    lifts = sorted(next(w["start"] for w in words if norm(w["text"]) == norm(x)) for x in a.lift)
+    lifts = sorted(float(x) if x.replace(".", "", 1).isdigit() else next(w["start"] for w in words if norm(w["text"]) == norm(x)) for x in a.lift)
     in_break = lambda t: next(((A, Z) for A, Z in a.brk if A <= t < Z), None)  # noqa: E731
     bright = lambda t: sum(1 for L in lifts if t >= L)  # noqa: E731
 

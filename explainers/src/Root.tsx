@@ -80,6 +80,9 @@ import {Blood} from './blood/Blood';
 import {Jungle} from './jungle/Jungle';
 import animalEp from '../episodes/animal-chess.json';
 import animalTiming from '../episodes/animal-chess.timing.json';
+import {Slime} from './slime/Slime';
+import slimeEp from '../episodes/slime-pipes.json';
+import slimeTiming from '../episodes/slime-pipes.timing.json';
 import {Trail} from './trail/Trail';
 import trailEp from '../episodes/blood-trail.json';
 import trailTiming from '../episodes/blood-trail.timing.json';
@@ -458,6 +461,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: footEp as unknown as StoryEpisode, timing: footTiming as FightTiming}}
       durationInFrames={storyFrames(footEp as unknown as StoryEpisode, footTiming as FightTiming)}
+    />
+    <Composition
+      id="SlimePipes"
+      component={Slime}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: slimeEp as unknown as StoryEpisode, timing: slimeTiming as FightTiming}}
+      durationInFrames={storyFrames(slimeEp as unknown as StoryEpisode, slimeTiming as FightTiming)}
     />
     <Composition
       id="BloodTrail"
