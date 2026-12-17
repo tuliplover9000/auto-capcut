@@ -75,6 +75,24 @@ const hatMan = (c: C, x: number, y: number, h: number) => {
   c.beginPath(); c.roundRect(x - 12 * u, y - 114 * u, 24 * u, 21 * u, [7 * u, 7 * u, 0, 0]); c.fill();
 };
 const shadowTex = () => canvasTex(512, 900, (c) => { c.filter = 'blur(9px)'; c.fillStyle = c.strokeStyle = '#05060f'; hatMan(c, 256, 900, 760); });
+/** the night outside a window; `man` 0..1 moves the man in the hat from the edge to the middle */
+const views = new Map<number, THREE.Texture>();
+const windowView = (man: number) => {
+  const n = Math.round(man * 20);
+  if (!views.has(n)) {
+    views.set(n, canvasTex(480, 600, (c) => {
+      const g = c.createRadialGradient(250, 210, 20, 250, 260, 420);
+      g.addColorStop(0, '#8fb0ea'); g.addColorStop(0.45, '#3d62ad'); g.addColorStop(1, '#152653');
+      c.fillStyle = g; c.fillRect(0, 0, 480, 600);
+      c.fillStyle = c.strokeStyle = '#04050c';
+      hatMan(c, 590 - 350 * man, 1010, 770);
+      c.beginPath(); c.roundRect(590 - 350 * man - 205, 448, 410, 400, [120, 120, 0, 0]); c.fill(); // coat shoulders
+      c.strokeStyle = 'rgba(210,225,255,0.22)'; c.lineWidth = 3; // rain
+      for (let i = 0; i < 70; i++) { const x = hash(i, 390) * 520, y = hash(i, 391) * 600; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 9, y + 38); c.stroke(); }
+    }));
+  }
+  return views.get(n)!;
+};
 const voidBlood = () => canvasTex(ROOM.hw * 2 * PX, ROOM.h * PX, (c) => {
   const cx = 3.0 * PX;
   const floor = ROOM.h * PX;
@@ -153,7 +171,7 @@ const useSet = () => useMemo(() => {
     shadow: new THREE.MeshBasicMaterial({map: shadowTex(), transparent: true, depthWrite: false}), voidB: blood(voidBlood()),
     leather: std('#2f6b58', {roughness: 0.5}), brass: std('#d8a53a', {roughness: 0.3, metalness: 0.65, envMapIntensity: 1.3}),
     shade: new THREE.MeshStandardMaterial({color: '#ffdca0', emissive: '#ffab4a', emissiveIntensity: 1.5, side: THREE.DoubleSide}),
-    sky: new THREE.MeshBasicMaterial({color: '#24407e'}), white: std('#efe6d6', {roughness: 0.7}),
+    sky: new THREE.MeshBasicMaterial({color: '#24407e'}), view: new THREE.MeshBasicMaterial({color: '#ffffff', map: windowView(0)}), white: std('#efe6d6', {roughness: 0.7}),
     frames: ['#7c9aa8', '#c98d54', '#6f8a5c'].map((c) => std(c, {roughness: 0.8})),
     tents: [1, 2, 3].map((n) => std('#ffffff', {map: tentTex(n), roughness: 0.6})), yellow: std('#ffc928', {roughness: 0.6}),
     box: new THREE.BoxGeometry(1, 1, 1), plane: new THREE.PlaneGeometry(1, 1), cyl: new THREE.CylinderGeometry(1, 1, 1, 24),
@@ -169,10 +187,12 @@ const Bx: React.FC<{k: Kit; p: THREE.Vector3Tuple; s: THREE.Vector3Tuple; m: THR
 );
 
 /** the study. `lamp` 0..1 = brightness of the knocked-over lamp. */
-export const Study: React.FC<{lamp?: number; tents?: boolean; cast?: [number, number]; evidence?: boolean; voidOn?: boolean; pulse?: [number, number]; shadow?: {x: number; a: number}}> = ({lamp = 1, tents = true, cast = [1, 1], evidence = true, voidOn = true, pulse = [0, 0], shadow}) => {
+export const Study: React.FC<{lamp?: number; tents?: boolean; cast?: [number, number]; evidence?: boolean; voidOn?: boolean; pulse?: [number, number]; shadow?: {x: number; a: number}; wallOn?: boolean; tint?: string; backWindow?: {x: number; man: number; flash: number}}> = ({wallOn = true, tint = '#ffffff', backWindow, lamp = 1, tents = true, cast = [1, 1], evidence = true, voidOn = true, pulse = [0, 0], shadow}) => {
   const k = useSet();
   k.ceil.forEach((c, n) => { c.u.value = cast[n] <= 0 ? -1 : 0.25 + 0.63 * cast[n]; c.m.color.setScalar(1 + 1.6 * pulse[n]); });
   k.shadow.opacity = shadow?.a ?? 0;
+  k.paper.color.set(tint);
+  if (backWindow) { k.view.map = windowView(backWindow.man); k.view.color.setScalar(0.5 + 1.6 * backWindow.flash); }
   k.shade.emissiveIntensity = 1.5 * lamp;
   const {hw, back, front, h} = ROOM;
   const mz = (back + front) / 2;
@@ -192,13 +212,13 @@ export const Study: React.FC<{lamp?: number; tents?: boolean; cast?: [number, nu
       {wall([hw, 0, mz], -Math.PI / 2, LEN)}
       {wall([-hw, 0, mz], Math.PI / 2, LEN)}
       {/* blood */}
-      <mesh geometry={k.plane} material={k.wallB} position={[0, h / 2, back + 0.012]} scale={[hw * 2, h, 1]} receiveShadow />
+      {wallOn ? <mesh geometry={k.plane} material={k.wallB} position={[0, h / 2, back + 0.012]} scale={[hw * 2, h, 1]} receiveShadow /> : null}
       {evidence && voidOn ? <mesh geometry={k.plane} material={k.voidB} position={[0, h / 2, front - 0.012]} rotation={[0, Math.PI, 0]} scale={[hw * 2, h, 1]} receiveShadow /> : null}
       {k.ceil.map((c, n) => <mesh key={n} geometry={k.plane} material={c.m} position={[0, h - 0.012 - n * 0.002, mz]} rotation={[Math.PI / 2, 0, 0]} scale={[hw * 2, LEN, 1]} receiveShadow />)}
       {shadow && shadow.a > 0 ? <mesh geometry={k.plane} material={k.shadow} position={[shadow.x, 1.28, back + 0.06]} scale={[1.45, 2.56, 1]} renderOrder={3} /> : null}
       {/* window, moon side */}
-      <group position={[-hw + 0.02, 1.75, -0.9]} rotation={[0, Math.PI / 2, 0]}>
-        <mesh geometry={k.plane} material={k.sky} scale={[1.2, 1.5, 1]} position={[0, 0, 0.01]} />
+      <group position={backWindow ? [backWindow.x, 1.98, back + 0.02] : [-hw + 0.02, 1.75, -0.9]} rotation={[0, backWindow ? 0 : Math.PI / 2, 0]}>
+        <mesh geometry={k.plane} material={backWindow ? k.view : k.sky} scale={[1.2, 1.5, 1]} position={[0, 0, 0.01]} />
         {[-0.62, 0, 0.62].map((x) => <Bx key={x} k={k} p={[x, 0, 0.03]} s={[x ? 0.1 : 0.05, 1.6, 0.06]} m={k.white} />)}
         {[-0.78, 0, 0.78].map((y) => <Bx key={y} k={k} p={[0, y, 0.03]} s={[1.34, y ? 0.1 : 0.05, 0.06]} m={k.white} />)}
       </group>

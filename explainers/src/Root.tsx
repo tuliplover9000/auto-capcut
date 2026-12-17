@@ -8,6 +8,9 @@ import {CrimeLook} from './sunny/CrimeLook';
 import {HowManyHits, hitsFrames} from './sunny/HowManyHits';
 import hitsEp from '../episodes/how-many-hits.json';
 import hitsTiming from '../episodes/how-many-hits.timing.json';
+import {ButlerChair, chairFrames} from './sunny/ButlerChair';
+import chairEp from '../episodes/butler-chair.json';
+import chairTiming from '../episodes/butler-chair.timing.json';
 import {Poison, POISON_FRAMES} from './three/Poison';
 import {Cheese, CHEESE_FRAMES} from './three/Cheese';
 import {Pictogram, ArtKey} from './art/Pictograms';
@@ -182,6 +185,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Poison" component={Poison} durationInFrames={POISON_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Cheese" component={Cheese} durationInFrames={CHEESE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ButlerChair" component={ButlerChair} durationInFrames={chairFrames(chairEp, chairTiming)} fps={30} width={1080} height={1920} defaultProps={{episode: chairEp, timing: chairTiming}} />
     <Composition id="HowManyHits" component={HowManyHits} durationInFrames={hitsFrames(hitsEp, hitsTiming)} fps={30} width={1080} height={1920} defaultProps={{episode: hitsEp, timing: hitsTiming}} />
     <Composition id="CrimeLook" component={CrimeLook} durationInFrames={3} fps={30} width={1080} height={1920} />
     <Composition id="SunnyLook" component={LookTest} durationInFrames={LOOK_FRAMES} fps={30} width={1080} height={1920} />

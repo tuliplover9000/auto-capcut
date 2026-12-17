@@ -1,0 +1,148 @@
+{
+  "id": "butler-chair",
+  "title": "The Butler's Chair (case 2: flow pattern, blood runs down; glove + hat man at the window)",
+  "gap": 0.15,
+  "hot": [
+    "butler",
+    "never",
+    "touched",
+    "catch",
+    "lying",
+    "blood",
+    "closer",
+    "runs",
+    "down",
+    "trap",
+    "up",
+    "left",
+    "bend",
+    "wet",
+    "glove",
+    "window",
+    "fell",
+    "someone"
+  ],
+  "lines": [
+    {
+      "text": "The butler says he never touched this chair.",
+      "scene": "hook",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "Can you catch him lying? The clue is in the blood.",
+      "scene": "clue",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 0.05,
+      "events": []
+    },
+    {
+      "text": "Look closer. See which way it runs.",
+      "scene": "close",
+      "chapter": "",
+      "note": "",
+      "who": "whisper",
+      "pause": 0.1,
+      "events": [],
+      "gain": 3
+    },
+    {
+      "text": "Wet blood only runs one way. Straight down.",
+      "scene": "demo",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "So how was this chair when the victim got hurt? Standing? Tipped left? Or tipped right?",
+      "scene": "ask",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 0.15,
+      "events": [],
+      "cap": 0.36
+    },
+    {
+      "text": "It's standing now, so standing? That's the trap.",
+      "scene": "ask",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 5.3,
+      "events": []
+    },
+    {
+      "text": "Tip it right, and the blood runs up. Tip it left, and it runs down.",
+      "scene": "tip",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 0.2,
+      "events": [],
+      "cap": 0.5
+    },
+    {
+      "text": "So it fell on its left side.",
+      "scene": "fall",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 0.35,
+      "events": []
+    },
+    {
+      "text": "But the lines bend. Someone stood it back up, while the blood was still wet.",
+      "scene": "bend",
+      "chapter": "",
+      "note": "",
+      "who": "main",
+      "pause": 0.3,
+      "events": [],
+      "cap": 0.4
+    },
+    {
+      "text": "Now look at his glove.",
+      "scene": "glove",
+      "chapter": "",
+      "note": "",
+      "who": "whisper",
+      "pause": 0.3,
+      "events": [],
+      "gain": 1
+    },
+    {
+      "text": "And look who's at the window.",
+      "scene": "window",
+      "chapter": "",
+      "note": "",
+      "who": "whisper",
+      "pause": 0.3,
+      "events": [],
+      "gain": 1.5
+    }
+  ],
+  "cast": {
+    "main": {
+      "voice": "Algenib",
+      "tempo": 1.05,
+      "gain": 0,
+      "cap": 0.28,
+      "style": "Say like a gravelly, tired detective telling a friend a creepy case, natural and conversational, at a brisk pace: "
+    },
+    "whisper": {
+      "voice": "Charon",
+      "tempo": 1.06,
+      "gain": -1,
+      "cap": 0.42,
+      "style": "Whisper this like a true-crime storyteller right next to the listener's ear, low, close and tense: "
+    }
+  }
+}

@@ -95,7 +95,7 @@ export const elbow = (a: THREE.Vector3, t: THREE.Vector3, l1: number, l2: number
 
 // ───────────────────────── hero: chunky cartoon kid with a drawn face ─────────────────────────
 export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug' | 'angry';
-export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string};
+export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string; butler?: boolean};
 export const PIP: Outfit = {coat: '#4f8f56', hat: '#d8432c', trim: '#f1e6cf', boots: '#6e4426', skin: '#f6f1e8'};
 export type Pose = {
   walk?: number; // phase in radians
@@ -111,6 +111,7 @@ export type Pose = {
   tear?: number; // 0..1 watery eyes
   handL?: THREE.Vector3; // local-space hand targets (override)
   handR?: THREE.Vector3;
+  stain?: number; // 0..1 blood on the right glove (butler only)
 };
 export const HEAD_R = 0.27;
 // face cap on the head sphere: front 1.8 rad wide, 1.5 rad tall (u left->right, v bottom->top)
@@ -224,6 +225,7 @@ export const useHeroKit = (o: Outfit) => useMemo(() => {
   faceTex.anisotropy = 8;
   return {
     bare: !!o.bare,
+    butler: o.butler ? {shirt: std('#f4efe4', {roughness: 0.8}), tie: std('#17151c', {roughness: 0.5}), blood: std('#b0121c', {roughness: 0.6}), cuff: new THREE.CylinderGeometry(0.062, 0.075, 0.06, 24)} : null,
     beard: o.beard ? std(o.beard, {roughness: 0.95}) : null,
     beardGeo: new THREE.IcosahedronGeometry(1, 3),
     hair: o.hair ? std(o.hair, {roughness: 0.45}) : null,
@@ -297,6 +299,12 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
         <group position={[0, bob, 0]}>
           <Ink g={kit.coatGeo} m={kit.coat} w={0.013} />
           <Ink g={kit.collarGeo} m={kit.trim} w={0.01} p={[0, 1.1, 0]} r={[Math.PI / 2, 0, 0]} />
+          {kit.butler ? ( // shirt front and bow tie
+            <>
+              <Ink g={UNIT_SPH} m={kit.butler.shirt} w={0.008} p={[0, 0.93, 0.115]} r={[-0.28, 0, 0]} s={[0.095, 0.19, 0.1]} />
+              {[-1, 1].map((s) => <Ink key={s} g={UNIT_SPH} m={kit.butler!.tie} w={0.006} p={[0.052 * s, 1.07, 0.17]} r={[0, 0, 0.25 * s]} s={[0.055, 0.04, 0.03]} />)}
+            </>
+          ) : null}
           {[0.95, 0.8, 0.65].map((y, i) => (
             <mesh key={i} geometry={kit.btnGeo} material={kit.btn} position={[0, y, lerp(0.18, 0.262, (0.95 - y) / 0.3) + 0.012]} rotation={[Math.PI / 2, 0, 0]} />
           ))}
@@ -304,7 +312,15 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
         {arms.map((a) => <Seg key={a.s} a={a.a} b={a.e} r={0.022} m={kit.limb} />)}
         {arms.map((a) => <Seg key={'f' + a.s} a={a.e} b={a.h} r={0.022} m={kit.limb} />)}
         {arms.map((a) => (
-          <group key={'m' + a.s} position={a.h}>
+          <group key={'m' + a.s} position={a.h} scale={kit.butler ? 1.35 : 1}>
+            {kit.butler ? (
+              <group quaternion={new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), a.h.clone().sub(a.e).normalize())}>
+                <Ink g={kit.butler.cuff} m={kit.butler.shirt} w={0.008} p={[0, -0.06, 0]} />
+                {[-1.5, -0.5, 0.5, 1.5].map((q) => <Ink key={q} g={UNIT_SPH} m={kit.mitt} w={0.007} p={[0.03 * q, 0.072 - 0.006 * q * q, 0]} r={[0, 0, -0.14 * q]} s={[0.0165, 0.048, 0.018]} />)}
+                <Ink g={UNIT_SPH} m={kit.mitt} w={0.007} p={[-0.064 * a.s, 0.018, 0.01]} r={[0, 0, 0.8 * a.s]} s={[0.017, 0.042, 0.018]} />
+                {a.s > 0 && pose.stain ? [[0.0, -0.002, 0.03, 0.046, 0.034], [-0.026, 0.03, 0.022, 0.027, 0.03], [0.03, -0.03, 0.026, 0.02, 0.026], [0.0155, 0.093, 0.001, 0.0185, 0.0192], [-0.0155, 0.084, 0.001, 0.0188, 0.0192], [0.047, 0.086, 0.001, 0.0175, 0.0192]].map(([x, y, z, r, d], n) => <mesh key={n} geometry={UNIT_SPH} material={kit.butler!.blood} position={[x, y, z]} scale={[r, r * (n > 2 ? 1.5 : 1), d]} />) : null}
+              </group>
+            ) : null}
             <mesh geometry={UNIT_SPH} material={kit.mitt} scale={0.06} castShadow />
             <mesh geometry={UNIT_SPH} material={hullMat(0.0001)} scale={0.072} />
           </group>
