@@ -13,18 +13,26 @@ import {captions, FightEpisode, Timing} from '../fight/timeline';
 import {FPS, StoryEpisode, buildPlan} from '../story/timeline';
 
 const HOLD = 0.7;
-type Ctx = {s: number; i: number; u: number; d: number; L: (k: number) => number; w: (line: number, word: string, nth?: number) => number; askEnd: number};
+type Ctx = {s: number; i: number; u: number; d: number; L: (k: number) => number; w: (line: number, word: string, nth?: number) => number; askEnd: number; sw: Swings};
 const ramp = (x: number, a: number, b: number) => smoother((x - a) / (b - a));
 /** 1 at the hit, dying away: camera kicks and flashes */
 const kick = (x: number, at: number, rate = 9) => (x < at ? 0 : Math.exp(-(x - at) * rate));
 
 // ───────────────────────── the swings (all times are seconds into their line) ─────────────────────────
 type Swing = {n: number; x: number; from: number; back: [number, number]; hit: number; cast: [number, number]; clean?: boolean};
-const DEMO: Swing = {n: 0, x: -0.1, from: 0, back: [0.95, 3.0], hit: 99, cast: [1.75, 3.15]};
-const FIRST: Swing = {n: 0, x: -0.1, from: 0, back: [0.1, 1.0], hit: 3.44, cast: [99, 100], clean: true};
-const SECOND: Swing = {n: 0, x: -0.1, from: 0, back: [0.15, 1.15], hit: 1.68, cast: [0.6, 1.4]};
-const THIRD: Swing = {n: 1, x: 1.1, from: 1.95, back: [2.0, 2.95], hit: 3.5, cast: [2.35, 3.2]};
-const swingOf = (c: Ctx): Swing | null => (c.i === 3 ? DEMO : c.i === 6 ? FIRST : c.i === 7 ? (c.u < THIRD.from ? SECOND : THIRD) : null);
+type Swings = {DEMO: Swing; FIRST: Swing; SECOND: Swing; THIRD: Swing};
+/** every swing hangs on the narrator's own words, so a new voice re-times the fight by itself */
+const makeSwings = (on: (line: number, word: string, nth?: number) => number, len: (line: number) => number): Swings => {
+  const third = on(7, 'Third');
+  const l1 = on(7, 'line'), l2 = on(7, 'line', 1);
+  return {
+    DEMO: {n: 0, x: -0.1, from: 0, back: [on(3, 'every') - 0.15, on(3, 'line') + 0.1], hit: 99, cast: [on(3, 'swing') + 0.1, on(3, 'line') + 0.3]},
+    FIRST: {n: 0, x: -0.1, from: 0, back: [0, on(6, 'flings')], hit: len(6) + 0.1, cast: [99, 100], clean: true},
+    SECOND: {n: 0, x: -0.1, from: 0, back: [0, on(7, 'first') + 0.1], hit: Math.min(l1 + 0.42, third - 0.25), cast: [on(7, 'hit') - 0.1, l1 + 0.15]},
+    THIRD: {n: 1, x: 1.1, from: third - 0.08, back: [third - 0.02, on(7, 'second', 0) > third ? on(7, 'second', 0) + 0.1 : on(7, 'second', 1) + 0.1], hit: Math.max(l2 + 0.36, len(7)), cast: [on(7, 'hit', 1) - 0.1, l2 + 0.15]},
+  };
+};
+const swingOf = (c: Ctx): Swing | null => (c.i === 3 ? c.sw.DEMO : c.i === 6 ? c.sw.FIRST : c.i === 7 ? (c.u < c.sw.THIRD.from ? c.sw.SECOND : c.sw.THIRD) : null);
 const LOW = -0.25, HIGH = 2.15;
 const armAngle = (g: Swing, u: number) => {
   const up = lerp(LOW, HIGH, ramp(u, g.back[0], g.back[1]));
@@ -49,15 +57,15 @@ const camera = (c: Ctx): Cam => {
     const a = cam(V(g.x + 0.45 + o, 0.62, -2.75), V(g.x - 0.28 + o * 0.4, 1.75, 0.0), 62, 2.5, 3);
     const b = cam(V(g.x + 0.5 + o, 0.5, -2.5), V(g.x - 0.3 + o * 0.4, 2.05, 0.2), 66, 2.6, 3);
     k = push(a, b, ramp(u, g.back[0], g.back[1]));
-    if (i === 6) k = push(k, cam(V(-0.25, 1.15, -1.95), V(-0.5, 1.72, 0.0), 44, 1.75, 6), ramp(u, 1.75, 2.35) * (1 - ramp(u, 3.2, 3.36)));
+    if (i === 6) k = push(k, cam(V(-0.25, 1.15, -1.95), V(-0.5, 1.72, 0.0), 44, 1.75, 6), ramp(u, on(6, 'The', 1) - 0.2, on(6, 'weapon') + 0.25) * (1 - ramp(u, g.hit - 0.3, g.hit - 0.1)));
   } else if (i === 4 || i === 5) k = push(CEIL, cam(V(0.1, 0.62, 3.05), V(0.02, 2.28, 0.1), 60, 2.9, 3), smoother((c.s - L(4)) / (c.askEnd - L(4) + 3)));
   else if (i === 8) k = push(cam(V(0.1, 1.42, 2.15), V(-0.02, 1.38, 0.2), 36, 1.9, 8), cam(V(0.06, 1.42, 1.95), V(-0.05, 1.34, 0.2), 35, 1.7, 8), ramp(u, on(8, 'He') - 0.15, on(8, 'lied') + 0.15));
   else if (i === 9 && u < on(9, 'One') - 0.2) { // we turn around with the detective
     const a = ramp(u, 0.2, on(9, 'One') - 0.25) * Math.PI;
     const p = V(0.1, 1.45, lerp(0.6, -1.2, a / Math.PI));
     k = cam(p, p.clone().add(V(-Math.sin(a) * 3, 0.0, -Math.cos(a) * 3)), 52, 3, 3);
-  } else if (i === 9) k = push(VOID, cam(V(0.02, 1.25, -2.0), V(0.2, 1.3, 3.6), 41, 5.3, 2), clamp01((u - 1.2) / 1.5));
-  else if (i === 10) k = push(cam(V(0.02, 1.25, -2.0), V(0.2, 1.3, 3.6), 41, 5.3, 2), cam(V(0.0, 1.5, -0.2), V(0.0, 1.62, 3.6), 34, 3.8, 2), ramp(u, 0.9, 2.1));
+  } else if (i === 9) k = push(VOID, cam(V(0.02, 1.25, -2.0), V(0.2, 1.3, 3.6), 41, 5.3, 2), clamp01((u - on(9, 'One') + 0.2) / 1.5));
+  else if (i === 10) k = push(cam(V(0.02, 1.25, -2.0), V(0.2, 1.3, 3.6), 41, 5.3, 2), cam(V(0.0, 1.5, -0.2), V(0.0, 1.62, 3.6), 34, 3.8, 2), ramp(u, on(10, 'person'), on(10, 'hat') + 0.1));
   else k = push(cam(V(0.28, 1.36, 2.8), V(0.14, 1.32, -0.9), 43, 2.6, 4), OPEN, smoother(u / (d + HOLD)));
   // handheld breathing + a kick on every impact
   const g = swingOf(c);
@@ -105,7 +113,7 @@ const Scene: React.FC<{c: Ctx; shot: Cam; f: number}> = ({c, shot, f}) => {
     weapon = {at: handW(susAt, susR, hand), dir: dir.clone().applyAxisAngle(V(0, 1, 0), susR)};
   } else if (i === 0 || i === 11) {
     const k = i === 0 ? spring({frame: Math.round(s * 30) + 4, fps: 30, config: {damping: 12}}) : 1;
-    const shrug = i === 0 ? 1 - 0.55 * ramp(u, on(0, 'alone') + 0.5, on(0, 'only')) + 0.0 : 0.5 + 0.5 * ramp(u, on(11, 'he') - 0.1, on(11, 'alone'));
+    const shrug = i === 0 ? 1 - 0.55 * ramp(u, on(0, 'alone') + 0.25, on(0, 'only')) + 0.0 : 0.5 + 0.5 * ramp(u, on(11, 'he') - 0.1, on(11, 'alone'));
     const one = i === 0 ? ramp(u, on(0, 'only'), on(0, 'hit')) : 0;
     const y = lerp(0.95, 1.25, k * shrug);
     susPose = {mood: 'smug', blink: blinkAt(1.2), look: 0.1 * Math.sin(s * 1.4), lean: 0.02 * Math.sin(s * 2), handL: V(-0.42, y, 0.3), handR: V(0.42, lerp(y, 1.5, one) + Math.sin(s * 9) * 0.02 * one, 0.3)};
@@ -201,7 +209,9 @@ export const HowManyHits: React.FC<{episode: StoryEpisode; timing: Timing}> = ({
   const u = Math.max(0, s - L(i));
   const askStart = plan.lineEnds[4] + 0.1; // the 5-second test window
   const askEnd = askStart + 5;
-  const c: Ctx = {s, i, u, d: plan.lineEnds[i] - L(i) + 0.15, L, w, askEnd};
+  const sw = makeSwings((line, word, nth = 0) => w(line, word, nth) - L(line), (line) => timing.lines[line].duration);
+  const {DEMO, FIRST, SECOND, THIRD} = sw;
+  const c: Ctx = {s, i, u, d: plan.lineEnds[i] - L(i) + 0.15, L, w, askEnd, sw};
   const shot = camera(c);
   const pop = (t: number) => (s < t ? 0 : spring({frame: f - Math.round(t * fps), fps, config: {damping: 10, stiffness: 240}}));
 
@@ -230,14 +240,14 @@ export const HowManyHits: React.FC<{episode: StoryEpisode; timing: Timing}> = ({
     ...[0.02, 0.36].map((t) => ['crime-step', L(1) + t, 0.55] as [string, number, number]),
     ['crime-click', L(1) + 0.02, 0.6],
     ['crime-swish', w(2, 'up') - 0.1, 0.35],
-    ['crime-swish', L(3) + 1.6, 0.6], ...splats(3, DEMO),
+    ['crime-swish', w(3, 'swing'), 0.6], ...splats(3, DEMO),
     ...['One', 'Two', 'three'].map((x) => ['pop', w(4, x), 0.5] as [string, number, number]),
     ...Array.from({length: 10}, (_, k) => [k % 2 ? 'crime-tock' : 'crime-tick', askStart + k * 0.5, k % 2 ? 0.4 : 0.65] as [string, number, number]),
     ...[0, 1, 2, 3, 4].map((k) => ['crime-heart', askStart + k + 0.02, 0.5 + k * 0.07] as [string, number, number]),
     ['slam', trap, 0.5],
-    ['crime-swish', L(6) + 0.35, 0.5], ['shine', w(6, 'clean') - 0.05, 0.3], ['punch', L(6) + FIRST.hit, 0.8],
-    ['crime-swish', L(7) + 0.4, 0.6], ...splats(7, SECOND), ['punch', L(7) + SECOND.hit, 0.8],
-    ['crime-swish', L(7) + 2.25, 0.6], ...splats(7, THIRD), ['punch', L(7) + THIRD.hit, 0.9],
+    ['crime-swish', w(6, 'first'), 0.5], ['shine', w(6, 'clean') - 0.05, 0.3], ['punch', L(6) + FIRST.hit, 0.8],
+    ['crime-swish', w(7, 'hit') - 0.15, 0.6], ...splats(7, SECOND), ['punch', L(7) + SECOND.hit, 0.8],
+    ['crime-swish', w(7, 'hit', 1) - 0.15, 0.6], ...splats(7, THIRD), ['punch', L(7) + THIRD.hit, 0.9],
     ['crime-click', L(8) + 0.1, 0.6], ['ding', w(8, 'three'), 0.35],
     ['zap', L(9) - 0.05, 0.22], ['crime-step', L(9) + 0.35, 0.6], ['crime-step', L(9) + 0.8, 0.6],
     ['crime-click', w(9, 'One') - 0.04, 0.8], ['boom', w(9, 'One') + 0.05, 0.45],

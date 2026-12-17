@@ -265,9 +265,10 @@ def wait_status(publish_id: str, timeout: int = 300) -> str:
 # ---------------------------------------------------------------- commands
 def cmd_add(args) -> None:
     front = "--front" in args
-    args = [x for x in args if x != "--front"]
+    again = "--again" in args  # a re-cut of a video that was already drafted
+    args = [x for x in args if x not in ("--front", "--again")]
     q = load_queue()
-    have = {e["file"] for e in q}
+    have = {e["file"] for e in q if not (again and e["status"] != "queued")}
     for a in args:
         p = Path(a).resolve()
         if not p.exists() or p.suffix.lower() != ".mp4":

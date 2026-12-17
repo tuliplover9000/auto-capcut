@@ -1,8 +1,5 @@
 {
   "id": "how-many-hits",
-  "voice": "en-US-AndrewMultilingualNeural",
-  "rate": "-4%",
-  "flow": true,
   "title": "How Many Hits? (teach-then-test cast-off puzzle + void twist, Sunny 3D, no music)",
   "hot": [
     "alone",
@@ -35,7 +32,8 @@
       "chapter": "",
       "note": "",
       "pause": 0,
-      "events": []
+      "events": [],
+      "who": "main"
     },
     {
       "text": "Can you catch him lying? The clue is in the blood spatter.",
@@ -43,7 +41,8 @@
       "chapter": "",
       "note": "",
       "pause": 0.05,
-      "events": []
+      "events": [],
+      "who": "main"
     },
     {
       "text": "Look up. Two lines of blood on the ceiling.",
@@ -51,7 +50,9 @@
       "chapter": "",
       "note": "",
       "pause": 0.1,
-      "events": []
+      "events": [],
+      "who": "whisper",
+      "gain": 5
     },
     {
       "text": "Once a weapon is bloody, every swing back flings a line.",
@@ -59,7 +60,8 @@
       "chapter": "",
       "note": "",
       "pause": 0.1,
-      "events": []
+      "events": [],
+      "who": "main"
     },
     {
       "text": "So how many times did he hit him? One? Two? Or at least three?",
@@ -67,7 +69,8 @@
       "chapter": "",
       "note": "",
       "pause": 0.15,
-      "events": []
+      "events": [],
+      "who": "main"
     },
     {
       "text": "Two lines, so two hits? That's the trap.",
@@ -75,7 +78,8 @@
       "chapter": "",
       "note": "",
       "pause": 5.3,
-      "events": []
+      "events": [],
+      "who": "main"
     },
     {
       "text": "The first hit flings nothing. The weapon is still clean.",
@@ -83,7 +87,8 @@
       "chapter": "",
       "note": "",
       "pause": 0.15,
-      "events": []
+      "events": [],
+      "who": "main"
     },
     {
       "text": "Second hit, first line. Third hit, second line.",
@@ -91,15 +96,18 @@
       "chapter": "",
       "note": "",
       "pause": 0.45,
-      "events": []
+      "events": [],
+      "who": "main",
+      "cap": 0.5
     },
     {
       "text": "So, at least three hits. He lied.",
       "scene": "suspect",
       "chapter": "",
       "note": "",
-      "pause": 0.4,
-      "events": []
+      "pause": 0.55,
+      "events": [],
+      "who": "main"
     },
     {
       "text": "Now turn around. One clean patch.",
@@ -107,7 +115,8 @@
       "chapter": "",
       "note": "",
       "pause": 0.15,
-      "events": []
+      "events": [],
+      "who": "whisper"
     },
     {
       "text": "Shaped like a person, in a hat.",
@@ -115,7 +124,9 @@
       "chapter": "",
       "note": "",
       "pause": 0.15,
-      "events": []
+      "events": [],
+      "who": "whisper",
+      "cap": 0.3
     },
     {
       "text": "And he says he was alone.",
@@ -123,7 +134,25 @@
       "chapter": "",
       "note": "",
       "pause": 0.25,
-      "events": []
+      "events": [],
+      "who": "whisper",
+      "cap": 0.28
     }
-  ]
+  ],
+  "engine": "gemini-cast",
+  "cast": {
+    "main": {
+      "voice": "Algenib",
+      "style": "Say like a gravelly, tired detective telling a friend a creepy case, natural and conversational, at a brisk pace: ",
+      "tempo": 1.1,
+      "gain": 0
+    },
+    "whisper": {
+      "voice": "Charon",
+      "style": "Whisper this like a true-crime storyteller right next to the listener's ear, low, close and tense: ",
+      "tempo": 1.1,
+      "gain": -1,
+      "cap": 0.42
+    }
+  }
 }

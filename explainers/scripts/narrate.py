@@ -99,6 +99,7 @@ def _expand(word: str) -> list[str]:
             out += ["point"] + [_n2w(int(d)) for d in m.group(2)]
         return out
     n = _norm(w)
+    n = {"1st": "first", "2nd": "second", "3rd": "third"}.get(n, n)
     return [n] if n else []
 
 
