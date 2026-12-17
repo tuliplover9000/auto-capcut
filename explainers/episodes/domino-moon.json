@@ -1,0 +1,29 @@
+{
+ "id": "domino-moon",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+2%",
+ "flow": true,
+ "gap": 0,
+ "title": "Domino Puzzle: Which Row Launches This Guy to the Moon?",
+ "hot": ["moon", "pick", "reach", "stops", "go", "a", "perfect", "short", "close", "c", "huge", "launches", "domino"],
+ "lines": [
+  {"text": "One of these domino rows sends this guy to the moon.", "scene": "pad", "chapter": "DOMINO PUZZLE", "note": "",
+   "events": [{"cue": "rows", "kind": "rows"}, {"cue": "guy", "kind": "guy"}, {"cue": "moon", "kind": "moon"}]},
+  {"text": "Can you pick which one?", "scene": "pad", "chapter": "DOMINO PUZZLE", "note": "",
+   "events": [{"cue": "pick", "kind": "pick"}]},
+  {"text": "A falling domino has to reach the next one. If it can't, it all stops.", "scene": "pad", "chapter": "THE RULE", "note": "", "pause": 0.1,
+   "events": [{"cue": "falling", "kind": "teach"}, {"cue": "reach", "kind": "r1"}, {"cue": "can't", "kind": "r2"}]},
+  {"text": "Your turn. Go!", "scene": "pad", "chapter": "YOUR TURN", "note": "", "pause": 0.15,
+   "events": [{"cue": "Your", "kind": "test"}, {"cue": "Go", "kind": "go"}]},
+  {"text": "If you said A, that row looks perfect. But its dominoes are too short.", "scene": "pad", "chapter": "THE ANSWER", "note": "", "pause": 6.0,
+   "events": [{"cue": "If", "kind": "runA"}, {"cue": "perfect", "kind": "perfect"}, {"cue": "short", "kind": "shortA"}]},
+  {"text": "B isn't even close.", "scene": "pad", "chapter": "THE ANSWER", "note": "", "pause": 0.25,
+   "events": [{"cue": "B", "kind": "runB"}, {"cue": "close", "kind": "deadB"}]},
+  {"text": "C has a huge gap. But its dominoes are huge too.", "scene": "pad", "chapter": "THE ANSWER", "note": "", "pause": 0.25,
+   "events": [{"cue": "C", "kind": "runC"}, {"cue": "gap", "kind": "gapC"}, {"cue": "dominoes", "kind": "bigC"}]},
+  {"text": "So C launches him!", "scene": "pad", "chapter": "THE ANSWER", "note": "", "pause": 0.2,
+   "events": [{"cue": "C", "kind": "answer"}, {"cue": "launches", "kind": "launch"}]},
+  {"text": "Don't just look at the gap. Look at the domino.", "scene": "pad", "chapter": "THE TRICK", "note": "", "pause": 0.7,
+   "events": [{"cue": "gap", "kind": "kick"}, {"cue": "domino", "kind": "trick"}]}
+ ]
+}

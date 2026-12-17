@@ -83,6 +83,9 @@ import animalTiming from '../episodes/animal-chess.timing.json';
 import {Slime} from './slime/Slime';
 import slimeEp from '../episodes/slime-pipes.json';
 import slimeTiming from '../episodes/slime-pipes.timing.json';
+import {Domino} from './domino/Domino';
+import dominoEp from '../episodes/domino-moon.json';
+import dominoTiming from '../episodes/domino-moon.timing.json';
 import {Trail} from './trail/Trail';
 import trailEp from '../episodes/blood-trail.json';
 import trailTiming from '../episodes/blood-trail.timing.json';
@@ -470,6 +473,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: slimeEp as unknown as StoryEpisode, timing: slimeTiming as FightTiming}}
       durationInFrames={storyFrames(slimeEp as unknown as StoryEpisode, slimeTiming as FightTiming)}
+    />
+    <Composition
+      id="DominoMoon"
+      component={Domino}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: dominoEp as unknown as StoryEpisode, timing: dominoTiming as FightTiming}}
+      durationInFrames={storyFrames(dominoEp as unknown as StoryEpisode, dominoTiming as FightTiming)}
     />
     <Composition
       id="BloodTrail"
