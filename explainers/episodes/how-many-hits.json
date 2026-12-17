@@ -1,0 +1,129 @@
+{
+  "id": "how-many-hits",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "flow": true,
+  "title": "How Many Hits? (teach-then-test cast-off puzzle + void twist, Sunny 3D, no music)",
+  "hot": [
+    "alone",
+    "once",
+    "lying",
+    "catch",
+    "up",
+    "two",
+    "flings",
+    "trap",
+    "nothing",
+    "clean",
+    "second",
+    "third",
+    "three",
+    "lied",
+    "around",
+    "everywhere",
+    "person",
+    "hat",
+    "lying",
+    "spatter",
+    "bloody",
+    "every"
+  ],
+  "lines": [
+    {
+      "text": "He says he was alone, and only hit the victim once.",
+      "scene": "suspect",
+      "chapter": "",
+      "note": "",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "Can you catch him lying? The clue is in the blood spatter.",
+      "scene": "room",
+      "chapter": "",
+      "note": "",
+      "pause": 0.05,
+      "events": []
+    },
+    {
+      "text": "Look up. Two lines of blood on the ceiling.",
+      "scene": "ceiling",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "Once a weapon is bloody, every swing back flings a line.",
+      "scene": "flash",
+      "chapter": "",
+      "note": "",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "So how many times did he hit him? One? Two? Or at least three?",
+      "scene": "ceiling",
+      "chapter": "",
+      "note": "",
+      "pause": 0.15,
+      "events": []
+    },
+    {
+      "text": "Two lines, so two hits? That's the trap.",
+      "scene": "ceiling",
+      "chapter": "",
+      "note": "",
+      "pause": 5.3,
+      "events": []
+    },
+    {
+      "text": "The first hit flings nothing. The weapon is still clean.",
+      "scene": "flash",
+      "chapter": "",
+      "note": "",
+      "pause": 0.15,
+      "events": []
+    },
+    {
+      "text": "Second hit, first line. Third hit, second line.",
+      "scene": "flash",
+      "chapter": "",
+      "note": "",
+      "pause": 0.45,
+      "events": []
+    },
+    {
+      "text": "So, at least three hits. He lied.",
+      "scene": "suspect",
+      "chapter": "",
+      "note": "",
+      "pause": 0.4,
+      "events": []
+    },
+    {
+      "text": "Now turn around. One clean patch.",
+      "scene": "void",
+      "chapter": "",
+      "note": "",
+      "pause": 0.15,
+      "events": []
+    },
+    {
+      "text": "Shaped like a person, in a hat.",
+      "scene": "void",
+      "chapter": "",
+      "note": "",
+      "pause": 0.15,
+      "events": []
+    },
+    {
+      "text": "And he says he was alone.",
+      "scene": "suspect",
+      "chapter": "",
+      "note": "",
+      "pause": 0.25,
+      "events": []
+    }
+  ]
+}

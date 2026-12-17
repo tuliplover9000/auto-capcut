@@ -94,7 +94,7 @@ export const elbow = (a: THREE.Vector3, t: THREE.Vector3, l1: number, l2: number
 };
 
 // ───────────────────────── hero: chunky cartoon kid with a drawn face ─────────────────────────
-export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug';
+export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug' | 'angry';
 export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string};
 export const PIP: Outfit = {coat: '#4f8f56', hat: '#d8432c', trim: '#f1e6cf', boots: '#6e4426', skin: '#f6f1e8'};
 export type Pose = {
@@ -144,15 +144,15 @@ const drawFace = (c: CanvasRenderingContext2D, mood: Mood, blink: boolean, tear 
   const shock = mood === 'shock';
   const ry = shock ? 84 : 74;
   const rx = shock ? 60 : 53;
-  const lid = mood === 'smug' ? 0.42 : mood === 'worried' ? 0.18 : 0;
+  const lid = mood === 'smug' ? 0.42 : mood === 'worried' ? 0.18 : mood === 'angry' ? 0.24 : 0;
   const py = mood === 'worried' ? 6 : 4;
   eye(194, 262, rx, ry, 5, py, lid);
   eye(318, 262, rx, ry, -5, py, lid);
   // brows
   c.strokeStyle = ink; c.lineWidth = 12;
   const brow = (x: number, s: number) => {
-    const lift = shock ? -30 : mood === 'worried' ? -8 : mood === 'smug' ? 6 : -6;
-    const tilt = mood === 'worried' ? 14 * s : mood === 'smug' ? -6 * s : 0;
+    const lift = shock ? -30 : mood === 'worried' ? -8 : mood === 'smug' ? 6 : mood === 'angry' ? 22 : -6;
+    const tilt = mood === 'worried' ? 14 * s : mood === 'smug' ? -6 * s : mood === 'angry' ? -22 * s : 0;
     c.beginPath(); c.moveTo(x - 40, 166 + lift + tilt); c.quadraticCurveTo(x, 154 + lift, x + 40, 166 + lift - tilt); c.stroke();
   };
   brow(194, 1); brow(318, -1);
@@ -168,6 +168,8 @@ const drawFace = (c: CanvasRenderingContext2D, mood: Mood, blink: boolean, tear 
     c.fillStyle = '#fff'; c.beginPath(); c.moveTo(196, 367); c.lineTo(316, 367); c.lineTo(306, 383); c.lineTo(206, 383); c.fill();
   } else if (mood === 'worried') {
     c.beginPath(); c.moveTo(214, 392); c.quadraticCurveTo(236, 374, 256, 390); c.quadraticCurveTo(276, 406, 298, 386); c.stroke();
+  } else if (mood === 'angry') {
+    c.beginPath(); c.moveTo(208, 398); c.quadraticCurveTo(256, 362, 304, 398); c.stroke();
   } else if (mood === 'smug') {
     c.beginPath(); c.moveTo(212, 384); c.quadraticCurveTo(264, 406, 308, 366); c.stroke();
   } else {

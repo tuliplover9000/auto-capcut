@@ -36,23 +36,24 @@ const radial = (c: C, cx: number, cy: number, n: number, R: number, seed: number
 };
 const wallBlood = () => canvasTex(ROOM.hw * 2 * PX, ROOM.h * PX, (c) => radial(c, 3.75 * PX, (ROOM.h - 1.35) * PX, 150, 1.15 * PX, 300, 1.1));
 /** two separate cast-off trails: evenly spaced drops, tails all pointing one way. (u across x, v along z) */
-const CAST: [number, number][][] = [
-  [[2.5, 1.2], [1.95, 2.9], [2.35, 4.9]],
-  [[3.35, 1.1], [4.1, 2.8], [3.75, 4.9]],
+export const CAST: [number, number][][] = [
+  [[2.35, 4.9], [1.95, 2.9], [2.5, 1.2]],
+  [[3.75, 4.9], [4.1, 2.8], [3.35, 1.1]],
 ];
-const ceilingBlood = () => canvasTex(ROOM.hw * 2 * PX, LEN * PX, (c) => {
-  CAST.forEach(([p0, p1, p2], k) => {
+const ceilingBlood = (k: number) => canvasTex(ROOM.hw * 2 * PX, LEN * PX, (c) => {
+  const [p0, p1, p2] = CAST[k];
+  {
     const n = 12;
     for (let i = 0; i < n; i++) {
       const t = (i + (hash(i, 320 + k) - 0.5) * 0.35) / (n - 1);
       const q = (j: 0 | 1) => (1 - t) * (1 - t) * p0[j] + 2 * (1 - t) * t * p1[j] + t * t * p2[j];
       const dq = (j: 0 | 1) => 2 * (1 - t) * (p1[j] - p0[j]) + 2 * t * (p2[j] - p1[j]);
       const a = Math.atan2(dq(1), dq(0));
-      const r = 25 - t * 8 + hash(i, 324 + k) * 6;
+      const r = 17 + t * 8 + hash(i, 324 + k) * 6;
       drop(c, q(0) * PX, q(1) * PX, r, a, 2.7);
-      drop(c, (q(0) + (i % 2 ? 0.1 : -0.1)) * PX, (q(1) + 0.17) * PX, 7, a, 2.2);
+      drop(c, (q(0) + (i % 2 ? 0.1 : -0.1)) * PX, (q(1) - 0.17) * PX, 7, a, 2.2);
     }
-  });
+  }
 });
 /** person silhouette, feet at (x, y), `h` px tall. */
 const person = (c: C, x: number, y: number, h: number) => {
@@ -66,6 +67,14 @@ const person = (c: C, x: number, y: number, h: number) => {
     c.beginPath(); c.moveTo(x + 9 * s * u, y - 38 * u); c.lineTo(x + 13 * s * u, y); c.lineWidth = 12 * u; c.stroke(); c.lineWidth = 8.5 * u;
   }
 };
+/** the same silhouette wearing a brimmed hat (the suspect never has one) */
+const hatMan = (c: C, x: number, y: number, h: number) => {
+  const u = h / 100;
+  person(c, x, y, h);
+  c.beginPath(); c.ellipse(x, y - 94 * u, 26 * u, 4.4 * u, 0, 0, 7); c.fill();
+  c.beginPath(); c.roundRect(x - 12 * u, y - 114 * u, 24 * u, 21 * u, [7 * u, 7 * u, 0, 0]); c.fill();
+};
+const shadowTex = () => canvasTex(512, 900, (c) => { c.filter = 'blur(9px)'; c.fillStyle = c.strokeStyle = '#05060f'; hatMan(c, 256, 900, 760); });
 const voidBlood = () => canvasTex(ROOM.hw * 2 * PX, ROOM.h * PX, (c) => {
   const cx = 3.0 * PX;
   const floor = ROOM.h * PX;
@@ -78,9 +87,14 @@ const voidBlood = () => canvasTex(ROOM.hw * 2 * PX, ROOM.h * PX, (c) => {
     const r = 3 + Math.pow(hash(i, 343), 3) * 10;
     drop(c, x, y, r, Math.atan2(dy, dx), 1.4 + d * 2);
   }
+  for (let i = 0; i < 1500; i++) { // a fine mist round the head and hat: the brim must read
+    const x = cx + (hash(i, 350) - 0.5) * 1.5 * PX, y = floor - (1.3 + hash(i, 351) * 1.15) * PX;
+    const d = Math.hypot((x - cx) / (0.75 * PX), (y - (floor - 1.85 * PX)) / (0.65 * PX));
+    if (hash(i, 352) < 1.15 - d * 0.75) drop(c, x, y, 4 + hash(i, 353) * 7, Math.atan2(y - (floor - 1.5 * PX), x - cx), 1.8);
+  }
   c.globalCompositeOperation = 'destination-out';
   c.fillStyle = c.strokeStyle = '#000';
-  person(c, cx, floor + 4, 1.92 * PX);
+  hatMan(c, cx, floor + 4, 1.92 * PX);
   c.globalCompositeOperation = 'source-over';
 });
 
@@ -135,7 +149,8 @@ const useSet = () => useMemo(() => {
     paper: std('#ffffff', {map: paper(), roughness: 0.95}), plaster: std('#ffffff', {map: plaster(), roughness: 1}), floor: std('#ffffff', {map: boards(), roughness: 0.55}),
     wood: std('#4e2d1c', {roughness: 0.6}), rug: std('#ffffff', {map: rugTex(), roughness: 1}),
     tape: new THREE.MeshStandardMaterial({map: outlineTex(), transparent: true, roughness: 0.8}),
-    wallB: blood(wallBlood()), ceilB: blood(ceilingBlood()), voidB: blood(voidBlood()),
+    wallB: blood(wallBlood()), ceil: [0, 1].map((n) => { const m = blood(ceilingBlood(n)); const u = {value: 1}; m.onBeforeCompile = (sh) => { sh.uniforms.uReveal = u; sh.fragmentShader = 'uniform float uReveal;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (vMapUv.y > uReveal) discard;'); }; return {m, u}; }),
+    shadow: new THREE.MeshBasicMaterial({map: shadowTex(), transparent: true, depthWrite: false}), voidB: blood(voidBlood()),
     leather: std('#2f6b58', {roughness: 0.5}), brass: std('#d8a53a', {roughness: 0.3, metalness: 0.65, envMapIntensity: 1.3}),
     shade: new THREE.MeshStandardMaterial({color: '#ffdca0', emissive: '#ffab4a', emissiveIntensity: 1.5, side: THREE.DoubleSide}),
     sky: new THREE.MeshBasicMaterial({color: '#24407e'}), white: std('#efe6d6', {roughness: 0.7}),
@@ -154,8 +169,10 @@ const Bx: React.FC<{k: Kit; p: THREE.Vector3Tuple; s: THREE.Vector3Tuple; m: THR
 );
 
 /** the study. `lamp` 0..1 = brightness of the knocked-over lamp. */
-export const Study: React.FC<{lamp?: number; tents?: boolean}> = ({lamp = 1, tents = true}) => {
+export const Study: React.FC<{lamp?: number; tents?: boolean; cast?: [number, number]; evidence?: boolean; voidOn?: boolean; pulse?: [number, number]; shadow?: {x: number; a: number}}> = ({lamp = 1, tents = true, cast = [1, 1], evidence = true, voidOn = true, pulse = [0, 0], shadow}) => {
   const k = useSet();
+  k.ceil.forEach((c, n) => { c.u.value = cast[n] <= 0 ? -1 : 0.25 + 0.63 * cast[n]; c.m.color.setScalar(1 + 1.6 * pulse[n]); });
+  k.shadow.opacity = shadow?.a ?? 0;
   k.shade.emissiveIntensity = 1.5 * lamp;
   const {hw, back, front, h} = ROOM;
   const mz = (back + front) / 2;
@@ -176,8 +193,9 @@ export const Study: React.FC<{lamp?: number; tents?: boolean}> = ({lamp = 1, ten
       {wall([-hw, 0, mz], Math.PI / 2, LEN)}
       {/* blood */}
       <mesh geometry={k.plane} material={k.wallB} position={[0, h / 2, back + 0.012]} scale={[hw * 2, h, 1]} receiveShadow />
-      <mesh geometry={k.plane} material={k.voidB} position={[0, h / 2, front - 0.012]} rotation={[0, Math.PI, 0]} scale={[hw * 2, h, 1]} receiveShadow />
-      <mesh geometry={k.plane} material={k.ceilB} position={[0, h - 0.012, mz]} rotation={[Math.PI / 2, 0, 0]} scale={[hw * 2, LEN, 1]} receiveShadow />
+      {evidence && voidOn ? <mesh geometry={k.plane} material={k.voidB} position={[0, h / 2, front - 0.012]} rotation={[0, Math.PI, 0]} scale={[hw * 2, h, 1]} receiveShadow /> : null}
+      {k.ceil.map((c, n) => <mesh key={n} geometry={k.plane} material={c.m} position={[0, h - 0.012 - n * 0.002, mz]} rotation={[Math.PI / 2, 0, 0]} scale={[hw * 2, LEN, 1]} receiveShadow />)}
+      {shadow && shadow.a > 0 ? <mesh geometry={k.plane} material={k.shadow} position={[shadow.x, 1.28, back + 0.06]} scale={[1.45, 2.56, 1]} renderOrder={3} /> : null}
       {/* window, moon side */}
       <group position={[-hw + 0.02, 1.75, -0.9]} rotation={[0, Math.PI / 2, 0]}>
         <mesh geometry={k.plane} material={k.sky} scale={[1.2, 1.5, 1]} position={[0, 0, 0.01]} />
@@ -210,9 +228,9 @@ export const Study: React.FC<{lamp?: number; tents?: boolean}> = ({lamp = 1, ten
       </group>
       <pointLight position={[1.35, 0.55, -0.95]} color="#ffab5e" intensity={5.2 * lamp} distance={9} decay={1.5} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-0.002} shadow-normalBias={0.03} />
       {/* the weapon: a brass candlestick */}
-      <group position={[-0.75, 0.05, -0.75]} rotation={[0, 0.5, Math.PI / 2]}>
+      {evidence ? <group position={[-0.75, 0.05, -0.75]} rotation={[0, 0.5, Math.PI / 2]}>
         <Ink g={k.cyl} m={k.brass} s={[0.032, 0.42, 0.032]} /><Ink g={k.cyl} m={k.brass} s={[0.1, 0.04, 0.1]} p={[0, -0.22, 0]} /><Ink g={k.cyl} m={k.brass} s={[0.06, 0.05, 0.06]} p={[0, 0.2, 0]} />
-      </group>
+      </group> : null}
       {tents ? ([[-0.42, -0.45, 1], [1.15, -2.35, 2], [-1.35, -1.5, 3]] as const).map(([x, z, n]) => (
         <group key={n} position={[x, 0, z]} rotation={[0, 0.15 * n, 0]}>
           <mesh geometry={k.plane} material={k.tents[n - 1]} position={[0, 0.1, 0.05]} rotation={[-0.42, 0, 0]} scale={[0.2, 0.22, 1]} castShadow />
@@ -249,6 +267,46 @@ export const Torch: React.FC<{at: THREE.Vector3; to: THREE.Vector3; k?: number; 
         <mesh geometry={m.cyl} material={m.lens} scale={[0.042, 0.012, 0.042]} position={[0, -0.19, 0]} />
         <mesh geometry={m.cone} material={m.beam} scale={[R, len - 0.2, R]} position={[0, -0.2 - (len - 0.2) / 2, 0]} renderOrder={5} />
       </group>
+    </>
+  );
+};
+
+/** where drop `t` (0..1) of trail `n` lands, in world space */
+export const trailAt = (n: number, t: number) => {
+  const [p0, p1, p2] = CAST[n];
+  const q = (j: 0 | 1) => (1 - t) * (1 - t) * p0[j] + 2 * (1 - t) * t * p1[j] + t * t * p2[j];
+  return V(q(0) - ROOM.hw, ROOM.h - 0.03, ROOM.front - q(1));
+};
+
+/** the candlestick held at `at`, pointing along `dir`, heavy base outward. */
+export const Candlestick: React.FC<{at: THREE.Vector3; dir: THREE.Vector3; bloody?: boolean}> = ({at, dir, bloody}) => {
+  const m = useMemo(() => ({brass: std('#e2b044', {roughness: 0.25, metalness: 0.6, envMapIntensity: 1.5}), red: std('#c01420', {roughness: 0.3}), cyl: new THREE.CylinderGeometry(1, 1, 1, 24), sph: new THREE.SphereGeometry(1, 16, 12)}), []);
+  const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dir.clone().normalize());
+  return (
+    <group position={at} quaternion={q} scale={1.25}>
+      <Ink g={m.cyl} m={m.brass} s={[0.034, 0.46, 0.034]} p={[0, 0.16, 0]} /><Ink g={m.cyl} m={m.brass} s={[0.065, 0.05, 0.065]} p={[0, -0.08, 0]} />
+      <Ink g={m.sph} m={m.brass} s={[0.06, 0.05, 0.06]} p={[0, 0.27, 0]} />
+      <Ink g={m.cyl} m={bloody ? m.red : m.brass} s={[0.115, 0.05, 0.115]} p={[0, 0.4, 0]} />
+      <Ink g={m.cyl} m={m.brass} s={[0.074, 0.03, 0.074]} p={[0, 0.43, 0]} /><Ink g={m.cyl} m={bloody ? m.red : m.brass} s={[0.04, 0.02, 0.04]} p={[0, 0.45, 0]} />
+      {bloody ? <><Ink g={m.cyl} m={m.red} s={[0.04, 0.1, 0.04]} p={[0, 0.34, 0]} /><Ink g={m.sph} m={m.red} s={[0.03, 0.07, 0.03]} p={[0.07, 0.35, 0.05]} /><Ink g={m.sph} m={m.red} s={[0.026, 0.06, 0.026]} p={[-0.07, 0.34, 0.03]} /></> : null}
+    </group>
+  );
+};
+/** drops in the air: each leaves the weapon tip and hits the ceiling at its place in trail `n`. `k` = reveal 0..1 */
+export const Flying: React.FC<{n: number; k: number; from: THREE.Vector3}> = ({n, k, from}) => {
+  const red = useMemo(() => std('#c01420', {roughness: 0.3}), []);
+  const g = useMemo(() => new THREE.SphereGeometry(1, 14, 10), []);
+  if (k <= 0 || k >= 1.25) return null;
+  return (
+    <>
+      {Array.from({length: 9}, (_, i) => {
+        const t = i / 8;
+        const a = (k - t) / 0.22 + 1; // 0 leaving the weapon .. 1 landing
+        if (a <= 0 || a >= 1) return null;
+        const to = trailAt(n, t);
+        const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), to.clone().sub(from).normalize());
+        return <group key={i} position={from.clone().lerp(to, a)} quaternion={q}><Ink g={g} m={red} s={[0.035, 0.085, 0.035]} /></group>;
+      })}
     </>
   );
 };

@@ -1,0 +1,647 @@
+{
+ "lines": [
+  {
+   "file": "narration/how-many-hits/line_0.wav",
+   "duration": 3.463,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.117,
+     "end": 0.182
+    },
+    {
+     "text": "says",
+     "start": 0.182,
+     "end": 0.404
+    },
+    {
+     "text": "he",
+     "start": 0.404,
+     "end": 0.482
+    },
+    {
+     "text": "was",
+     "start": 0.482,
+     "end": 0.625
+    },
+    {
+     "text": "alone",
+     "start": 0.625,
+     "end": 1.159
+    },
+    {
+     "text": "and",
+     "start": 1.55,
+     "end": 1.68
+    },
+    {
+     "text": "only",
+     "start": 1.68,
+     "end": 1.966
+    },
+    {
+     "text": "hit",
+     "start": 1.979,
+     "end": 2.24
+    },
+    {
+     "text": "the",
+     "start": 2.24,
+     "end": 2.318
+    },
+    {
+     "text": "victim",
+     "start": 2.318,
+     "end": 2.708
+    },
+    {
+     "text": "once",
+     "start": 2.708,
+     "end": 3.255
+    }
+   ],
+   "takeStart": 0.0,
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/how-many-hits/line_1.wav",
+   "duration": 3.412,
+   "words": [
+    {
+     "text": "Can",
+     "start": 0.209,
+     "end": 0.3
+    },
+    {
+     "text": "you",
+     "start": 0.312,
+     "end": 0.391
+    },
+    {
+     "text": "catch",
+     "start": 0.404,
+     "end": 0.639
+    },
+    {
+     "text": "him",
+     "start": 0.639,
+     "end": 0.769
+    },
+    {
+     "text": "lying",
+     "start": 0.782,
+     "end": 1.171
+    },
+    {
+     "text": "The",
+     "start": 1.602,
+     "end": 1.667
+    },
+    {
+     "text": "clue",
+     "start": 1.667,
+     "end": 2.083
+    },
+    {
+     "text": "is",
+     "start": 2.096,
+     "end": 2.227
+    },
+    {
+     "text": "in",
+     "start": 2.227,
+     "end": 2.292
+    },
+    {
+     "text": "the",
+     "start": 2.304,
+     "end": 2.357
+    },
+    {
+     "text": "blood",
+     "start": 2.37,
+     "end": 2.644
+    },
+    {
+     "text": "spatter",
+     "start": 2.644,
+     "end": 3.204
+    }
+   ],
+   "takeStart": 3.463,
+   "pauseBefore": 0.05
+  },
+  {
+   "file": "narration/how-many-hits/line_2.wav",
+   "duration": 3.203,
+   "words": [
+    {
+     "text": "Look",
+     "start": 0.208,
+     "end": 0.339
+    },
+    {
+     "text": "up",
+     "start": 0.339,
+     "end": 0.573
+    },
+    {
+     "text": "Two",
+     "start": 0.99,
+     "end": 1.172
+    },
+    {
+     "text": "lines",
+     "start": 1.172,
+     "end": 1.497
+    },
+    {
+     "text": "of",
+     "start": 1.497,
+     "end": 1.589
+    },
+    {
+     "text": "blood",
+     "start": 1.589,
+     "end": 2.031
+    },
+    {
+     "text": "on",
+     "start": 2.24,
+     "end": 2.357
+    },
+    {
+     "text": "the",
+     "start": 2.37,
+     "end": 2.435
+    },
+    {
+     "text": "ceiling",
+     "start": 2.435,
+     "end": 2.995
+    }
+   ],
+   "takeStart": 6.875,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/how-many-hits/line_3.wav",
+   "duration": 4.121,
+   "words": [
+    {
+     "text": "Once",
+     "start": 0.208,
+     "end": 0.391
+    },
+    {
+     "text": "a",
+     "start": 0.391,
+     "end": 0.469
+    },
+    {
+     "text": "weapon",
+     "start": 0.469,
+     "end": 0.873
+    },
+    {
+     "text": "is",
+     "start": 0.964,
+     "end": 1.133
+    },
+    {
+     "text": "bloody",
+     "start": 1.146,
+     "end": 1.719
+    },
+    {
+     "text": "every",
+     "start": 1.992,
+     "end": 2.305
+    },
+    {
+     "text": "swing",
+     "start": 2.318,
+     "end": 2.682
+    },
+    {
+     "text": "back",
+     "start": 2.695,
+     "end": 3.112
+    },
+    {
+     "text": "flings",
+     "start": 3.112,
+     "end": 3.438
+    },
+    {
+     "text": "a",
+     "start": 3.438,
+     "end": 3.477
+    },
+    {
+     "text": "line",
+     "start": 3.477,
+     "end": 3.906
+    }
+   ],
+   "takeStart": 10.078,
+   "pauseBefore": 0.1
+  },
+  {
+   "file": "narration/how-many-hits/line_4.wav",
+   "duration": 4.46,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.215,
+     "end": 0.332
+    },
+    {
+     "text": "how",
+     "start": 0.332,
+     "end": 0.436
+    },
+    {
+     "text": "many",
+     "start": 0.436,
+     "end": 0.58
+    },
+    {
+     "text": "times",
+     "start": 0.58,
+     "end": 0.957
+    },
+    {
+     "text": "did",
+     "start": 0.957,
+     "end": 1.048
+    },
+    {
+     "text": "he",
+     "start": 1.048,
+     "end": 1.1
+    },
+    {
+     "text": "hit",
+     "start": 1.113,
+     "end": 1.257
+    },
+    {
+     "text": "him",
+     "start": 1.27,
+     "end": 1.426
+    },
+    {
+     "text": "One",
+     "start": 1.843,
+     "end": 2.181
+    },
+    {
+     "text": "Two",
+     "start": 2.598,
+     "end": 2.91
+    },
+    {
+     "text": "Or",
+     "start": 3.327,
+     "end": 3.392
+    },
+    {
+     "text": "at",
+     "start": 3.392,
+     "end": 3.457
+    },
+    {
+     "text": "least",
+     "start": 3.457,
+     "end": 3.744
+    },
+    {
+     "text": "three",
+     "start": 3.744,
+     "end": 4.252
+    }
+   ],
+   "takeStart": 14.199,
+   "pauseBefore": 0.15
+  },
+  {
+   "file": "narration/how-many-hits/line_5.wav",
+   "duration": 3.021,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.208,
+     "end": 0.39
+    },
+    {
+     "text": "lines",
+     "start": 0.39,
+     "end": 0.794
+    },
+    {
+     "text": "so",
+     "start": 0.807,
+     "end": 1.015
+    },
+    {
+     "text": "two",
+     "start": 1.015,
+     "end": 1.198
+    },
+    {
+     "text": "hits",
+     "start": 1.198,
+     "end": 1.68
+    },
+    {
+     "text": "That's",
+     "start": 2.109,
+     "end": 2.292
+    },
+    {
+     "text": "the",
+     "start": 2.292,
+     "end": 2.37
+    },
+    {
+     "text": "trap",
+     "start": 2.37,
+     "end": 2.812
+    }
+   ],
+   "takeStart": 18.659,
+   "pauseBefore": 5.3
+  },
+  {
+   "file": "narration/how-many-hits/line_6.wav",
+   "duration": 3.483,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.209,
+     "end": 0.273
+    },
+    {
+     "text": "first",
+     "start": 0.273,
+     "end": 0.573
+    },
+    {
+     "text": "hit",
+     "start": 0.573,
+     "end": 0.716
+    },
+    {
+     "text": "flings",
+     "start": 0.716,
+     "end": 1.081
+    },
+    {
+     "text": "nothing",
+     "start": 1.081,
+     "end": 1.537
+    },
+    {
+     "text": "The",
+     "start": 1.966,
+     "end": 2.044
+    },
+    {
+     "text": "weapon",
+     "start": 2.044,
+     "end": 2.422
+    },
+    {
+     "text": "is",
+     "start": 2.435,
+     "end": 2.54
+    },
+    {
+     "text": "still",
+     "start": 2.552,
+     "end": 2.864
+    },
+    {
+     "text": "clean",
+     "start": 2.864,
+     "end": 3.268
+    }
+   ],
+   "takeStart": 21.68,
+   "pauseBefore": 0.15
+  },
+  {
+   "file": "narration/how-many-hits/line_7.wav",
+   "duration": 3.671,
+   "words": [
+    {
+     "text": "Second",
+     "start": 0.215,
+     "end": 0.527
+    },
+    {
+     "text": "hit",
+     "start": 0.527,
+     "end": 0.761
+    },
+    {
+     "text": "first",
+     "start": 0.97,
+     "end": 1.334
+    },
+    {
+     "text": "line",
+     "start": 1.334,
+     "end": 1.634
+    },
+    {
+     "text": "Third",
+     "start": 2.116,
+     "end": 2.311
+    },
+    {
+     "text": "hit",
+     "start": 2.311,
+     "end": 2.571
+    },
+    {
+     "text": "second",
+     "start": 2.819,
+     "end": 3.144
+    },
+    {
+     "text": "line",
+     "start": 3.144,
+     "end": 3.47
+    }
+   ],
+   "takeStart": 25.163,
+   "pauseBefore": 0.45
+  },
+  {
+   "file": "narration/how-many-hits/line_8.wav",
+   "duration": 2.741,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.202,
+     "end": 0.359
+    },
+    {
+     "text": "at",
+     "start": 0.385,
+     "end": 0.489
+    },
+    {
+     "text": "least",
+     "start": 0.502,
+     "end": 0.748
+    },
+    {
+     "text": "three",
+     "start": 0.748,
+     "end": 1.023
+    },
+    {
+     "text": "hits",
+     "start": 1.023,
+     "end": 1.556
+    },
+    {
+     "text": "He",
+     "start": 1.986,
+     "end": 2.038
+    },
+    {
+     "text": "lied",
+     "start": 2.051,
+     "end": 2.533
+    }
+   ],
+   "takeStart": 28.834,
+   "pauseBefore": 0.4
+  },
+  {
+   "file": "narration/how-many-hits/line_9.wav",
+   "duration": 2.591,
+   "words": [
+    {
+     "text": "Now",
+     "start": 0.209,
+     "end": 0.352
+    },
+    {
+     "text": "turn",
+     "start": 0.365,
+     "end": 0.573
+    },
+    {
+     "text": "around",
+     "start": 0.573,
+     "end": 1.016
+    },
+    {
+     "text": "One",
+     "start": 1.433,
+     "end": 1.641
+    },
+    {
+     "text": "clean",
+     "start": 1.641,
+     "end": 1.889
+    },
+    {
+     "text": "patch",
+     "start": 1.889,
+     "end": 2.383
+    }
+   ],
+   "takeStart": 31.575,
+   "pauseBefore": 0.15
+  },
+  {
+   "file": "narration/how-many-hits/line_10.wav",
+   "duration": 2.468,
+   "words": [
+    {
+     "text": "Shaped",
+     "start": 0.209,
+     "end": 0.547
+    },
+    {
+     "text": "like",
+     "start": 0.547,
+     "end": 0.665
+    },
+    {
+     "text": "a",
+     "start": 0.665,
+     "end": 0.73
+    },
+    {
+     "text": "person",
+     "start": 0.742,
+     "end": 1.355
+    },
+    {
+     "text": "in",
+     "start": 1.654,
+     "end": 1.77
+    },
+    {
+     "text": "a",
+     "start": 1.772,
+     "end": 1.81
+    },
+    {
+     "text": "hat",
+     "start": 1.81,
+     "end": 2.252
+    }
+   ],
+   "takeStart": 34.166,
+   "pauseBefore": 0.15
+  },
+  {
+   "file": "narration/how-many-hits/line_11.wav",
+   "duration": 1.862,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.215,
+     "end": 0.254
+    },
+    {
+     "text": "he",
+     "start": 0.254,
+     "end": 0.345
+    },
+    {
+     "text": "says",
+     "start": 0.358,
+     "end": 0.684
+    },
+    {
+     "text": "he",
+     "start": 0.697,
+     "end": 0.827
+    },
+    {
+     "text": "was",
+     "start": 0.827,
+     "end": 0.97
+    },
+    {
+     "text": "alone",
+     "start": 0.97,
+     "end": 1.439
+    }
+   ],
+   "takeStart": 36.634,
+   "pauseBefore": 0.25
+  }
+ ],
+ "flow": true,
+ "take": "narration/how-many-hits/take.mp3"
+}
