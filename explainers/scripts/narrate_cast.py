@@ -12,6 +12,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import narrate as N
 
+# the channel's voice (user's pick, 2026-12-17); an episode may override it with its own "cast"
+DEFAULT_CAST = {
+    "main": {"voice": "Algenib", "tempo": 1.1, "gain": 0, "cap": 0.28, "style": "Say like a gravelly, tired detective telling a friend a creepy case, natural and conversational, at a brisk pace: "},
+    "whisper": {"voice": "Charon", "tempo": 1.1, "gain": -1, "cap": 0.42, "style": "Whisper this like a true-crime storyteller right next to the listener's ear, low, close and tense: "},
+}
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 SR = 48000
 
@@ -50,12 +55,14 @@ def tighten(x, cap=0.24, lead=0.1, tail=0.14):
 def main():
     p = sys.argv[1]
     ep = json.load(open(p, encoding="utf-8"))
-    cast, L = ep["cast"], ep["lines"]
+    cast, L = ep.get("cast", DEFAULT_CAST), ep["lines"]
     first = next(iter(cast))
     out = os.path.join(N.ROOT, "public", "narration", ep["id"]); os.makedirs(out, exist_ok=True)
     clips = [None] * len(L)
     for who, c in cast.items():
         ids = [i for i, ln in enumerate(L) if ln.get("who", first) == who]
+        if not ids:
+            continue
         texts = [L[i].get("say", L[i]["text"]) for i in ids]
         take = os.path.join(out, f"take_{who}.wav")
         if not ("--keep" in sys.argv and os.path.exists(take)):

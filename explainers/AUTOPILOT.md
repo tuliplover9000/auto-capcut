@@ -72,9 +72,9 @@ Clone the closest existing format and change content, not machinery:
 - rule ladder: `src/ladder/`
 
 Steps (same as every episode; see RULEBOOK and memory notes in the repo history):
-1. `episodes/<id>.json` (flow voice `en-US-AndrewMultilingualNeural`, `"flow": true`,
+1. `episodes/<id>.json` (voices: see "The voice" below; do not set `voice`, `rate` or `flow`,
    lines an 8-year-old can follow, 6 s test window, answer at 70–85 % of runtime).
-2. `python scripts/narrate.py episodes/<id>.json` → timing; `node scripts/story-plan.ts episodes/<id>.json`.
+2. `python scripts/narrate_cast.py episodes/<id>.json` → timing (add `--keep` to re-cut without spending new takes); `node scripts/story-plan.ts episodes/<id>.json`.
 3. Art: original SVG/TSX only (follow the `svg-craft` skill review: phone size, silhouette).
 4. Music: `python scripts/house_music.py episodes/<id>.json --break <test start> <test end> --lift <answer word>`
    (house, loud and hype; music volume about 0.62).
@@ -90,6 +90,18 @@ Steps (same as every episode; see RULEBOOK and memory notes in the repo history)
    verify each). At most 2 critic rounds.
 9. If a MUST gate still fails after 2 fix rounds: do NOT post. Log `FAILED`, notify
    "Episode NN needs you: <reason>", keep the files, end.
+
+### The voice (user's pick, 2026-12-17: "This is the voice")
+
+- Two narrators, both built into `scripts/narrate_cast.py`: **main** (Algenib, gravelly tired
+  detective) tells everything; **whisper** (Charon) only for lines that should be whispered.
+  Mark those with `"who": "whisper"`: the creepy reveal, "look closer", the twist. Usually 2-4 lines,
+  and none at all in a bright, funny episode.
+- A whispered line can come out quiet: check the levels and add `"gain": 3` to `5` on that line if it
+  sits more than 4 dB under the others.
+- It uses 1-2 of about 10-15 free Google takes a day. If it prints "quota hit", write
+  `posting/autopilot-state.json` (step: narrate), log `PAUSED voice quota` and end the run.
+  **Never ship an episode with the old Andrew voice instead.**
 
 ## 3. Ship
 
