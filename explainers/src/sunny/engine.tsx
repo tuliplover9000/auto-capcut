@@ -95,7 +95,7 @@ export const elbow = (a: THREE.Vector3, t: THREE.Vector3, l1: number, l2: number
 
 // ───────────────────────── hero: chunky cartoon kid with a drawn face ─────────────────────────
 export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug';
-export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string};
+export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string};
 export const PIP: Outfit = {coat: '#4f8f56', hat: '#d8432c', trim: '#f1e6cf', boots: '#6e4426', skin: '#f6f1e8'};
 export type Pose = {
   walk?: number; // phase in radians
@@ -105,6 +105,7 @@ export type Pose = {
   armsUp?: number; // 0..1 both arms thrown up
   lean?: number; // radians, forward lean
   look?: number; // head yaw radians
+  nod?: number; // head pitch radians, negative = looking up
   blink?: boolean;
   mood?: Mood;
   tear?: number; // 0..1 watery eyes
@@ -223,6 +224,8 @@ export const useHeroKit = (o: Outfit) => useMemo(() => {
     bare: !!o.bare,
     beard: o.beard ? std(o.beard, {roughness: 0.95}) : null,
     beardGeo: new THREE.IcosahedronGeometry(1, 3),
+    hair: o.hair ? std(o.hair, {roughness: 0.45}) : null,
+    hairGeo: new THREE.SphereGeometry(HEAD_R * 1.05, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.46),
     cv, ctx: cv.getContext('2d')!, faceTex,
     faceGeo: new THREE.SphereGeometry(HEAD_R * 1.004, 48, 32, Math.PI / 2 - FACE_PHI / 2, FACE_PHI, Math.PI / 2 - FACE_THETA * 0.55, FACE_THETA),
     faceMat: new THREE.MeshStandardMaterial({map: faceTex, transparent: true, roughness: 0.55, envMapIntensity: 0.6, polygonOffset: true, polygonOffsetFactor: -2}),
@@ -304,10 +307,16 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
             <mesh geometry={UNIT_SPH} material={hullMat(0.0001)} scale={0.072} />
           </group>
         ))}
-        <group position={[0, 1.42 + bob, 0.01]} rotation={[0, look, 0]}>
+        <group position={[0, 1.42 + bob, 0.01]} rotation={[pose.nod ?? 0, look, 0, 'YXZ']}>
           <Ink g={kit.headGeo} m={kit.skin} w={0.012} />
           <mesh geometry={kit.faceGeo} material={kit.faceMat} renderOrder={2} />
           {kit.beard ? <Ink g={kit.beardGeo} m={kit.beard} w={0.012} p={[0, -0.16, 0.12]} s={[0.2, 0.17, 0.15]} /> : null}
+          {kit.hair ? ( // slicked-back hair with a quiff
+            <>
+              <Ink g={kit.hairGeo} m={kit.hair} w={0.012} p={[0, 0.02, -0.02]} r={[-0.42, 0, 0]} />
+              <Ink g={kit.beardGeo} m={kit.hair} w={0.012} p={[0.05, 0.25, 0.1]} r={[0.2, 0.3, -0.35]} s={[0.15, 0.065, 0.1]} />
+            </>
+          ) : null}
           <group rotation={[-0.2, 0, 0.08]} visible={!kit.bare}>
             <Ink g={kit.hatGeo} m={kit.hat} w={0.012} p={[0, 0.03, -0.01]} />
             <Ink g={kit.brimGeo} m={kit.brim} w={0.01} p={[0, 0.115, -0.01]} r={[Math.PI / 2, 0, 0]} />
