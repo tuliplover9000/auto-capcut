@@ -14,6 +14,8 @@ import {JobFight2, jobFight2Frames} from './jobs/JobFight2';
 import jf2Ep from '../episodes/job-fight-2.json';
 import jf2Timing from '../episodes/job-fight-2.timing.json';
 import {JobFight3, jobFight3Frames} from './jobs/JobFight3';
+import {AnimeFight, ANIME_FIGHT_FRAMES} from './jobs/AnimeFight';
+import {AnimeFight2, ANIME_FIGHT2_FRAMES} from './jobs/AnimeFight2';
 import jf3Ep from '../episodes/job-fight-3.json';
 import jf3Timing from '../episodes/job-fight-3.timing.json';
 import jf1Ep from '../episodes/job-fight-1.json';
@@ -198,6 +200,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ButlerChair" component={ButlerChair} durationInFrames={chairFrames(chairEp, chairTiming)} fps={30} width={1080} height={1920} defaultProps={{episode: chairEp, timing: chairTiming}} />
     <Composition id="JobFight2" component={JobFight2} durationInFrames={jobFight2Frames(jf2Ep, jf2Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: jf2Ep, timing: jf2Timing}} />
     <Composition id="JobFight3" component={JobFight3} durationInFrames={jobFight3Frames(jf3Ep, jf3Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: jf3Ep, timing: jf3Timing}} />
+    <Composition id="AnimeFight" component={AnimeFight} durationInFrames={ANIME_FIGHT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="AnimeFight2" component={AnimeFight2} durationInFrames={ANIME_FIGHT2_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JobFight1" component={JobFight1} durationInFrames={jobFight1Frames(jf1Ep, jf1Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: jf1Ep, timing: jf1Timing}} />
     <Composition id="JobFightTest" component={JobFightTest} durationInFrames={JOB_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HowManyHits" component={HowManyHits} durationInFrames={hitsFrames(hitsEp, hitsTiming)} fps={30} width={1080} height={1920} defaultProps={{episode: hitsEp, timing: hitsTiming}} />

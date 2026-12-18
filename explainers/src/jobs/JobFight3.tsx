@@ -442,10 +442,10 @@ const Stick: React.FC<{a: THREE.Vector3; b: THREE.Vector3; w: number; m: THREE.M
   const dir = b.clone().sub(a);
   return <mesh geometry={geo} material={m} position={a.clone().add(b).multiplyScalar(0.5)} quaternion={quatTo(dir)} scale={[w, dir.length(), w]} castShadow />;
 };
-const sag = (a: THREE.Vector3, b: THREE.Vector3, d: number, n = 10) => Array.from({length: n + 1}, (_, i) => { const u = i / n; return a.clone().lerp(b, u).add(V(0, -d * Math.sin(Math.PI * u), 0)); });
-type Mats = Record<string, THREE.Material> & {plane: THREE.BufferGeometry; box: THREE.BufferGeometry; cyl: THREE.BufferGeometry; hex: THREE.BufferGeometry; tire: THREE.BufferGeometry};
+export const sag = (a: THREE.Vector3, b: THREE.Vector3, d: number, n = 10) => Array.from({length: n + 1}, (_, i) => { const u = i / n; return a.clone().lerp(b, u).add(V(0, -d * Math.sin(Math.PI * u), 0)); });
+export type Mats = Record<string, THREE.Material> & {plane: THREE.BufferGeometry; box: THREE.BufferGeometry; cyl: THREE.BufferGeometry; hex: THREE.BufferGeometry; tire: THREE.BufferGeometry};
 /** the big adjustable wrench: handle along dir, open jaw at the end */
-const Wrench: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; m: Mats; glow?: number}> = ({grip, dir, m, glow = 0}) => {
+export const Wrench: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; m: Mats; glow?: number}> = ({grip, dir, m, glow = 0}) => {
   const d = dir.clone().normalize(), q = quatTo(d);
   const head = grip.clone().add(d.clone().multiplyScalar(0.62));
   return (
@@ -458,7 +458,7 @@ const Wrench: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; m: Mats; glow?:
   );
 };
 /** pneumatic wheel gun: body, socket at the front, grip, hose off the back */
-const WheelGun: React.FC<{grip: THREE.Vector3; aim: THREE.Vector3; m: Mats}> = ({grip, aim, m}) => {
+export const WheelGun: React.FC<{grip: THREE.Vector3; aim: THREE.Vector3; m: Mats}> = ({grip, aim, m}) => {
   const d = aim.clone().normalize();
   const q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), d);
   const body = grip.clone().add(V(0, 0.08, 0));
@@ -472,7 +472,7 @@ const WheelGun: React.FC<{grip: THREE.Vector3; aim: THREE.Vector3; m: Mats}> = (
     </group>
   );
 };
-const gunTip = (grip: THREE.Vector3, aim: THREE.Vector3) => grip.clone().add(V(0, 0.08, 0)).add(aim.clone().normalize().multiplyScalar(0.3));
+export const gunTip = (grip: THREE.Vector3, aim: THREE.Vector3) => grip.clone().add(V(0, 0.08, 0)).add(aim.clone().normalize().multiplyScalar(0.3));
 const Tire: React.FC<{p: THREE.Vector3; axis: THREE.Vector3; spin: number; m: Mats; s?: number}> = ({p, axis, spin, m, s = 1}) => {
   const q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), axis.clone().normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), spin));
   return (
@@ -484,7 +484,7 @@ const Tire: React.FC<{p: THREE.Vector3; axis: THREE.Vector3; spin: number; m: Ma
   );
 };
 /** a boxy sedan, front toward -x; headlights 0..1 */
-const Sedan: React.FC<{p: THREE.Vector3; col: THREE.Material; lit: number; m: Mats; hood?: number}> = ({p, col, lit, m, hood = 0}) => (
+export const Sedan: React.FC<{p: THREE.Vector3; col: THREE.Material; lit: number; m: Mats; hood?: number}> = ({p, col, lit, m, hood = 0}) => (
   <group position={p}>
     <mesh geometry={m.box} material={col} position={[0, 0.52, 0]} scale={[3.4, 0.55, 1.5]} castShadow receiveShadow />
     <mesh geometry={m.box} material={col} position={[0.2, 1.0, 0]} scale={[1.8, 0.48, 1.36]} castShadow />
