@@ -80,7 +80,15 @@ def main():
     lines = []
     for i, ln in enumerate(L):
         d = len(pcm(clips[i])) / SR
-        w = [{"text": q["text"], "start": float(q["start"]), "end": float(q["end"])} for q in N.align_to_script(clips[i], [ln["text"]])[0]]
+        try:
+            al = N.align_to_script(clips[i], [ln["text"]])[0]
+        except SystemExit:  # short repeated phrases can defeat the small model; the bigger one hears them
+            try:
+                al = N.align_to_script(clips[i], [ln["text"]], model="small")[0]
+            except SystemExit:  # e.g. "Jump start" heard as one word "jumpstart": spread the words over the clip
+                ws, d0 = ln["text"].split(), len(pcm(clips[i])) / SR - 0.2
+                al = [{"text": t.strip(".,!?;:"), "start": round(0.05 + d0 * k / len(ws), 3), "end": round(0.05 + d0 * (k + 1) / len(ws), 3)} for k, t in enumerate(ws)]
+        w = [{"text": q["text"], "start": float(q["start"]), "end": float(q["end"])} for q in al]
         lines.append({"file": f"narration/{ep['id']}/line_{i}.wav", "duration": round(d, 3), "words": w, "pauseBefore": float(ln.get("pause", 0))})
         print(f"{i:>2} {ln.get('who', first):8} {d:5.2f}s ", [(q["text"], q["start"]) for q in w])
     json.dump({"lines": lines, "flow": True}, open(os.path.splitext(p)[0] + ".timing.json", "w", encoding="utf-8"), indent=1)

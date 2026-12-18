@@ -144,7 +144,7 @@ def gemini_take(text: str, voice: str, style: str, out_wav: str, model: str = "g
             w.writeframes(data)
 
 
-def align_to_script(audio_path: str, lines: list[str]) -> list[list[dict]]:
+def align_to_script(audio_path: str, lines: list[str], model: str = "base") -> list[list[dict]]:
     """Word timings for an engine that gives none: faster-whisper word stamps, matched to the
     SCRIPT's own tokens (difflib), unmatched tokens spread evenly between their neighbours."""
     from difflib import SequenceMatcher
@@ -152,7 +152,7 @@ def align_to_script(audio_path: str, lines: list[str]) -> list[list[dict]]:
     from faster_whisper import WhisperModel
     toks = [(li, t) for li, ln in enumerate(lines) for t in ln.split()]
     ref = [_norm(t) for _, t in toks]
-    segs, _ = WhisperModel("base", device="cpu", compute_type="int8").transcribe(audio_path, word_timestamps=True, language="en")
+    segs, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(audio_path, word_timestamps=True, language="en")
     hyp = []
     for s in segs:
         for w in s.words:

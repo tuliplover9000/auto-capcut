@@ -95,7 +95,7 @@ export const elbow = (a: THREE.Vector3, t: THREE.Vector3, l1: number, l2: number
 
 // ───────────────────────── hero: chunky cartoon kid with a drawn face ─────────────────────────
 export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug' | 'angry';
-export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string; butler?: boolean; job?: 'doctor' | 'electrician' | 'firefighter' | 'chef'};
+export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string; butler?: boolean; job?: 'doctor' | 'electrician' | 'firefighter' | 'chef' | 'carmech' | 'f1'};
 export const PIP: Outfit = {coat: '#4f8f56', hat: '#d8432c', trim: '#f1e6cf', boots: '#6e4426', skin: '#f6f1e8'};
 export type Pose = {
   walk?: number; // phase in radians
@@ -238,6 +238,12 @@ export const useHeroKit = (o: Outfit) => useMemo(() => {
         ring: (y: number) => new THREE.TorusGeometry(0.262 - (y - 0.62) * 0.16, 0.017, 8, 40), tankGeo: new THREE.CylinderGeometry(0.085, 0.085, 0.42, 20)}
       : o.job === 'chef' ? {kind: 'chef' as const, cloth: std('#fbfaf6', {roughness: 0.85}), knot: std('#d8322a', {roughness: 0.6}), btn: std('#1d1d22', {roughness: 0.4}),
         tube: new THREE.CylinderGeometry(HEAD_R * 0.82, HEAD_R * 0.9, 0.3, 32, 1, true), puff: new THREE.SphereGeometry(HEAD_R * 1.02, 32, 16)}
+      : o.job === 'carmech' ? {kind: 'carmech' as const, cap: std(o.hat, {roughness: 0.7}), patch: std('#f4f1e8', {roughness: 0.6}), patchInk: std('#c8312a', {roughness: 0.5}), rag: std('#c8312a', {roughness: 0.9}), grease: std('#2a2622', {roughness: 0.9}),
+        dome: new THREE.SphereGeometry(HEAD_R * 1.06, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.46), bill: new THREE.CylinderGeometry(HEAD_R * 0.75, HEAD_R * 0.75, 0.025, 32, 1, false, -Math.PI / 2, Math.PI)}
+      : o.job === 'f1' ? {kind: 'f1' as const, shell: std(o.hat, {roughness: 0.18, metalness: 0.2, envMapIntensity: 1.5}), stripe: std(o.trim, {roughness: 0.3, emissive: o.trim, emissiveIntensity: 0.35}),
+        visor: std('#16181d', {roughness: 0.05, metalness: 0.6, envMapIntensity: 2}), cup: std('#1d1f24', {roughness: 0.4}),
+        dome: new THREE.SphereGeometry(HEAD_R * 1.13, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.56), cupGeo: new THREE.CylinderGeometry(0.075, 0.075, 0.05, 24),
+        ring: (y: number) => new THREE.TorusGeometry(0.262 - (y - 0.62) * 0.16, 0.017, 8, 40)}
       : null,
     butler: o.butler ? {shirt: std('#f4efe4', {roughness: 0.8}), tie: std('#17151c', {roughness: 0.5}), blood: std('#b0121c', {roughness: 0.6}), cuff: new THREE.CylinderGeometry(0.062, 0.075, 0.06, 24)} : null,
     beard: o.beard ? std(o.beard, {roughness: 0.95}) : null,
@@ -351,6 +357,19 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
               {[-1, 1].map((s) => <mesh key={s} material={(kit.job as {strap: THREE.Material}).strap} position={[0.1 * s, 0.9, 0.0]} rotation={[0, 0, 0.12 * s]}><boxGeometry args={[0.035, 0.42, 0.53]} /></mesh>)}
             </>
           ) : null}
+          {kit.job?.kind === 'carmech' ? ( // name patch, a shop rag in the back pocket, a grease smear
+            <>
+              <Ink g={UNIT_SPH} m={kit.job.patch} w={0.006} p={[-0.1, 0.9, 0.225]} r={[-0.3, -0.35, 0]} s={[0.065, 0.038, 0.012]} />
+              <mesh geometry={UNIT_SPH} material={kit.job.patchInk} position={[-0.1, 0.9, 0.237]} rotation={[-0.3, -0.35, 0]} scale={[0.04, 0.008, 0.006]} />
+              <Ink g={UNIT_SPH} m={kit.job.rag} w={0.007} p={[0.17, 0.42, -0.2]} r={[0.2, 0, 0.25]} s={[0.05, 0.11, 0.02]} />
+              <mesh geometry={UNIT_SPH} material={kit.job.grease} position={[0.12, 0.66, 0.245]} rotation={[-0.2, 0.4, 0.5]} scale={[0.05, 0.018, 0.008]} />
+            </>
+          ) : null}
+          {kit.job?.kind === 'f1' ? ( // team suit: two neon bands
+            <>
+              {[0.6, 0.84].map((y) => <mesh key={y} geometry={(kit.job as {ring: (y: number) => THREE.BufferGeometry}).ring(y)} material={(kit.job as {stripe: THREE.Material}).stripe} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 1.4]} />)}
+            </>
+          ) : null}
           {kit.job?.kind === 'chef' ? ( // neckerchief knot + double-breasted buttons
             <>
               <Ink g={UNIT_SPH} m={kit.job.knot} w={0.007} p={[0, 1.05, 0.2]} s={[0.06, 0.05, 0.04]} />
@@ -400,6 +419,21 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
               <Ink g={kit.job.brim} m={kit.job.shell} w={0.01} p={[0, 0.0, -0.07]} s={[1, 1, 1.28]} />
               <Ink g={kit.job.comb} m={kit.job.shell} w={0.008} p={[0, HEAD_R * 1.1, -0.02]} />
               <Ink g={UNIT_SPH} m={kit.job.shield} w={0.008} p={[0, HEAD_R * 0.72, HEAD_R * 0.95]} r={[-0.5, 0, 0]} s={[0.11, 0.1, 0.025]} />
+            </group>
+          ) : null}
+          {kit.job?.kind === 'carmech' ? ( // ball cap, bill forward
+            <group rotation={[-0.16, 0, 0]} position={[0, 0.05, 0]}>
+              <Ink g={kit.job.dome} m={kit.job.cap} w={0.012} />
+              <Ink g={kit.job.bill} m={kit.job.cap} w={0.008} p={[0, HEAD_R * 0.36, HEAD_R * 0.78]} r={[-0.12, 0, 0]} s={[1, 1, 0.75]} />
+            </group>
+          ) : null}
+          {kit.job?.kind === 'f1' ? ( // open-face pit-crew helmet: shell, visor flipped up, ear cups + mic
+            <group rotation={[-0.06, 0, 0]} position={[0, 0.03, 0]}>
+              <Ink g={kit.job.dome} m={kit.job.shell} w={0.012} />
+              <mesh geometry={(kit.job as {ring: (y: number) => THREE.BufferGeometry}).ring(0.62)} material={kit.job.stripe} position={[0, HEAD_R * 0.55, 0]} rotation={[Math.PI / 2 + 0.25, 0, 0]} scale={[1.17, 1.17, 1]} />
+              <Ink g={UNIT_SPH} m={kit.job.visor} w={0.008} p={[0, HEAD_R * 1.18, HEAD_R * 0.42]} r={[-1.15, 0, 0]} s={[0.2, 0.06, 0.1]} />
+              {[-1, 1].map((sd) => <Ink key={sd} g={(kit.job as {cupGeo: THREE.BufferGeometry}).cupGeo} m={(kit.job as {cup: THREE.Material}).cup} w={0.006} p={[HEAD_R * 1.08 * sd, -0.02, 0]} r={[0, 0, Math.PI / 2]} />)}
+              <mesh material={kit.job.cup} position={[HEAD_R * 0.75, -HEAD_R * 0.45, HEAD_R * 0.62]} rotation={[0.2, -0.75, 0.2]}><boxGeometry args={[0.018, 0.018, 0.26]} /></mesh>
             </group>
           ) : null}
           {kit.job?.kind === 'chef' ? ( // tall toque

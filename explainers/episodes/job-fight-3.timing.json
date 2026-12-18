@@ -1,0 +1,785 @@
+{
+ "lines": [
+  {
+   "file": "narration/job-fight-3/line_0.wav",
+   "duration": 4.361,
+   "words": [
+    {
+     "text": "Which",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "text": "job",
+     "start": 0.38,
+     "end": 0.82
+    },
+    {
+     "text": "earns",
+     "start": 0.82,
+     "end": 1.42
+    },
+    {
+     "text": "your",
+     "start": 1.42,
+     "end": 1.72
+    },
+    {
+     "text": "trust",
+     "start": 1.72,
+     "end": 2.36
+    },
+    {
+     "text": "Spin",
+     "start": 2.7,
+     "end": 3.02
+    },
+    {
+     "text": "the",
+     "start": 3.02,
+     "end": 3.46
+    },
+    {
+     "text": "lockers",
+     "start": 3.46,
+     "end": 4.14
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-3/line_1.wav",
+   "duration": 1.55,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "car",
+     "start": 0.22,
+     "end": 0.62
+    },
+    {
+     "text": "mechanic",
+     "start": 0.62,
+     "end": 1.42
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_2.wav",
+   "duration": 2.611,
+   "words": [
+    {
+     "text": "Against",
+     "start": 0.0,
+     "end": 0.66
+    },
+    {
+     "text": "the",
+     "start": 0.66,
+     "end": 0.88
+    },
+    {
+     "text": "Formula",
+     "start": 0.88,
+     "end": 1.28
+    },
+    {
+     "text": "One",
+     "start": 1.28,
+     "end": 1.72
+    },
+    {
+     "text": "mechanic",
+     "start": 1.72,
+     "end": 2.24
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_3.wav",
+   "duration": 5.06,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "text": "man",
+     "start": 0.34,
+     "end": 0.7
+    },
+    {
+     "text": "with",
+     "start": 0.7,
+     "end": 1.08
+    },
+    {
+     "text": "a",
+     "start": 1.08,
+     "end": 1.2
+    },
+    {
+     "text": "wrench",
+     "start": 1.2,
+     "end": 1.68
+    },
+    {
+     "text": "versus",
+     "start": 1.68,
+     "end": 2.44
+    },
+    {
+     "text": "the",
+     "start": 2.44,
+     "end": 2.9
+    },
+    {
+     "text": "fastest",
+     "start": 2.9,
+     "end": 3.38
+    },
+    {
+     "text": "hands",
+     "start": 3.38,
+     "end": 3.92
+    },
+    {
+     "text": "in",
+     "start": 3.92,
+     "end": 4.26
+    },
+    {
+     "text": "racing",
+     "start": 4.26,
+     "end": 4.68
+    }
+   ],
+   "pauseBefore": 0.4
+  },
+  {
+   "file": "narration/job-fight-3/line_4.wav",
+   "duration": 0.772,
+   "words": [
+    {
+     "text": "Fight",
+     "start": 0.0,
+     "end": 0.4
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_5.wav",
+   "duration": 1.21,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "text": "seconds",
+     "start": 0.32,
+     "end": 0.84
+    }
+   ],
+   "pauseBefore": 0.4
+  },
+  {
+   "file": "narration/job-fight-3/line_6.wav",
+   "duration": 3.567,
+   "words": [
+    {
+     "text": "That",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "text": "is",
+     "start": 0.34,
+     "end": 0.6
+    },
+    {
+     "text": "how",
+     "start": 0.6,
+     "end": 0.78
+    },
+    {
+     "text": "fast",
+     "start": 0.78,
+     "end": 1.2
+    },
+    {
+     "text": "a",
+     "start": 1.2,
+     "end": 1.32
+    },
+    {
+     "text": "pit",
+     "start": 1.32,
+     "end": 1.52
+    },
+    {
+     "text": "crew",
+     "start": 1.52,
+     "end": 1.82
+    },
+    {
+     "text": "changes",
+     "start": 1.82,
+     "end": 2.24
+    },
+    {
+     "text": "four",
+     "start": 2.24,
+     "end": 2.66
+    },
+    {
+     "text": "tires",
+     "start": 2.66,
+     "end": 3.16
+    }
+   ],
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/job-fight-3/line_7.wav",
+   "duration": 2.575,
+   "words": [
+    {
+     "text": "Wheel",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "text": "gun",
+     "start": 0.3,
+     "end": 0.68
+    },
+    {
+     "text": "Wheel",
+     "start": 1.0,
+     "end": 1.28
+    },
+    {
+     "text": "gun",
+     "start": 1.28,
+     "end": 1.66
+    },
+    {
+     "text": "Wheel",
+     "start": 1.98,
+     "end": 2.28
+    },
+    {
+     "text": "gun",
+     "start": 2.28,
+     "end": 2.54
+    }
+   ],
+   "pauseBefore": 0.4
+  },
+  {
+   "file": "narration/job-fight-3/line_8.wav",
+   "duration": 4.479,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "text": "swings",
+     "start": 0.6,
+     "end": 1.02
+    },
+    {
+     "text": "back",
+     "start": 1.02,
+     "end": 1.36
+    },
+    {
+     "text": "and",
+     "start": 1.36,
+     "end": 1.76
+    },
+    {
+     "text": "they",
+     "start": 1.76,
+     "end": 1.9
+    },
+    {
+     "text": "hit",
+     "start": 1.9,
+     "end": 2.1
+    },
+    {
+     "text": "each",
+     "start": 2.1,
+     "end": 2.36
+    },
+    {
+     "text": "other",
+     "start": 2.36,
+     "end": 2.56
+    },
+    {
+     "text": "at",
+     "start": 2.56,
+     "end": 2.78
+    },
+    {
+     "text": "the",
+     "start": 2.78,
+     "end": 2.94
+    },
+    {
+     "text": "exact",
+     "start": 2.94,
+     "end": 3.26
+    },
+    {
+     "text": "same",
+     "start": 3.26,
+     "end": 3.74
+    },
+    {
+     "text": "time",
+     "start": 3.74,
+     "end": 4.14
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_9.wav",
+   "duration": 1.436,
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.0,
+     "end": 0.46
+    },
+    {
+     "text": "the",
+     "start": 0.46,
+     "end": 0.82
+    },
+    {
+     "text": "whistle",
+     "start": 0.82,
+     "end": 1.14
+    }
+   ],
+   "pauseBefore": 0.6
+  },
+  {
+   "file": "narration/job-fight-3/line_10.wav",
+   "duration": 3.326,
+   "words": [
+    {
+     "text": "Twenty",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "text": "people",
+     "start": 0.4,
+     "end": 0.9
+    },
+    {
+     "text": "One",
+     "start": 1.22,
+     "end": 1.52
+    },
+    {
+     "text": "crew",
+     "start": 1.52,
+     "end": 1.9
+    },
+    {
+     "text": "One",
+     "start": 2.42,
+     "end": 2.6
+    },
+    {
+     "text": "man",
+     "start": 2.6,
+     "end": 2.98
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_11.wav",
+   "duration": 1.074,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "text": "is",
+     "start": 0.24,
+     "end": 0.42
+    },
+    {
+     "text": "down",
+     "start": 0.42,
+     "end": 0.72
+    }
+   ],
+   "pauseBefore": 0.5
+  },
+  {
+   "file": "narration/job-fight-3/line_12.wav",
+   "duration": 1.962,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "text": "they",
+     "start": 0.2,
+     "end": 0.34
+    },
+    {
+     "text": "are",
+     "start": 0.34,
+     "end": 0.46
+    },
+    {
+     "text": "already",
+     "start": 0.46,
+     "end": 0.9
+    },
+    {
+     "text": "celebrating",
+     "start": 0.9,
+     "end": 1.62
+    }
+   ],
+   "pauseBefore": 0.5
+  },
+  {
+   "file": "narration/job-fight-3/line_13.wav",
+   "duration": 2.91,
+   "words": [
+    {
+     "text": "But",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "text": "a",
+     "start": 0.26,
+     "end": 0.36
+    },
+    {
+     "text": "pit",
+     "start": 0.36,
+     "end": 0.56
+    },
+    {
+     "text": "crew",
+     "start": 0.56,
+     "end": 0.9
+    },
+    {
+     "text": "only",
+     "start": 0.9,
+     "end": 1.38
+    },
+    {
+     "text": "knows",
+     "start": 1.38,
+     "end": 1.7
+    },
+    {
+     "text": "one",
+     "start": 1.7,
+     "end": 2.14
+    },
+    {
+     "text": "car",
+     "start": 2.14,
+     "end": 2.58
+    }
+   ],
+   "pauseBefore": 0.8
+  },
+  {
+   "file": "narration/job-fight-3/line_14.wav",
+   "duration": 6.019,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "has",
+     "start": 0.22,
+     "end": 0.4
+    },
+    {
+     "text": "fixed",
+     "start": 0.4,
+     "end": 0.74
+    },
+    {
+     "text": "every",
+     "start": 0.74,
+     "end": 1.16
+    },
+    {
+     "text": "car",
+     "start": 1.16,
+     "end": 1.5
+    },
+    {
+     "text": "on",
+     "start": 1.5,
+     "end": 1.8
+    },
+    {
+     "text": "this",
+     "start": 1.8,
+     "end": 1.98
+    },
+    {
+     "text": "street",
+     "start": 1.98,
+     "end": 2.4
+    },
+    {
+     "text": "with",
+     "start": 2.4,
+     "end": 2.82
+    },
+    {
+     "text": "one",
+     "start": 2.82,
+     "end": 3.14
+    },
+    {
+     "text": "toolbox",
+     "start": 3.14,
+     "end": 3.7
+    },
+    {
+     "text": "alone",
+     "start": 3.7,
+     "end": 4.52
+    },
+    {
+     "text": "for",
+     "start": 4.52,
+     "end": 5.1
+    },
+    {
+     "text": "twenty",
+     "start": 5.1,
+     "end": 5.52
+    },
+    {
+     "text": "years",
+     "start": 5.52,
+     "end": 5.92
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_15.wav",
+   "duration": 1.341,
+   "words": [
+    {
+     "text": "Jump",
+     "start": 0.05,
+     "end": 0.62
+    },
+    {
+     "text": "start",
+     "start": 0.62,
+     "end": 1.191
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_16.wav",
+   "duration": 1.733,
+   "words": [
+    {
+     "text": "Twenty",
+     "start": 0.0,
+     "end": 0.46
+    },
+    {
+     "text": "against",
+     "start": 0.46,
+     "end": 0.9
+    },
+    {
+     "text": "one",
+     "start": 0.9,
+     "end": 1.38
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_17.wav",
+   "duration": 1.69,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "text": "the",
+     "start": 0.24,
+     "end": 0.36
+    },
+    {
+     "text": "one",
+     "start": 0.36,
+     "end": 0.64
+    },
+    {
+     "text": "wins",
+     "start": 0.64,
+     "end": 1.2
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-3/line_18.wav",
+   "duration": 5.139,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "text": "pit",
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "text": "crew",
+     "start": 0.4,
+     "end": 0.68
+    },
+    {
+     "text": "needs",
+     "start": 0.68,
+     "end": 0.94
+    },
+    {
+     "text": "twenty",
+     "start": 0.94,
+     "end": 1.38
+    },
+    {
+     "text": "people",
+     "start": 1.38,
+     "end": 1.8
+    },
+    {
+     "text": "for",
+     "start": 1.8,
+     "end": 2.06
+    },
+    {
+     "text": "one",
+     "start": 2.06,
+     "end": 2.3
+    },
+    {
+     "text": "car",
+     "start": 2.3,
+     "end": 2.7
+    },
+    {
+     "text": "Your",
+     "start": 3.1,
+     "end": 3.28
+    },
+    {
+     "text": "mechanic",
+     "start": 3.28,
+     "end": 3.76
+    },
+    {
+     "text": "does",
+     "start": 3.76,
+     "end": 4.14
+    },
+    {
+     "text": "it",
+     "start": 4.14,
+     "end": 4.34
+    },
+    {
+     "text": "alone",
+     "start": 4.34,
+     "end": 4.72
+    }
+   ],
+   "pauseBefore": 0.35
+  },
+  {
+   "file": "narration/job-fight-3/line_19.wav",
+   "duration": 2.839,
+   "words": [
+    {
+     "text": "Who",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "text": "should",
+     "start": 0.32,
+     "end": 0.58
+    },
+    {
+     "text": "fight",
+     "start": 0.58,
+     "end": 0.86
+    },
+    {
+     "text": "next",
+     "start": 0.86,
+     "end": 1.34
+    },
+    {
+     "text": "Comment",
+     "start": 1.68,
+     "end": 2.0
+    },
+    {
+     "text": "below",
+     "start": 2.0,
+     "end": 2.46
+    }
+   ],
+   "pauseBefore": 0.3
+  }
+ ],
+ "flow": true
+}

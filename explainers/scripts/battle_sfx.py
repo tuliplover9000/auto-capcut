@@ -98,3 +98,27 @@ a = t(3.2)
 boom = 1.5 * sweep(70, 25, a, 0.4) * np.exp(-a * 1.6) + 1.2 * band(nz(3.2), 1200, 10000) * np.exp(-a * 25) + 0.8 * band(nz(3.2), 60, 900) * np.exp(-a * 2.2)
 save("boom", tail(boom, 3.0, g=0.5), 0.97)
 print("ok")
+
+# ── Job Fight #3 (mechanics) ──
+# wheel gun: pneumatic impact-wrench ratchet burst (brrrt)
+a = t(0.42); x = np.zeros_like(a)
+for k in range(int(0.38 * 55)):
+    p = int(k / 55 * SR); n = int(0.006 * SR)
+    x[p:p + n] += rng.standard_normal(n) * (1 - k / 25 * 0.3)
+x = band(x, 900, 9000) + 0.5 * band(nz(0.42), 200, 1400) * np.exp(-a * 3)
+save("wheelgun", x * np.exp(-np.maximum(0, a - 0.3) * 30), 0.8)
+# whistle: two-tone finger whistle
+a = t(0.75)
+f = np.where(a < 0.28, 2400 + 500 * np.minimum(1, a / 0.08), 2900 - 900 * np.clip((a - 0.28) / 0.47, 0, 1) ** 0.6) + 25 * np.sin(2 * np.pi * 7 * a)
+x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, a / 0.02) * np.where(a < 0.26, 1, np.where(a < 0.3, 0.35, 1)) * np.exp(-np.maximum(0, a - 0.6) * 12)
+save("whistle", x + 0.05 * band(nz(0.75), 2000, 6000), 0.6)
+# engine rev: V-engine growl rising then settling
+a = t(2.2)
+f0 = 40 + 120 * np.clip(a / 0.6, 0, 1) ** 0.7 - 50 * np.clip((a - 0.9) / 1.0, 0, 1)
+ph = 2 * np.pi * np.cumsum(f0) / SR
+x = sum(np.sin(ph * h) / h for h in range(1, 9)) * (1 + 0.4 * np.sin(ph * 0.5)) + 0.3 * band(nz(2.2), 100, 2000)
+save("rev", x * np.minimum(1, a / 0.05) * np.exp(-np.maximum(0, a - 1.6) * 5), 0.85)
+# electric surge: rising crackle hum
+a = t(1.6)
+x = np.sin(2 * np.pi * np.cumsum(60 + 140 * a) / SR) * 0.6 + band(nz(1.6), 1500, 9000) * (np.abs(np.sin(2 * np.pi * 13 * a)) > 0.7) * 0.8
+save("surge", x * np.minimum(1, a / 0.8), 0.75)

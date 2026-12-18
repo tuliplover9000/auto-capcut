@@ -1,0 +1,218 @@
+{
+ "id": "job-fight-3",
+ "title": "Job Fight #3: Car Mechanic vs F1 Mechanic (no HUD, one continuous match, underdog comeback, no music)",
+ "gap": 0.12,
+ "cast": {
+  "main": {
+   "voice": "Algenib",
+   "tempo": 1.12,
+   "gain": 0,
+   "cap": 0.3,
+   "style": "Say like a dramatic movie trailer narrator, deep, steady and clear, every word crisp and fully pronounced, short lines punchy, long lines flowing: "
+  }
+ },
+ "hot": [
+  "trust",
+  "mechanic",
+  "formula",
+  "wrench",
+  "racing",
+  "fight",
+  "two",
+  "four",
+  "gun",
+  "same",
+  "whistle",
+  "twenty",
+  "down",
+  "celebrating",
+  "one",
+  "alone",
+  "jump",
+  "start",
+  "wins",
+  "next"
+ ],
+ "lines": [
+  {
+   "text": "Which job earns your trust? Spin the lockers.",
+   "scene": "lockers",
+   "chapter": "",
+   "note": "frame 0 reel whipping",
+   "who": "main",
+   "pause": 0,
+   "events": []
+  },
+  {
+   "text": "The car mechanic.",
+   "scene": "lockers",
+   "chapter": "",
+   "note": "lands on CAR MECHANIC",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Against the Formula One mechanic.",
+   "scene": "lockers",
+   "chapter": "",
+   "note": "crawl, lands on F1 MECHANIC",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "One man with a wrench, versus the fastest hands in racing.",
+   "scene": "vs",
+   "chapter": "",
+   "note": "VS card; underdog set up",
+   "who": "main",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "Fight.",
+   "scene": "vs",
+   "chapter": "",
+   "note": "FIGHT",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Two seconds.",
+   "scene": "garage",
+   "chapter": "",
+   "note": "F1 blurs round the pickup",
+   "who": "main",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "That is how fast a pit crew changes four tires.",
+   "scene": "garage",
+   "chapter": "",
+   "note": "four wheels roll off; record slam",
+   "who": "main",
+   "pause": 0.2,
+   "events": []
+  },
+  {
+   "text": "Wheel gun. Wheel gun. Wheel gun.",
+   "scene": "garage",
+   "chapter": "",
+   "note": "three lug-nut hits, hard cuts",
+   "who": "main",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "He swings back, and they hit each other at the exact same time.",
+   "scene": "garage",
+   "chapter": "",
+   "note": "clash + cross-counter, orbit, through the door",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Then the whistle.",
+   "scene": "street",
+   "chapter": "",
+   "note": "F1 whistles; cut-in",
+   "who": "main",
+   "pause": 0.6,
+   "events": []
+  },
+  {
+   "text": "Twenty people. One crew. One man.",
+   "scene": "street",
+   "chapter": "",
+   "note": "crew rushes in, dogpile",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "He is down.",
+   "scene": "street",
+   "chapter": "",
+   "note": "low point, slow",
+   "who": "main",
+   "pause": 0.5,
+   "events": []
+  },
+  {
+   "text": "And they are already celebrating.",
+   "scene": "street",
+   "chapter": "",
+   "note": "crew cheering",
+   "who": "main",
+   "pause": 0.5,
+   "events": []
+  },
+  {
+   "text": "But a pit crew only knows one car.",
+   "scene": "street",
+   "chapter": "",
+   "note": "hand finds the jumper cables",
+   "who": "main",
+   "pause": 0.8,
+   "events": []
+  },
+  {
+   "text": "He has fixed every car on this street, with one toolbox, alone, for twenty years.",
+   "scene": "street",
+   "chapter": "",
+   "note": "headlights flash on one by one, orbit, aura",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Jump start.",
+   "scene": "street",
+   "chapter": "",
+   "note": "super cut-in",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Twenty against one.",
+   "scene": "street",
+   "chapter": "",
+   "note": "beam clash",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "And the one wins.",
+   "scene": "street",
+   "chapter": "",
+   "note": "blast, crew scattered",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "A pit crew needs twenty people for one car. Your mechanic does it alone.",
+   "scene": "garage",
+   "chapter": "",
+   "note": "kicker: F1 car pushed in, jump-started",
+   "who": "main",
+   "pause": 0.35,
+   "events": []
+  },
+  {
+   "text": "Who should fight next? Comment below.",
+   "scene": "outro",
+   "chapter": "",
+   "note": "locker reel",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  }
+ ]
+}
