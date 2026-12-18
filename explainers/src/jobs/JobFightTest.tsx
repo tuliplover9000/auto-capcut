@@ -10,12 +10,12 @@ import {useThree} from '@react-three/fiber';
 import {loadFont as loadMontserrat} from '@remotion/google-fonts/Montserrat';
 import {H, Hero, NIGHT, Outfit, Pose, SunnyPost, V, W, canvasTex, clamp01, easeOut, hash, lerp, smoother, std, useHeroKit, useSkyEnv} from '../sunny/engine';
 
-const heavy = loadMontserrat('normal', {weights: ['800', '900'], subsets: ['latin']}).fontFamily;
+export const heavy = loadMontserrat('normal', {weights: ['800', '900'], subsets: ['latin']}).fontFamily;
 const FPS = 30;
 export const JOB_TEST_FRAMES = 12 * FPS;
 
-const DOC: Outfit = {coat: '#f2f2ec', hat: '#6fb6e8', trim: '#2f8f8a', boots: '#2b3442', skin: '#f1d7bf', bare: true, hair: '#3a2a20', job: 'doctor'};
-const ELEC: Outfit = {coat: '#ff7a1a', hat: '#c9a26a', trim: '#2c3e66', boots: '#5a3a1e', skin: '#c98d62', bare: true, job: 'electrician'};
+export const DOC: Outfit = {coat: '#f2f2ec', hat: '#6fb6e8', trim: '#2f8f8a', boots: '#2b3442', skin: '#f1d7bf', bare: true, hair: '#3a2a20', job: 'doctor'};
+export const ELEC: Outfit = {coat: '#ff7a1a', hat: '#c9a26a', trim: '#2c3e66', boots: '#5a3a1e', skin: '#c98d62', bare: true, job: 'electrician'};
 
 // ───────────────────────── the beat sheet (seconds of output) ─────────────────────────
 const T = {
@@ -53,8 +53,8 @@ const clashZ = (s: number) => {
 };
 
 // ───────────────────────── camera with shake + roll ─────────────────────────
-type Shot = {pos: THREE.Vector3; look: THREE.Vector3; fov: number; focus: number; coc: number; roll?: number; shake?: number};
-const Rig: React.FC<{c: Shot; s: number}> = ({c, s}) => {
+export type Shot = {pos: THREE.Vector3; look: THREE.Vector3; fov: number; focus: number; coc: number; roll?: number; shake?: number};
+export const Rig: React.FC<{c: Shot; s: number}> = ({c, s}) => {
   const {camera} = useThree();
   const cam = camera as THREE.PerspectiveCamera;
   const k = c.shake ?? 0;
@@ -153,8 +153,8 @@ const boltPts = (a: THREE.Vector3, b: THREE.Vector3, seed: number, jag: number) 
     return a.clone().lerp(b, k).add(side1.clone().multiplyScalar((hash(seed, i) - 0.5) * jag * env)).add(side2.clone().multiplyScalar((hash(seed, i + 40) - 0.5) * jag * env));
   });
 };
-const CYL = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true);
-const Bolt: React.FC<{a: THREE.Vector3; b: THREE.Vector3; seed: number; jag: number; core: THREE.Material; glow: THREE.Material; w?: number}> = ({a, b, seed, jag, core, glow, w = 0.025}) => {
+export const CYL = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true);
+export const Bolt: React.FC<{a: THREE.Vector3; b: THREE.Vector3; seed: number; jag: number; core: THREE.Material; glow: THREE.Material; w?: number}> = ({a, b, seed, jag, core, glow, w = 0.025}) => {
   const pts = boltPts(a, b, seed, jag);
   return (
     <>
@@ -176,24 +176,24 @@ const Bolt: React.FC<{a: THREE.Vector3; b: THREE.Vector3; seed: number; jag: num
 };
 
 // ───────────────────────── sets ─────────────────────────
-const tileTex = () => canvasTex(512, 512, (c) => {
+export const tileTex = () => canvasTex(512, 512, (c) => {
   c.fillStyle = '#c9d3cf'; c.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
     c.fillStyle = (i + j) % 2 ? '#bfcac6' : '#d3dcd8'; c.fillRect(i * 128 + 2, j * 128 + 2, 124, 124);
   }
   for (let i = 0; i < 600; i++) { c.fillStyle = 'rgba(60,70,70,0.06)'; c.fillRect(hash(i, 1) * 512, hash(i, 2) * 512, 3, 3); }
 }, [3, 10]);
-const plasterTex = (base: string) => canvasTex(512, 512, (c) => {
+export const plasterTex = (base: string) => canvasTex(512, 512, (c) => {
   c.fillStyle = base; c.fillRect(0, 0, 512, 512);
   c.fillStyle = 'rgba(0,0,0,0.12)'; c.fillRect(0, 380, 512, 132); // wainscot
   c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(0, 372, 512, 10); // handrail
   for (let i = 0; i < 900; i++) { c.fillStyle = hash(i, 5) < 0.5 ? 'rgba(0,0,0,0.035)' : 'rgba(255,255,255,0.04)'; c.fillRect(hash(i, 6) * 512, hash(i, 7) * 512, 4, 4); }
 }, [4, 1]);
-const asphaltTex = () => canvasTex(512, 512, (c) => {
+export const asphaltTex = () => canvasTex(512, 512, (c) => {
   c.fillStyle = '#2b2d33'; c.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 3000; i++) { const k = hash(i, 8); c.fillStyle = k < 0.5 ? 'rgba(0,0,0,0.25)' : 'rgba(150,150,160,0.12)'; c.fillRect(hash(i, 9) * 512, hash(i, 10) * 512, 2 + k * 3, 2 + k * 3); }
 }, [12, 12]);
-const facadeTex = (lit: number, seed: number) => canvasTex(1024, 1024, (c) => {
+export const facadeTex = (lit: number, seed: number) => canvasTex(1024, 1024, (c) => {
   c.fillStyle = '#3c4452'; c.fillRect(0, 0, 1024, 1024);
   for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) {
     const on = hash(seed + x, y) < lit;
@@ -201,12 +201,12 @@ const facadeTex = (lit: number, seed: number) => canvasTex(1024, 1024, (c) => {
     c.fillRect(x * 128 + 26, y * 128 + 30, 76, 68);
   }
 });
-const glowTex = () => canvasTex(128, 128, (c) => {
+export const glowTex = () => canvasTex(128, 128, (c) => {
   const g = c.createRadialGradient(64, 64, 2, 64, 64, 62);
   g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,0.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
   c.fillStyle = g; c.fillRect(0, 0, 128, 128);
 });
-const smokeTex = () => canvasTex(128, 128, (c) => {
+export const smokeTex = () => canvasTex(128, 128, (c) => {
   for (let i = 0; i < 9; i++) {
     const x = 40 + hash(i, 70) * 48, y = 40 + hash(i, 71) * 48, r = 22 + hash(i, 72) * 22;
     const g = c.createRadialGradient(x, y, 2, x, y, r);
@@ -215,7 +215,7 @@ const smokeTex = () => canvasTex(128, 128, (c) => {
   }
 });
 
-const craterTex = () => canvasTex(512, 512, (c) => {
+export const craterTex = () => canvasTex(512, 512, (c) => {
   const g = c.createRadialGradient(256, 256, 20, 256, 256, 230);
   g.addColorStop(0, 'rgba(10,10,14,0.95)'); g.addColorStop(0.45, 'rgba(25,25,30,0.8)'); g.addColorStop(1, 'rgba(25,25,30,0)');
   c.fillStyle = g; c.beginPath(); c.arc(256, 256, 230, 0, Math.PI * 2); c.fill();
@@ -479,7 +479,7 @@ const Scene: React.FC<{s: number; f: number}> = ({s, f}) => {
 };
 
 // ───────────────────────── 2D layer: impact frames, speed lines, name cards ─────────────────────────
-const SpeedLines: React.FC<{o: number; seed: number; radial?: boolean; col?: string}> = ({o, seed, radial = true, col = '#fff'}) => (
+export const SpeedLines: React.FC<{o: number; seed: number; radial?: boolean; col?: string}> = ({o, seed, radial = true, col = '#fff'}) => (
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: o}}>
     {Array.from({length: 64}, (_, n) => {
       if (!radial) {
@@ -495,7 +495,7 @@ const SpeedLines: React.FC<{o: number; seed: number; radial?: boolean; col?: str
     })}
   </svg>
 );
-const NameCard: React.FC<{s: number; at: number; name: string; pay: string; col: string; side: 1 | -1}> = ({s, at, name, pay, col, side}) => {
+export const NameCard: React.FC<{s: number; at: number; name: string; pay: string; col: string; side: 1 | -1}> = ({s, at, name, pay, col, side}) => {
   if (s < at || s > at + 0.62) return null;
   const k = easeOut((s - at) / 0.12);
   const jolt = kick(s, at + 0.02, 14) * 18;

@@ -1,0 +1,143 @@
+{
+  "id": "job-fight-1",
+  "title": "Job Fight #1: Doctor vs Electrician (anime battle, money tug-of-war HUD, no music)",
+  "gap": 0.12,
+  "cast": {
+    "main": {
+      "voice": "Algenib",
+      "tempo": 1.08,
+      "gain": 0,
+      "cap": 0.24,
+      "style": "Say like an intense anime battle announcer, hyped, punchy and clear, at a brisk pace: "
+    },
+    "whisper": {
+      "voice": "Charon",
+      "tempo": 1.05,
+      "gain": -1,
+      "cap": 0.42,
+      "style": "Whisper this right next to the listener's ear, low and tense, like the second before the final hit: "
+    }
+  },
+  "hot": [
+    "doctor",
+    "electrician",
+    "pick",
+    "pay",
+    "four",
+    "day",
+    "one",
+    "two",
+    "three",
+    "five",
+    "debt",
+    "thirty",
+    "million",
+    "forty",
+    "wins",
+    "now",
+    "twenties"
+  ],
+  "lines": [
+    {
+      "text": "Doctor versus electrician. Which job pays more?",
+      "scene": "er",
+      "chapter": "",
+      "note": "frame 0: doctor snaps a glove; DOCTOR card on 'Doctor'; ceiling drop on 'versus'; ELECTRICIAN card on 'electrician'",
+      "who": "main",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "Pick your winner before the last hit.",
+      "scene": "er",
+      "chapter": "",
+      "note": "face-off, then a scalpel volley blocked by a breaker-panel door",
+      "who": "main",
+      "pause": 0.15,
+      "events": []
+    },
+    {
+      "text": "Round one: pay. The doctor earns over four times more.",
+      "scene": "er",
+      "chapter": "",
+      "note": "dash, punch lands on 'four', hit-stop, slow-mo through the wall",
+      "who": "main",
+      "pause": 1.0,
+      "events": []
+    },
+    {
+      "text": "But the electrician gets paid from day one.",
+      "scene": "street",
+      "chapter": "",
+      "note": "gets up on the street, rips the live wire down on 'day one'",
+      "who": "main",
+      "pause": 1.4,
+      "events": []
+    },
+    {
+      "text": "Five paid training years. One! Two! Three! Four! Five!",
+      "scene": "street",
+      "chapter": "",
+      "note": "5-hit wire combo on the numbers, money bar swings; 'Five' launches the doctor up",
+      "who": "main",
+      "pause": 0.2,
+      "cap": 0.18,
+      "events": []
+    },
+    {
+      "text": "The doctor trains until thirty, and owes two hundred thousand in school debt.",
+      "scene": "tower",
+      "chapter": "",
+      "note": "doctor crashes onto the tower deck; DEBT beam drops on 'debt'",
+      "who": "main",
+      "pause": 1.2,
+      "events": []
+    },
+    {
+      "text": "At thirty, the electrician is over half a million ahead.",
+      "scene": "tower",
+      "chapter": "",
+      "note": "electrician on the beam, money bar at its worst for the doctor",
+      "who": "main",
+      "pause": 0.3,
+      "events": []
+    },
+    {
+      "text": "So who wins? Pick now.",
+      "scene": "tower",
+      "chapter": "",
+      "note": "the 5 s test window opens after this",
+      "who": "whisper",
+      "pause": 0.5,
+      "gain": 3,
+      "events": []
+    },
+    {
+      "text": "The doctor gets back up.",
+      "scene": "tower",
+      "chapter": "",
+      "note": "glove pushes the beam; CLEAR shock on 'up'",
+      "who": "main",
+      "pause": 5.3,
+      "events": []
+    },
+    {
+      "text": "By their early thirties, they catch up. By forty, they're over a million ahead.",
+      "scene": "tower",
+      "chapter": "",
+      "note": "beam clash; red breaks through on 'million'; blast after the line",
+      "who": "main",
+      "pause": 0.5,
+      "events": []
+    },
+    {
+      "text": "But the electrician got paid their whole twenties.",
+      "scene": "street",
+      "chapter": "",
+      "note": "lands on a pile of paychecks, thumbs up",
+      "who": "main",
+      "pause": 1.0,
+      "events": []
+    }
+  ]
+}

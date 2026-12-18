@@ -1,4 +1,4 @@
-# Job Fight #1: Doctor vs Electrician (v2, cinematic, staged, not built)
+# Job Fight #1: Doctor vs Electrician (v2, cinematic; BUILT as #41, see 'As built')
 
 Target feel: a Death Battle / anime fight, NOT our old static "vs" videos (Gorilla vs 100 Men,
 Napoleon vs Rabbits, Tulip vs Sunflower). Scene changes, people smashed through buildings,
@@ -79,3 +79,11 @@ twist is earned (the Death Battle idea: the stats decide the winner). About 60 s
 
 ## Risk
 Our hits so far all gave viewers a visible clue to find, and this episode has none. The evidence for fights is cursed.cells' (n=7). Episode 1 is a test.
+
+## As built (#41, 2026-12-17)
+- `src/jobs/JobFight1.tsx`, episode `episodes/job-fight-1.json` (two-voice cast, announcer style), 52 s, no music.
+- Changes from the shot list: no rooftop/sunset (the test window plays on the tower deck at night); no scoreboard billboard,
+  replaced by a fighting-game **money tug-of-war bar** (lifetime earnings lead + age) that moves on every fact;
+  the 5-hit combo is "YEAR 1..5" of paid apprenticeship; the clash happens on the tower and the electrician is
+  blasted off it onto a pile of paychecks in the street; the last half second replays frame 0 (loop).
+- Model numbers on the bar: gap ~$590K at 26, ~$580K at 30, even at ~33, doctor +$1.5M at 40 (math in the caption file).
