@@ -17,11 +17,11 @@ const ramp = (x: number, a: number, b: number) => smoother((x - a) / (b - a));
 const yaw = (v: THREE.Vector3, rot: number) => v.clone().applyAxisAngle(V(0, 1, 0), rot);
 const XA = V(1, 0, 0), UP = V(0, 1, 0);
 const E_ = Math.PI / 2, W_ = -Math.PI / 2;
-const SB = 1.18, SP = 0.95; // builder is big, painter is small
+export const SB = 1.18, SP = 0.95; // builder is big, painter is small
 
 export const BUILDER: Outfit = {coat: '#ff6a13', hat: '#ffc21a', trim: '#c8cdd2', boots: '#5a3a22', skin: '#c98d62', beard: '#3a2a20', bare: true, job: 'builder'};
 export const PAINTER: Outfit = {coat: '#f4f2ec', hat: '#f4f2ec', trim: '#19d3ff', boots: '#3a3f4a', skin: '#f1d2b6', bare: true, job: 'painter'};
-const SUNSET: SkyPal = {zenith: '#27367a', mid: '#b8628a', horizon: '#ffad5c', ground: '#8a6a4a'};
+export const SUNSET: SkyPal = {zenith: '#27367a', mid: '#b8628a', horizon: '#ffad5c', ground: '#8a6a4a'};
 
 // ───────────────────────── poses (local: +z forward, +x = right hand side) ─────────────────────────
 type PP = {hR: THREE.Vector3; hL: THREE.Vector3; wd: THREE.Vector3; lean: number};
@@ -133,8 +133,8 @@ const BK: Key[] = [
   K(29.0, 9.0, -0.55, -1.0, E_, B_THROW, {ease: 'in'}),
   K(29.5, 9.0, -0.55, -1.0, E_, B_EMPTY, {mood: 'shock'}),
   K(31.2, 9.0, -0.55, -1.0, E_, B_EMPTY, {mood: 'worried'}),
-  K(34.6, 9.0, -0.55, -1.0, E_, B_EMPTY),
-  K(35.6, 9.0, -0.55, -1.0, 0.95, B_EMPTY, {mood: 'smile'}),
+  K(36.4, 9.0, -0.55, -1.0, E_, B_EMPTY),
+  K(37.2, 9.0, -0.55, -1.0, 0.95, B_EMPTY, {mood: 'smile'}),
   K(40, 9.0, -0.55, -1.0, 0.95, B_EMPTY),
 ];
 const PK: Key[] = [
@@ -623,11 +623,11 @@ const SFX: [string, number, number][] = (() => {
   a.push(['bt-charge', 14.5, 0.6], ['bt-charge', 18.7, 0.6], ['crime-heart', 17.2, 0.7], ['crime-heart', 17.95, 0.8], ['crime-heart', 18.65, 0.9]);
   a.push(['splash', 25.95, 0.8], ['splash', 26.35, 0.6], ['crime-splat', 26.5, 0.5], ['whoosh', 29.35, 0.8], ['whoosh', 30.0, 0.5], ['slam', HAM_LAND, 0.8], ['splash', HAM_LAND + 0.02, 0.7]);
   for (const d of SMILE_DOTS) a.push(['crime-swish', d.t, 0.25]);
-  a.push(['ding', 35.6, 0.35]);
+  a.push(['ding', 37.2, 0.35]);
   return a;
 })();
 
-export const JobFight4: React.FC = () => {
+export const JobFight4: React.FC<{sfxGain?: number}> = ({sfxGain = 1}) => {
   const f = useCurrentFrame();
   const s = f / FPS;
   const i = shotAt(s), a = SHOTS[i].a, b = i + 1 < SHOTS.length ? SHOTS[i + 1].a : JF4_TOTAL;
@@ -639,7 +639,7 @@ export const JobFight4: React.FC = () => {
         <Scene s={s} c={c} />
         <SunnyPost focus={c.focus} coc={c.coc} fov={c.fov} frame={f} grade={{exposure: 1.15, sat: 1.12, tint: [1.06, 0.98, 0.9], vig: 0.42, bloom: 0.7, grain: 0.02, ao: 0.6}} />
       </ThreeCanvas>
-      {SFX.map(([file, t, v], k) => <Sequence key={k} from={Math.max(0, Math.round(t * FPS))} durationInFrames={120}><Audio src={staticFile(`sfx/${file}.wav`)} volume={v} /></Sequence>)}
+      {SFX.map(([file, t, v], k) => <Sequence key={k} from={Math.max(0, Math.round(t * FPS))} durationInFrames={120}><Audio src={staticFile(`sfx/${file}.wav`)} volume={v * sfxGain} /></Sequence>)}
     </AbsoluteFill>
   );
 };

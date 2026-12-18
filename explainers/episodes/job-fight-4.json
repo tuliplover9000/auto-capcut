@@ -1,0 +1,237 @@
+{
+ "id": "job-fight-4",
+ "title": "Job Fight #4: Construction Worker vs House Painter (AnimeFight2 method, underdog painter, no music)",
+ "gap": 0.12,
+ "cast": {
+  "main": {
+   "voice": "Algenib",
+   "tempo": 1.12,
+   "gain": 0,
+   "cap": 0.3,
+   "style": "Say like a dramatic movie trailer narrator, deep, steady and clear, every word crisp and fully pronounced, short lines punchy, long lines flowing: "
+  }
+ },
+ "hot": [
+  "trust",
+  "construction",
+  "worker",
+  "painter",
+  "sledgehammer",
+  "roller",
+  "fight",
+  "flick",
+  "hat",
+  "breaks",
+  "climbs",
+  "mistake",
+  "down",
+  "spot",
+  "see",
+  "cement",
+  "throw",
+  "home",
+  "run",
+  "job",
+  "smile",
+  "next"
+ ],
+ "lines": [
+  {
+   "text": "Which job earns your trust? Spin the lockers.",
+   "scene": "lockers",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": []
+  },
+  {
+   "text": "The construction worker.",
+   "scene": "lockers",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0.15,
+   "events": []
+  },
+  {
+   "text": "Against the house painter.",
+   "scene": "lockers",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0.15,
+   "events": []
+  },
+  {
+   "text": "A sledgehammer, versus a paint roller on a stick.",
+   "scene": "vs",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0.25,
+   "events": []
+  },
+  {
+   "text": "Fight.",
+   "scene": "vs",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "The big man swings first. The painter goes over the top.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "over",
+    "t": 3.95
+   }
+  },
+  {
+   "text": "Flick. Flick. Right on the hat.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "Flick",
+    "t": 7.1
+   }
+  },
+  {
+   "text": "Everything he swings at breaks.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "breaks",
+    "t": 11.35
+   }
+  },
+  {
+   "text": "So the painter climbs.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "So",
+    "t": 12.9
+   }
+  },
+  {
+   "text": "Big mistake. Tower down.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "mistake",
+    "t": 14.6
+   }
+  },
+  {
+   "text": "He is down. But a painter never misses a spot.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "He",
+    "t": 16.95
+   }
+  },
+  {
+   "text": "He cannot see.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "see",
+    "t": 21.6
+   }
+  },
+  {
+   "text": "The painter runs. The big man follows, straight into wet cement.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "cement",
+    "t": 26.4
+   }
+  },
+  {
+   "text": "One last throw. Home run.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "throw",
+    "t": 29.0
+   }
+  },
+  {
+   "text": "And the painter finishes the job.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "painter",
+    "t": 31.3
+   }
+  },
+  {
+   "text": "A hammer can break anything. Your painter made it smile.",
+   "scene": "fight",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0,
+   "events": [],
+   "anchor": {
+    "word": "smile",
+    "t": 37.3
+   }
+  },
+  {
+   "text": "Who should fight next? Comment below.",
+   "scene": "outro",
+   "chapter": "",
+   "note": "",
+   "who": "main",
+   "pause": 0.3,
+   "events": []
+  }
+ ]
+}

@@ -495,14 +495,14 @@ export const SpeedLines: React.FC<{o: number; seed: number; radial?: boolean; co
     })}
   </svg>
 );
-export const NameCard: React.FC<{s: number; at: number; name: string; pay: string; col: string; side: 1 | -1}> = ({s, at, name, pay, col, side}) => {
+export const NameCard: React.FC<{s: number; at: number; name: string; pay: string; col: string; side: 1 | -1; size?: number}> = ({s, at, name, pay, col, side, size = 150}) => {
   if (s < at || s > at + 0.62) return null;
   const k = easeOut((s - at) / 0.12);
   const jolt = kick(s, at + 0.02, 14) * 18;
   return (
     <div style={{position: 'absolute', left: 0, top: 1000, width: W, height: 420, transform: `translateX(${(1 - k) * 1100 * side}px) rotate(${-6 * side}deg) translateY(${jolt}px)`}}>
       <div style={{position: 'absolute', left: -60, right: -60, top: 60, height: 300, background: col, boxShadow: '0 0 0 10px #0b0b10'}} />
-      <div style={{position: 'absolute', left: 0, width: W, top: 90, textAlign: 'center', fontFamily: heavy, fontWeight: 900, fontSize: 150, lineHeight: 1, color: '#fff', WebkitTextStroke: '14px #0b0b10', paintOrder: 'stroke fill', letterSpacing: -2}}>{name}</div>
+      <div style={{position: 'absolute', left: 0, width: W, top: 90 + (150 - size) * 0.5, textAlign: 'center', fontFamily: heavy, fontWeight: 900, fontSize: size, whiteSpace: 'nowrap', lineHeight: 1, color: '#fff', WebkitTextStroke: '14px #0b0b10', paintOrder: 'stroke fill', letterSpacing: -2}}>{name}</div>
       <div style={{position: 'absolute', left: 0, width: W, top: 250, textAlign: 'center', fontFamily: heavy, fontWeight: 900, fontSize: 82, color: '#ffe04a', WebkitTextStroke: '10px #0b0b10', paintOrder: 'stroke fill'}}>{pay}</div>
     </div>
   );

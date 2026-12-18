@@ -1,0 +1,654 @@
+{
+ "lines": [
+  {
+   "file": "narration/job-fight-4/line_0.wav",
+   "duration": 4.661,
+   "words": [
+    {
+     "text": "Which",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "text": "job",
+     "start": 0.42,
+     "end": 0.92
+    },
+    {
+     "text": "earns",
+     "start": 0.92,
+     "end": 1.72
+    },
+    {
+     "text": "your",
+     "start": 1.72,
+     "end": 2.02
+    },
+    {
+     "text": "trust",
+     "start": 2.02,
+     "end": 2.76
+    },
+    {
+     "text": "Spin",
+     "start": 3.18,
+     "end": 3.46
+    },
+    {
+     "text": "the",
+     "start": 3.46,
+     "end": 3.76
+    },
+    {
+     "text": "lockers",
+     "start": 3.76,
+     "end": 4.34
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_1.wav",
+   "duration": 1.746,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "text": "construction",
+     "start": 0.28,
+     "end": 0.92
+    },
+    {
+     "text": "worker",
+     "start": 0.92,
+     "end": 1.36
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-4/line_2.wav",
+   "duration": 2.271,
+   "words": [
+    {
+     "text": "Against",
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "text": "the",
+     "start": 0.7,
+     "end": 1.08
+    },
+    {
+     "text": "house",
+     "start": 1.08,
+     "end": 1.42
+    },
+    {
+     "text": "painter",
+     "start": 1.42,
+     "end": 1.88
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-4/line_3.wav",
+   "duration": 4.122,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "text": "sledgehammer",
+     "start": 0.18,
+     "end": 0.98
+    },
+    {
+     "text": "versus",
+     "start": 0.98,
+     "end": 1.84
+    },
+    {
+     "text": "a",
+     "start": 1.84,
+     "end": 2.36
+    },
+    {
+     "text": "paint",
+     "start": 2.36,
+     "end": 2.66
+    },
+    {
+     "text": "roller",
+     "start": 2.66,
+     "end": 3.04
+    },
+    {
+     "text": "on",
+     "start": 3.04,
+     "end": 3.36
+    },
+    {
+     "text": "a",
+     "start": 3.36,
+     "end": 3.48
+    },
+    {
+     "text": "stick",
+     "start": 3.48,
+     "end": 3.82
+    }
+   ],
+   "pauseBefore": 0.4
+  },
+  {
+   "file": "narration/job-fight-4/line_4.wav",
+   "duration": 0.82,
+   "words": [
+    {
+     "text": "Fight",
+     "start": 0.0,
+     "end": 0.48
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/job-fight-4/line_5.wav",
+   "duration": 4.264,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "text": "big",
+     "start": 0.26,
+     "end": 0.52
+    },
+    {
+     "text": "man",
+     "start": 0.52,
+     "end": 0.8
+    },
+    {
+     "text": "swings",
+     "start": 0.8,
+     "end": 1.22
+    },
+    {
+     "text": "first",
+     "start": 1.22,
+     "end": 1.82
+    },
+    {
+     "text": "The",
+     "start": 2.26,
+     "end": 2.44
+    },
+    {
+     "text": "painter",
+     "start": 2.44,
+     "end": 2.84
+    },
+    {
+     "text": "goes",
+     "start": 2.84,
+     "end": 3.18
+    },
+    {
+     "text": "over",
+     "start": 3.18,
+     "end": 3.52
+    },
+    {
+     "text": "the",
+     "start": 3.52,
+     "end": 3.66
+    },
+    {
+     "text": "top",
+     "start": 3.66,
+     "end": 4.0
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_6.wav",
+   "duration": 2.673,
+   "words": [
+    {
+     "text": "Flick",
+     "start": 0.0,
+     "end": 0.52
+    },
+    {
+     "text": "Flick",
+     "start": 0.78,
+     "end": 1.18
+    },
+    {
+     "text": "Right",
+     "start": 1.4,
+     "end": 1.7
+    },
+    {
+     "text": "on",
+     "start": 1.7,
+     "end": 1.92
+    },
+    {
+     "text": "the",
+     "start": 1.92,
+     "end": 2.08
+    },
+    {
+     "text": "hat",
+     "start": 2.08,
+     "end": 2.34
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_7.wav",
+   "duration": 1.911,
+   "words": [
+    {
+     "text": "Everything",
+     "start": 0.0,
+     "end": 0.56
+    },
+    {
+     "text": "he",
+     "start": 0.56,
+     "end": 0.82
+    },
+    {
+     "text": "swings",
+     "start": 0.82,
+     "end": 1.14
+    },
+    {
+     "text": "at",
+     "start": 1.14,
+     "end": 1.44
+    },
+    {
+     "text": "breaks",
+     "start": 1.44,
+     "end": 1.74
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_8.wav",
+   "duration": 1.794,
+   "words": [
+    {
+     "text": "So",
+     "start": 0,
+     "end": 0.24
+    },
+    {
+     "text": "the",
+     "start": 0.24,
+     "end": 0.42
+    },
+    {
+     "text": "painter",
+     "start": 0.42,
+     "end": 0.82
+    },
+    {
+     "text": "climbs",
+     "start": 0.82,
+     "end": 1.26
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_9.wav",
+   "duration": 2.711,
+   "words": [
+    {
+     "text": "Big",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "text": "mistake",
+     "start": 0.42,
+     "end": 0.96
+    },
+    {
+     "text": "Tower",
+     "start": 1.48,
+     "end": 1.84
+    },
+    {
+     "text": "down",
+     "start": 1.84,
+     "end": 2.3
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_10.wav",
+   "duration": 3.948,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "text": "is",
+     "start": 0.28,
+     "end": 0.64
+    },
+    {
+     "text": "down",
+     "start": 0.64,
+     "end": 1.04
+    },
+    {
+     "text": "But",
+     "start": 1.48,
+     "end": 1.74
+    },
+    {
+     "text": "a",
+     "start": 1.74,
+     "end": 1.86
+    },
+    {
+     "text": "painter",
+     "start": 1.86,
+     "end": 2.2
+    },
+    {
+     "text": "never",
+     "start": 2.2,
+     "end": 2.66
+    },
+    {
+     "text": "misses",
+     "start": 2.66,
+     "end": 3.06
+    },
+    {
+     "text": "a",
+     "start": 3.06,
+     "end": 3.28
+    },
+    {
+     "text": "spot",
+     "start": 3.28,
+     "end": 3.64
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_11.wav",
+   "duration": 1.564,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "text": "cannot",
+     "start": 0.24,
+     "end": 0.72
+    },
+    {
+     "text": "see",
+     "start": 0.72,
+     "end": 1.18
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_12.wav",
+   "duration": 5.117,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "text": "painter",
+     "start": 0.24,
+     "end": 0.62
+    },
+    {
+     "text": "runs",
+     "start": 0.62,
+     "end": 1.16
+    },
+    {
+     "text": "The",
+     "start": 1.66,
+     "end": 1.78
+    },
+    {
+     "text": "big",
+     "start": 1.78,
+     "end": 2.02
+    },
+    {
+     "text": "man",
+     "start": 2.02,
+     "end": 2.22
+    },
+    {
+     "text": "follows",
+     "start": 2.22,
+     "end": 2.74
+    },
+    {
+     "text": "straight",
+     "start": 2.74,
+     "end": 3.54
+    },
+    {
+     "text": "into",
+     "start": 3.54,
+     "end": 3.98
+    },
+    {
+     "text": "wet",
+     "start": 3.98,
+     "end": 4.28
+    },
+    {
+     "text": "cement",
+     "start": 4.28,
+     "end": 4.72
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_13.wav",
+   "duration": 2.85,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "text": "last",
+     "start": 0.36,
+     "end": 0.72
+    },
+    {
+     "text": "throw",
+     "start": 0.72,
+     "end": 1.3
+    },
+    {
+     "text": "Home",
+     "start": 1.74,
+     "end": 2.06
+    },
+    {
+     "text": "run",
+     "start": 2.06,
+     "end": 2.44
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_14.wav",
+   "duration": 2.289,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "text": "the",
+     "start": 0.26,
+     "end": 0.4
+    },
+    {
+     "text": "painter",
+     "start": 0.4,
+     "end": 0.78
+    },
+    {
+     "text": "finishes",
+     "start": 0.78,
+     "end": 1.34
+    },
+    {
+     "text": "the",
+     "start": 1.34,
+     "end": 1.6
+    },
+    {
+     "text": "job",
+     "start": 1.6,
+     "end": 1.98
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_15.wav",
+   "duration": 4.455,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "hammer",
+     "start": 0.22,
+     "end": 0.58
+    },
+    {
+     "text": "can",
+     "start": 0.58,
+     "end": 0.84
+    },
+    {
+     "text": "break",
+     "start": 0.84,
+     "end": 1.16
+    },
+    {
+     "text": "anything",
+     "start": 1.16,
+     "end": 1.78
+    },
+    {
+     "text": "Your",
+     "start": 2.28,
+     "end": 2.46
+    },
+    {
+     "text": "painter",
+     "start": 2.46,
+     "end": 2.9
+    },
+    {
+     "text": "made",
+     "start": 2.9,
+     "end": 3.54
+    },
+    {
+     "text": "it",
+     "start": 3.54,
+     "end": 3.72
+    },
+    {
+     "text": "smile",
+     "start": 3.72,
+     "end": 4.08
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/job-fight-4/line_16.wav",
+   "duration": 2.906,
+   "words": [
+    {
+     "text": "Who",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "text": "should",
+     "start": 0.3,
+     "end": 0.56
+    },
+    {
+     "text": "fight",
+     "start": 0.56,
+     "end": 0.82
+    },
+    {
+     "text": "next",
+     "start": 0.82,
+     "end": 1.3
+    },
+    {
+     "text": "Comment",
+     "start": 1.66,
+     "end": 2.0
+    },
+    {
+     "text": "below",
+     "start": 2.0,
+     "end": 2.46
+    }
+   ],
+   "pauseBefore": 0.3
+  }
+ ],
+ "flow": true
+}

@@ -390,19 +390,19 @@ const Rig: React.FC<{c: Shot; s: number}> = ({c, s}) => {
 };
 
 // ───────────────────────── textures ─────────────────────────
-const plateTex = (txt: string, lit: boolean) => canvasTex(512, 128, (c) => {
+export const plateTex = (txt: string, lit: boolean) => canvasTex(512, 128, (c) => {
   c.fillStyle = lit ? '#2a1d10' : '#1a1d22'; c.fillRect(0, 0, 512, 128);
   c.strokeStyle = lit ? '#ffcf5a' : '#8a929c'; c.lineWidth = 8; c.strokeRect(6, 6, 500, 116);
   c.fillStyle = txt === 'ON BREAK' ? '#ff5a48' : lit ? '#ffe08a' : '#eef2f6';
   c.font = `900 ${txt.length > 11 ? 50 : txt.length > 9 ? 58 : 70}px Arial Black, Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 256, 68);
 });
-const signTex = () => canvasTex(512, 256, (c) => {
+export const signTex = () => canvasTex(512, 256, (c) => {
   c.fillStyle = '#f4efe2'; c.fillRect(0, 0, 512, 256);
   c.strokeStyle = '#c8302a'; c.lineWidth = 14; c.strokeRect(10, 10, 492, 236);
   c.fillStyle = '#c8302a'; c.font = '900 92px Arial Black, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText('ON', 256, 82); c.fillText('BREAK', 256, 176);
 });
-const ventTex = () => canvasTex(256, 512, (c) => {
+export const ventTex = () => canvasTex(256, 512, (c) => {
   c.fillStyle = '#7d8793'; c.fillRect(0, 0, 256, 512);
   for (let i = 0; i < 6; i++) { c.fillStyle = '#3d444d'; c.fillRect(60, 40 + i * 18, 136, 8); }
   for (let i = 0; i < 300; i++) { c.fillStyle = 'rgba(0,0,0,0.06)'; c.fillRect(hash(i, 1) * 256, hash(i, 2) * 512, 3, 18); }
@@ -860,9 +860,9 @@ const Scene: React.FC<{b: B; s: number; c: Shot}> = ({b, s, c}) => {
 };
 
 // ───────────────────────── 2D layer ─────────────────────────
-const stroke = (px: number) => ({WebkitTextStroke: `${px}px #0b0b10`, paintOrder: 'stroke fill' as const});
+export const stroke = (px: number) => ({WebkitTextStroke: `${px}px #0b0b10`, paintOrder: 'stroke fill' as const});
 const BAND = 404;
-const Slam: React.FC<{s: number; at: number; dur?: number; text: string; sub?: string; col?: string; y?: number; size?: number; rot?: number}> = ({s, at, dur = 0.6, text, sub, col = '#fff', y = BAND, size = 120, rot = -5}) => {
+export const Slam: React.FC<{s: number; at: number; dur?: number; text: string; sub?: string; col?: string; y?: number; size?: number; rot?: number}> = ({s, at, dur = 0.6, text, sub, col = '#fff', y = BAND, size = 120, rot = -5}) => {
   if (s < at || s > at + dur) return null;
   const k = s - at;
   const sc = k < 0.08 ? 1.7 - 0.7 * (k / 0.08) : 1 + 0.04 * Math.exp(-(k - 0.08) * 10);
@@ -873,7 +873,7 @@ const Slam: React.FC<{s: number; at: number; dur?: number; text: string; sub?: s
     </div>
   );
 };
-const CutIn: React.FC<{s: number; at: number; top: string; big: string; col: string}> = ({s, at, top, big, col}) => (
+export const CutIn: React.FC<{s: number; at: number; top: string; big: string; col: string}> = ({s, at, top, big, col}) => (
   <>
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 600, background: `linear-gradient(#000 70%, ${col})`}} />
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 560, background: `linear-gradient(${col}, #000 30%)`}} />
