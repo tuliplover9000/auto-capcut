@@ -1,6 +1,6 @@
 {
   "id": "job-fight-2",
-  "title": "Job Fight #2: Firefighter vs Chef (locker wheel, VS screen, 3 rounds with their gear, no music)",
+  "title": "Job Fight #2 v2: Firefighter vs Chef (locker reel, VS card, side-on fighting-game camera, real combos, comment ending, no music)",
   "gap": 0.12,
   "cast": {
     "main": {
@@ -22,155 +22,183 @@
     "trust",
     "firefighter",
     "chef",
-    "knives",
+    "knife",
     "axe",
     "pan",
+    "three",
     "fire",
+    "door",
     "extinguisher",
     "hose",
-    "flying",
+    "five",
     "roof",
-    "pick",
-    "now",
+    "super",
     "oven",
     "water",
-    "firefighters"
+    "knockout",
+    "next"
   ],
   "lines": [
     {
-      "text": "Which job earns your trust? Spin the lockers!",
+      "text": "Which job earns your trust? Spin the lockers.",
       "scene": "lockers",
       "chapter": "",
-      "note": "frame 0: the locker reel is already whipping past",
+      "note": "frame 0: the reel already whipping",
       "who": "main",
       "pause": 0,
       "events": []
     },
     {
-      "text": "On break. Spin again!",
+      "text": "On break. Spin again.",
       "scene": "lockers",
       "chapter": "",
-      "note": "reel ticks to a stop on an empty ON BREAK locker, then whips again",
+      "note": "fake-out lands on ON BREAK",
       "who": "main",
       "pause": 0.35,
       "events": []
     },
     {
-      "text": "Firefighter!",
+      "text": "Firefighter.",
       "scene": "lockers",
       "chapter": "",
-      "note": "lands on FIREFIGHTER, door bursts open",
+      "note": "lands on FIREFIGHTER",
       "who": "main",
       "pause": 0.5,
       "events": []
     },
     {
-      "text": "And their rival... the chef!",
+      "text": "And their rival... the chef.",
       "scene": "lockers",
       "chapter": "",
-      "note": "second spin slows on DOCTOR, ticks once more to CHEF",
+      "note": "hovers on DOCTOR, clicks to CHEF",
       "who": "main",
       "pause": 0.3,
       "events": []
     },
     {
-      "text": "Firefighter versus chef. Fight!",
+      "text": "Firefighter versus chef. Fight.",
       "scene": "vs",
       "chapter": "",
-      "note": "fighting-game VS screen; FIGHT on the last word",
+      "note": "VS card",
       "who": "main",
       "pause": 1.2,
       "events": []
     },
     {
-      "text": "Round one, the kitchen. Knives out!",
+      "text": "Round one, the kitchen.",
       "scene": "kitchen",
       "chapter": "",
-      "note": "chef throws a knife volley, firefighter blocks with the axe head",
-      "who": "main",
-      "pause": 0.5,
-      "events": []
-    },
-    {
-      "text": "The axe comes down. The pan blocks it!",
-      "scene": "kitchen",
-      "chapter": "",
-      "note": "axe vs frying pan, sparks",
-      "who": "main",
-      "pause": 0.2,
-      "events": []
-    },
-    {
-      "text": "Then the chef sets the pan on fire.",
-      "scene": "kitchen",
-      "chapter": "",
-      "note": "flambe, flaming pan smash, firefighter thrown out the back door",
-      "who": "main",
-      "pause": 0.3,
-      "events": []
-    },
-    {
-      "text": "Round two, the alley. Extinguisher!",
-      "scene": "alley",
-      "chapter": "",
-      "note": "firefighter blasts the chef with a white cloud",
-      "who": "main",
-      "pause": 1.1,
-      "events": []
-    },
-    {
-      "text": "And the hose sends the chef flying.",
-      "scene": "alley",
-      "chapter": "",
-      "note": "water jet launches the chef up the fire escape to the roof",
+      "note": "ROUND 1",
       "who": "main",
       "pause": 0.4,
       "events": []
     },
     {
-      "text": "Round three, the roof. The chef lights it all up.",
-      "scene": "roof",
+      "text": "The chef opens with a knife combo.",
+      "scene": "kitchen",
       "chapter": "",
-      "note": "blowtorch flame ring traps the firefighter; health critical",
+      "note": "chef string: 3 knife throws",
+      "who": "main",
+      "pause": 0.1,
+      "events": []
+    },
+    {
+      "text": "The axe blocks two, but the pan lands.",
+      "scene": "kitchen",
+      "chapter": "",
+      "note": "2 blocked, pan bash lands = 4 HITS",
+      "who": "main",
+      "pause": 0.2,
+      "events": []
+    },
+    {
+      "text": "The firefighter swings back. Three hits.",
+      "scene": "kitchen",
+      "chapter": "",
+      "note": "FF counter string",
+      "who": "main",
+      "pause": 0.3,
+      "events": []
+    },
+    {
+      "text": "Then the pan catches fire. Out the door.",
+      "scene": "kitchen",
+      "chapter": "",
+      "note": "flambe finisher, FF through the door",
+      "who": "main",
+      "pause": 0.3,
+      "events": []
+    },
+    {
+      "text": "Round two, the alley. Extinguisher blast.",
+      "scene": "alley",
+      "chapter": "",
+      "note": "ROUND 2, extinguisher",
       "who": "main",
       "pause": 1.0,
       "events": []
     },
     {
-      "text": "Who do you trust? Pick now.",
-      "scene": "roof",
+      "text": "The chef fights through it.",
+      "scene": "alley",
       "chapter": "",
-      "note": "whisper; the 5 s test window opens after this",
-      "who": "whisper",
-      "pause": 0.6,
-      "events": [],
-      "gain": 3
-    },
-    {
-      "text": "Their coat is tested in a five hundred degree oven.",
-      "scene": "roof",
-      "chapter": "",
-      "note": "firefighter walks out of the flames, coat smoking",
+      "note": "chef pan string through the cloud",
       "who": "main",
-      "pause": 5.3,
+      "pause": 0.3,
       "events": []
     },
     {
-      "text": "Water beats fire!",
+      "text": "Then the hose. Five hit combo.",
+      "scene": "alley",
+      "chapter": "",
+      "note": "hose string, launch to the roof",
+      "who": "main",
+      "pause": 0.2,
+      "events": []
+    },
+    {
+      "text": "Round three, the roof. Blowtorch super.",
       "scene": "roof",
       "chapter": "",
-      "note": "hose vs torch clash, steam blast, chef blown off the roof",
+      "note": "ROUND 3, chef super: ring of fire",
+      "who": "main",
+      "pause": 1.0,
+      "events": []
+    },
+    {
+      "text": "But their coat is tested in a five hundred degree oven.",
+      "scene": "roof",
+      "chapter": "",
+      "note": "comeback: walks out of the fire",
+      "who": "main",
+      "pause": 1.2,
+      "events": []
+    },
+    {
+      "text": "Water beats fire. Knockout.",
+      "scene": "roof",
+      "chapter": "",
+      "note": "water vs torch, steam, K.O.",
       "who": "main",
       "pause": 0.3,
       "events": []
     },
     {
       "text": "Cooking starts the most home fires. Firefighters put them out.",
-      "scene": "alley",
+      "scene": "kicker",
       "chapter": "",
-      "note": "chef lands in the dumpster; firefighter on the roof edge",
+      "note": "dumpster toque spritz",
       "who": "main",
-      "pause": 1.3,
+      "pause": 1.0,
+      "events": []
+    },
+    {
+      "text": "Who should fight next? Comment below.",
+      "scene": "kicker",
+      "chapter": "",
+      "note": "owner asked for this ending (overrides S8)",
+      "who": "main",
+      "pause": 0.6,
       "events": []
     }
   ]

@@ -48,3 +48,22 @@ cut as if there were; foley only.
 ## As built
 - src/jobs/JobFight2.tsx, composition JobFight2; firefighter + chef kits added to src/sunny/engine.tsx.
 - Posted as #42; queued autopost Fri 18 Dec 15:00 (YouTube + Instagram) + TikTok draft.
+
+## v2 rework (2026-12-17, after owner feedback on v1)
+Owner: "the voice sounds different, the text blocks the fight, it's hard to follow, it's not
+sequence combos, it's just one hitting the other like turns. No countdown, just a comment
+who you want to see next." What changed:
+- FIGHT shot side-on like a fighting game: firefighter always screen-LEFT, chef always
+  screen-RIGHT (same sides as their health bars), the camera never crosses the line; fighters
+  turned 0.42 rad toward the lens so faces read; the framing auto-widens so nobody is cropped.
+- COMBOS: a hit list drives poses, push-back, sparks, health and foley. Chef pan string x3
+  (pan, backhand, uppercut), firefighter counter x3 (axe, axe jab, shoulder charge), chef 2-hit
+  in the alley, firefighter 5-hit hose combo with launcher. "N HITS" counter on the attacker's
+  side. Knives are now thrown and BLOCKED (the axe guard), not just swung.
+- TEXT: captions, round slams and combo counter live in a band ABOVE the fighters
+  (y 404-560 at 1080x1920); captions hide while a combo counter is up.
+- No pick window, no whisper, no countdown. Ending = the locker reel spinning with
+  "WHO FIGHTS NEXT? / COMMENT A JOB" (RULEBOOK S8 overridden by the owner), looping into frame 0.
+- Script rewritten (all one narrator, no "!"), narration take A. Voice is still higher than #41
+  (267 vs 232 Hz median); Gemini quota hit, so a retake waits for the reset (beats are
+  word-pinned, a retake drops in without code changes).
