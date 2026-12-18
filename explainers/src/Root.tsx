@@ -10,6 +10,9 @@ import hitsEp from '../episodes/how-many-hits.json';
 import hitsTiming from '../episodes/how-many-hits.timing.json';
 import {ButlerChair, chairFrames} from './sunny/ButlerChair';
 import {JobFight1, jobFight1Frames} from './jobs/JobFight1';
+import {JobFight2, jobFight2Frames} from './jobs/JobFight2';
+import jf2Ep from '../episodes/job-fight-2.json';
+import jf2Timing from '../episodes/job-fight-2.timing.json';
 import jf1Ep from '../episodes/job-fight-1.json';
 import jf1Timing from '../episodes/job-fight-1.timing.json';
 import {JobFightTest, JOB_TEST_FRAMES} from './jobs/JobFightTest';
@@ -190,6 +193,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Poison" component={Poison} durationInFrames={POISON_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Cheese" component={Cheese} durationInFrames={CHEESE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ButlerChair" component={ButlerChair} durationInFrames={chairFrames(chairEp, chairTiming)} fps={30} width={1080} height={1920} defaultProps={{episode: chairEp, timing: chairTiming}} />
+    <Composition id="JobFight2" component={JobFight2} durationInFrames={jobFight2Frames(jf2Ep, jf2Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: jf2Ep, timing: jf2Timing}} />
     <Composition id="JobFight1" component={JobFight1} durationInFrames={jobFight1Frames(jf1Ep, jf1Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: jf1Ep, timing: jf1Timing}} />
     <Composition id="JobFightTest" component={JobFightTest} durationInFrames={JOB_TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HowManyHits" component={HowManyHits} durationInFrames={hitsFrames(hitsEp, hitsTiming)} fps={30} width={1080} height={1920} defaultProps={{episode: hitsEp, timing: hitsTiming}} />

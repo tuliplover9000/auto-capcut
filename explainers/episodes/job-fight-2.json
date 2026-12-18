@@ -1,0 +1,177 @@
+{
+  "id": "job-fight-2",
+  "title": "Job Fight #2: Firefighter vs Chef (locker wheel, VS screen, 3 rounds with their gear, no music)",
+  "gap": 0.12,
+  "cast": {
+    "main": {
+      "voice": "Algenib",
+      "tempo": 1.08,
+      "gain": 0,
+      "cap": 0.24,
+      "style": "Say like an intense anime battle announcer, hyped, punchy and clear, at a brisk pace: "
+    },
+    "whisper": {
+      "voice": "Charon",
+      "tempo": 1.05,
+      "gain": -1,
+      "cap": 0.42,
+      "style": "Whisper this right next to the listener's ear, low and tense, like the second before the final hit: "
+    }
+  },
+  "hot": [
+    "trust",
+    "firefighter",
+    "chef",
+    "knives",
+    "axe",
+    "pan",
+    "fire",
+    "extinguisher",
+    "hose",
+    "flying",
+    "roof",
+    "pick",
+    "now",
+    "oven",
+    "water",
+    "firefighters"
+  ],
+  "lines": [
+    {
+      "text": "Which job earns your trust? Spin the lockers!",
+      "scene": "lockers",
+      "chapter": "",
+      "note": "frame 0: the locker reel is already whipping past",
+      "who": "main",
+      "pause": 0,
+      "events": []
+    },
+    {
+      "text": "On break. Spin again!",
+      "scene": "lockers",
+      "chapter": "",
+      "note": "reel ticks to a stop on an empty ON BREAK locker, then whips again",
+      "who": "main",
+      "pause": 0.35,
+      "events": []
+    },
+    {
+      "text": "Firefighter!",
+      "scene": "lockers",
+      "chapter": "",
+      "note": "lands on FIREFIGHTER, door bursts open",
+      "who": "main",
+      "pause": 0.5,
+      "events": []
+    },
+    {
+      "text": "And their rival... the chef!",
+      "scene": "lockers",
+      "chapter": "",
+      "note": "second spin slows on DOCTOR, ticks once more to CHEF",
+      "who": "main",
+      "pause": 0.3,
+      "events": []
+    },
+    {
+      "text": "Firefighter versus chef. Fight!",
+      "scene": "vs",
+      "chapter": "",
+      "note": "fighting-game VS screen; FIGHT on the last word",
+      "who": "main",
+      "pause": 1.2,
+      "events": []
+    },
+    {
+      "text": "Round one, the kitchen. Knives out!",
+      "scene": "kitchen",
+      "chapter": "",
+      "note": "chef throws a knife volley, firefighter blocks with the axe head",
+      "who": "main",
+      "pause": 0.5,
+      "events": []
+    },
+    {
+      "text": "The axe comes down. The pan blocks it!",
+      "scene": "kitchen",
+      "chapter": "",
+      "note": "axe vs frying pan, sparks",
+      "who": "main",
+      "pause": 0.2,
+      "events": []
+    },
+    {
+      "text": "Then the chef sets the pan on fire.",
+      "scene": "kitchen",
+      "chapter": "",
+      "note": "flambe, flaming pan smash, firefighter thrown out the back door",
+      "who": "main",
+      "pause": 0.3,
+      "events": []
+    },
+    {
+      "text": "Round two, the alley. Extinguisher!",
+      "scene": "alley",
+      "chapter": "",
+      "note": "firefighter blasts the chef with a white cloud",
+      "who": "main",
+      "pause": 1.1,
+      "events": []
+    },
+    {
+      "text": "And the hose sends the chef flying.",
+      "scene": "alley",
+      "chapter": "",
+      "note": "water jet launches the chef up the fire escape to the roof",
+      "who": "main",
+      "pause": 0.4,
+      "events": []
+    },
+    {
+      "text": "Round three, the roof. The chef lights it all up.",
+      "scene": "roof",
+      "chapter": "",
+      "note": "blowtorch flame ring traps the firefighter; health critical",
+      "who": "main",
+      "pause": 1.0,
+      "events": []
+    },
+    {
+      "text": "Who do you trust? Pick now.",
+      "scene": "roof",
+      "chapter": "",
+      "note": "whisper; the 5 s test window opens after this",
+      "who": "whisper",
+      "pause": 0.6,
+      "events": [],
+      "gain": 3
+    },
+    {
+      "text": "Their coat is tested in a five hundred degree oven.",
+      "scene": "roof",
+      "chapter": "",
+      "note": "firefighter walks out of the flames, coat smoking",
+      "who": "main",
+      "pause": 5.3,
+      "events": []
+    },
+    {
+      "text": "Water beats fire!",
+      "scene": "roof",
+      "chapter": "",
+      "note": "hose vs torch clash, steam blast, chef blown off the roof",
+      "who": "main",
+      "pause": 0.3,
+      "events": []
+    },
+    {
+      "text": "Cooking starts the most home fires. Firefighters put them out.",
+      "scene": "alley",
+      "chapter": "",
+      "note": "chef lands in the dumpster; firefighter on the roof edge",
+      "who": "main",
+      "pause": 1.3,
+      "events": []
+    }
+  ]
+}
