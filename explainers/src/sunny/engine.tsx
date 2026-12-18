@@ -95,7 +95,7 @@ export const elbow = (a: THREE.Vector3, t: THREE.Vector3, l1: number, l2: number
 
 // ───────────────────────── hero: chunky cartoon kid with a drawn face ─────────────────────────
 export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug' | 'angry';
-export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string; butler?: boolean; job?: 'doctor' | 'electrician' | 'firefighter' | 'chef' | 'carmech' | 'f1'};
+export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string; butler?: boolean; job?: 'doctor' | 'electrician' | 'firefighter' | 'chef' | 'carmech' | 'f1' | 'builder' | 'painter'};
 export const PIP: Outfit = {coat: '#4f8f56', hat: '#d8432c', trim: '#f1e6cf', boots: '#6e4426', skin: '#f6f1e8'};
 export type Pose = {
   walk?: number; // phase in radians
@@ -244,6 +244,12 @@ export const useHeroKit = (o: Outfit) => useMemo(() => {
         visor: std('#16181d', {roughness: 0.05, metalness: 0.6, envMapIntensity: 2}), cup: std('#1d1f24', {roughness: 0.4}),
         dome: new THREE.SphereGeometry(HEAD_R * 1.13, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.56), cupGeo: new THREE.CylinderGeometry(0.075, 0.075, 0.05, 24),
         ring: (y: number) => new THREE.TorusGeometry(0.262 - (y - 0.62) * 0.16, 0.017, 8, 40)}
+      : o.job === 'builder' ? {kind: 'builder' as const, shell: std(o.hat, {roughness: 0.3, metalness: 0.05, envMapIntensity: 1.2}), band: std('#e9eef0', {roughness: 0.25, emissive: '#5c6266', emissiveIntensity: 0.6}),
+        belt: std('#5a3a1e', {roughness: 0.7}), pouch: std('#6e4a28', {roughness: 0.75}),
+        dome: new THREE.SphereGeometry(HEAD_R * 1.12, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), brim: new THREE.CylinderGeometry(HEAD_R * 1.32, HEAD_R * 1.36, 0.03, 40), ridge: new THREE.BoxGeometry(0.05, 0.05, HEAD_R * 2.1),
+        ring: (y: number) => new THREE.TorusGeometry(0.262 - (y - 0.62) * 0.16, 0.017, 8, 40), beltGeo: new THREE.TorusGeometry(0.262, 0.03, 10, 40)}
+      : o.job === 'painter' ? {kind: 'painter' as const, cap: std(o.hat, {roughness: 0.8}), dabs: ['#19d3ff', '#ff3fa4', '#ffd21a', '#19d3ff', '#7aff3a'].map((c) => std(c, {roughness: 0.35})),
+        dome: new THREE.SphereGeometry(HEAD_R * 1.06, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.42), bill: new THREE.CylinderGeometry(HEAD_R * 0.62, HEAD_R * 0.62, 0.022, 32, 1, false, -Math.PI / 2, Math.PI)}
       : null,
     butler: o.butler ? {shirt: std('#f4efe4', {roughness: 0.8}), tie: std('#17151c', {roughness: 0.5}), blood: std('#b0121c', {roughness: 0.6}), cuff: new THREE.CylinderGeometry(0.062, 0.075, 0.06, 24)} : null,
     beard: o.beard ? std(o.beard, {roughness: 0.95}) : null,
@@ -365,6 +371,20 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
               <mesh geometry={UNIT_SPH} material={kit.job.grease} position={[0.12, 0.66, 0.245]} rotation={[-0.2, 0.4, 0.5]} scale={[0.05, 0.018, 0.008]} />
             </>
           ) : null}
+          {kit.job?.kind === 'builder' ? ( // hi-vis vest bands + tool belt
+            <>
+              {[0.62, 0.82].map((y) => <mesh key={y} geometry={(kit.job as {ring: (y: number) => THREE.BufferGeometry}).ring(y)} material={(kit.job as {band: THREE.Material}).band} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1.01, 1.01, 1.5]} />)}
+              <Ink g={kit.job.beltGeo} m={kit.job.belt} w={0.006} p={[0, 0.5, 0]} r={[Math.PI / 2, 0, 0]} s={[1.03, 1.03, 1]} />
+              {[-1, 1].map((s) => <Ink key={s} g={UNIT_SPH} m={(kit.job as {pouch: THREE.Material}).pouch} w={0.006} p={[0.2 * s, 0.44, 0.16]} r={[0, 0.7 * s, 0]} s={[0.07, 0.085, 0.045]} />)}
+            </>
+          ) : null}
+          {kit.job?.kind === 'painter' ? ( // paint dabs all over the white overalls
+            <>
+              {([[0.12, 0.66, 0.245], [-0.1, 0.8, 0.228], [0.03, 0.5, 0.255], [-0.16, 0.57, 0.215], [0.15, 0.86, 0.2]] as [number, number, number][]).map((q, n) => (
+                <mesh key={n} geometry={UNIT_SPH} material={(kit.job as {dabs: THREE.Material[]}).dabs[n]} position={q} rotation={[-0.2, Math.atan2(q[0], q[2]), 0.6 * n]} scale={[0.04 + 0.01 * (n % 2), 0.028, 0.008]} />
+              ))}
+            </>
+          ) : null}
           {kit.job?.kind === 'f1' ? ( // team suit: two neon bands
             <>
               {[0.6, 0.84].map((y) => <mesh key={y} geometry={(kit.job as {ring: (y: number) => THREE.BufferGeometry}).ring(y)} material={(kit.job as {stripe: THREE.Material}).stripe} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 1.4]} />)}
@@ -425,6 +445,19 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
             <group rotation={[-0.16, 0, 0]} position={[0, 0.05, 0]}>
               <Ink g={kit.job.dome} m={kit.job.cap} w={0.012} />
               <Ink g={kit.job.bill} m={kit.job.cap} w={0.008} p={[0, HEAD_R * 0.36, HEAD_R * 0.78]} r={[-0.12, 0, 0]} s={[1, 1, 0.75]} />
+            </group>
+          ) : null}
+          {kit.job?.kind === 'builder' ? ( // hard hat
+            <group rotation={[-0.12, 0, 0]} position={[0, 0.06, 0]}>
+              <Ink g={kit.job.dome} m={kit.job.shell} w={0.012} />
+              <Ink g={kit.job.brim} m={kit.job.shell} w={0.01} p={[0, 0.0, 0.04]} s={[1, 1, 1.1]} />
+              <Ink g={kit.job.ridge} m={kit.job.shell} w={0.008} p={[0, HEAD_R * 1.1, 0]} />
+            </group>
+          ) : null}
+          {kit.job?.kind === 'painter' ? ( // soft painter's cap, short bill
+            <group rotation={[-0.18, 0, 0]} position={[0, 0.06, 0]}>
+              <Ink g={kit.job.dome} m={kit.job.cap} w={0.012} />
+              <Ink g={kit.job.bill} m={kit.job.cap} w={0.008} p={[0, HEAD_R * 0.42, HEAD_R * 0.8]} r={[-0.1, 0, 0]} s={[1, 1, 0.6]} />
             </group>
           ) : null}
           {kit.job?.kind === 'f1' ? ( // open-face pit-crew helmet: shell, visor flipped up, ear cups + mic
