@@ -66,7 +66,7 @@ const Rig: React.FC<{c: Shot; s: number}> = ({c, s}) => {
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   return null;
 };
-const shot = (s: number): Shot => {
+const shot0 = (s: number): Shot => {
   const head = (p: THREE.Vector3, y = 1.42) => p.clone().add(V(0, y, 0));
   if (s < T.flick) { // A: extreme close-up, the doctor's eyes, glove snaps on
     const k = ramp(s, 0, T.flick);
@@ -97,7 +97,7 @@ const shot = (s: number): Shot => {
   }
   if (s < T.skidEnd) { // G: ground level, skid + sparks, gets up
     const k = ramp(s, T.streetEnd, T.skidEnd);
-    return {pos: V(-3.0, 0.3 + k * 0.25, -14.6), look: V(0, 0.45 + k * 0.6, -11.6), fov: 44, focus: 4.3, coc: 6, roll: 0.08 - k * 0.08};
+    return {pos: V(-3.0, 0.3 + k * 0.25, -14.6), look: V(0, 0.45 + k * 0.6, lerp(-13.2, -11.6, k)), fov: 44, focus: 4.3, coc: 6, roll: 0.08 - k * 0.08};
   }
   if (s < T.clash) { // H: low-angle hero shot, live wire in hand, doctor steps out of the hole behind
     const k = ramp(s, T.skidEnd, T.clash);
@@ -123,6 +123,21 @@ const shot = (s: number): Shot => {
   }
   const k = ramp(s, T.after, T.end); // K: aftermath, slow push on the doctor's back
   return {pos: V(0.25, 0.7, -4.4 - k * 0.6), look: V(0.44, 1.8, -16), fov: 42, focus: lerp(2.0, 14, ramp(s, T.after + 0.5, T.after + 1.1)), coc: 5, roll: -0.04};
+
+};
+
+// "Zoom out" pass (user note: too up in their faces): dolly each shot back along its own
+// view line by f (focus scales with it) and/or widen the lens by dfov. Shots that look far
+// past their subject (I1, J, K) only widen, so the camera never backs into the corridor.
+const PULL: [number, number, number][] = [ // [segment end, f, dfov]
+  [T.flick, 2.2, 4], [T.card1, 1.12, 0], [T.card2, 1.8, 2], [T.dash, 1.8, 2], [T.hit, 1.15, 0],
+  [T.stopEnd, 1.8, 6], [T.streetEnd, 1.1, 0], [T.skidEnd, 1.25, 7], [T.clash, 1.15, 2],
+  [T.faceD, 1, 6], [T.faceE, 1, 11], [T.orbit, 1, 11], [T.burst, 1, 4], [T.after, 1, 4], [99, 1, 8],
+];
+const shot = (s: number): Shot => {
+  const c = shot0(s);
+  const [, f, dfov] = PULL.find(([end]) => s < end)!;
+  return {...c, pos: c.look.clone().add(c.pos.clone().sub(c.look).multiplyScalar(f)), fov: c.fov + dfov, focus: c.focus * f};
 };
 
 // ───────────────────────── lightning ─────────────────────────
