@@ -95,7 +95,7 @@ export const elbow = (a: THREE.Vector3, t: THREE.Vector3, l1: number, l2: number
 
 // ───────────────────────── hero: chunky cartoon kid with a drawn face ─────────────────────────
 export type Mood = 'smile' | 'grin' | 'shock' | 'worried' | 'smug' | 'angry';
-export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string; butler?: boolean; job?: 'doctor' | 'electrician' | 'firefighter' | 'chef' | 'carmech' | 'f1' | 'builder' | 'painter'};
+export type Outfit = {coat: string; hat: string; trim: string; boots: string; skin: string; bare?: boolean; beard?: string; hair?: string; hairStyle?: 'quiff' | 'pigtails' | 'bun' | 'mop'; butler?: boolean; job?: 'doctor' | 'electrician' | 'firefighter' | 'chef' | 'carmech' | 'f1' | 'builder' | 'painter'};
 export const PIP: Outfit = {coat: '#4f8f56', hat: '#d8432c', trim: '#f1e6cf', boots: '#6e4426', skin: '#f6f1e8'};
 export type Pose = {
   walk?: number; // phase in radians
@@ -255,6 +255,7 @@ export const useHeroKit = (o: Outfit) => useMemo(() => {
     beard: o.beard ? std(o.beard, {roughness: 0.95}) : null,
     beardGeo: new THREE.IcosahedronGeometry(1, 3),
     hair: o.hair ? std(o.hair, {roughness: 0.45}) : null,
+    hairStyle: o.hairStyle ?? 'quiff',
     hairGeo: new THREE.SphereGeometry(HEAD_R * 1.05, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.46),
     cv, ctx: cv.getContext('2d')!, faceTex,
     faceGeo: new THREE.SphereGeometry(HEAD_R * 1.004, 48, 32, Math.PI / 2 - FACE_PHI / 2, FACE_PHI, Math.PI / 2 - FACE_THETA * 0.55, FACE_THETA),
@@ -420,10 +421,13 @@ export const Hero: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: 
           <Ink g={kit.headGeo} m={kit.skin} w={0.012} />
           <mesh geometry={kit.faceGeo} material={kit.faceMat} renderOrder={2} />
           {kit.beard ? <Ink g={kit.beardGeo} m={kit.beard} w={0.012} p={[0, -0.16, 0.12]} s={[0.2, 0.17, 0.15]} /> : null}
-          {kit.hair ? ( // slicked-back hair with a quiff
+          {kit.hair ? ( // quiff (default), pigtails, bun or a messy mop
             <>
               <Ink g={kit.hairGeo} m={kit.hair} w={0.012} p={[0, 0.02, -0.02]} r={[-0.42, 0, 0]} />
-              <Ink g={kit.beardGeo} m={kit.hair} w={0.012} p={[0.05, 0.25, 0.1]} r={[0.2, 0.3, -0.35]} s={[0.15, 0.065, 0.1]} />
+              {kit.hairStyle === 'quiff' ? <Ink g={kit.beardGeo} m={kit.hair} w={0.012} p={[0.05, 0.25, 0.1]} r={[0.2, 0.3, -0.35]} s={[0.15, 0.065, 0.1]} /> : null}
+              {kit.hairStyle === 'pigtails' ? [-1, 1].map((sd) => <Ink key={sd} g={kit.beardGeo} m={kit.hair!} w={0.012} p={[HEAD_R * 1.02 * sd, 0.02, -0.06]} r={[0, 0, 0.5 * sd]} s={[0.085, 0.15, 0.085]} />) : null}
+              {kit.hairStyle === 'bun' ? <Ink g={kit.beardGeo} m={kit.hair} w={0.012} p={[0, 0.27, -0.12]} s={[0.12, 0.1, 0.12]} /> : null}
+              {kit.hairStyle === 'mop' ? [0, 1, 2, 3, 4].map((n) => <Ink key={n} g={kit.beardGeo} m={kit.hair!} w={0.01} p={[(n - 2) * 0.09, 0.2 + 0.03 * (n % 2), 0.12 - Math.abs(n - 2) * 0.03]} r={[0.3, 0, (n - 2) * 0.3]} s={[0.07, 0.05, 0.06]} />) : null}
             </>
           ) : null}
           {kit.job?.kind === 'electrician' ? ( // hard hat

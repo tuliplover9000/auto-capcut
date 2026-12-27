@@ -1,0 +1,265 @@
+{
+ "id": "in-this-world-1",
+ "title": "In This World #1: The Brick Tower",
+ "gap": 0.1,
+ "cast": {
+  "milo": {
+   "voice": "Puck",
+   "tempo": 1.15,
+   "gain": 0,
+   "cap": 0.25,
+   "style": "Say like an eleven-year-old boy telling his own story to a friend, natural and warm, a little wry, clear and never rushed: "
+  },
+  "dad": {
+   "voice": "Algieba",
+   "tempo": 1.06,
+   "gain": 0,
+   "cap": 0.35,
+   "style": "Say like a warm, kind dad who is a bit goofy, gentle and natural, every word clear: "
+  },
+  "rex": {
+   "voice": "Fenrir",
+   "tempo": 1.22,
+   "gain": 0,
+   "cap": 0.3,
+   "style": "Say like a smug, cocky twelve-year-old bully teasing someone, sly and confident: "
+  },
+  "june": {
+   "voice": "Leda",
+   "tempo": 1.06,
+   "gain": 0,
+   "cap": 0.35,
+   "style": "Say like a kind eleven-year-old girl speaking softly and honestly to her best friend: "
+  }
+ },
+ "hot": [
+  "lie",
+  "brick",
+  "bricks",
+  "milo",
+  "zero",
+  "mayor",
+  "eleven",
+  "thousand",
+  "cracking",
+  "truth",
+  "june",
+  "rex",
+  "four",
+  "hundred",
+  "fine",
+  "same",
+  "night",
+  "gone",
+  "today"
+ ],
+ "lines": [
+  {
+   "text": "In this world, every lie you tell turns into a brick, and it floats over your head forever.",
+   "scene": "rule",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0,
+   "events": []
+  },
+  {
+   "text": "Everyone can see your bricks. Except you.",
+   "scene": "street",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "I'm Milo, and I have never told a lie. Zero bricks.",
+   "scene": "street",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "My dad is the mayor. He has eleven thousand bricks.",
+   "scene": "tower",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "Tonight he's giving a speech at my school. And his tower is cracking.",
+   "scene": "tower",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "Don't worry, son. I've never told a lie.",
+   "scene": "dad",
+   "chapter": "",
+   "note": "",
+   "who": "dad",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "That one doesn't count.",
+   "scene": "dad",
+   "chapter": "",
+   "note": "",
+   "who": "dad",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "The only way to make a brick disappear is to tell the truth, to the person you lied to.",
+   "scene": "rule2",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "So who did my dad lie to, eleven thousand times?",
+   "scene": "tower",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "June lives next door. She has one brick. She keeps it turned around so nobody can read it.",
+   "scene": "june",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "And Rex has four hundred, and he's proud of every one.",
+   "scene": "rex",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "Hey, Milo. Your dad's not the only liar in your house. You've got one too.",
+   "scene": "rex",
+   "chapter": "",
+   "note": "",
+   "who": "rex",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "Rex lies about everything.",
+   "scene": "rex",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "But no brick came.",
+   "scene": "rex",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.85,
+   "events": []
+  },
+  {
+   "text": "He's right, Milo. You've always had one.",
+   "scene": "june2",
+   "chapter": "",
+   "note": "",
+   "who": "june",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "The night my mom left, Dad asked if I was okay. I said, I'm fine.",
+   "scene": "flash",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.35,
+   "events": []
+  },
+  {
+   "text": "Then I looked at Dad's tower. Every single brick said the same thing.",
+   "scene": "reveal",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.6,
+   "events": []
+  },
+  {
+   "text": "He'd been saying it to me. Every night.",
+   "scene": "nights",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "So I told him the truth. I'm not fine. I miss her.",
+   "scene": "stage",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Me too, buddy. Me too.",
+   "scene": "stage",
+   "chapter": "",
+   "note": "",
+   "who": "dad",
+   "pause": 0.1,
+   "events": []
+  },
+  {
+   "text": "Eleven thousand bricks. Gone in one sentence.",
+   "scene": "after",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.6,
+   "events": []
+  },
+  {
+   "text": "June still has hers.",
+   "scene": "sting",
+   "chapter": "",
+   "note": "",
+   "who": "milo",
+   "pause": 0.35,
+   "events": []
+  },
+  {
+   "text": "Not today, Milo.",
+   "scene": "sting",
+   "chapter": "",
+   "note": "",
+   "who": "june",
+   "pause": 0.1,
+   "events": []
+  }
+ ]
+}
