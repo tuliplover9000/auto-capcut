@@ -1,0 +1,245 @@
+{
+ "id": "in-this-world-2",
+ "title": "In This World #2: The Shadow Detective",
+ "gap": 0.1,
+ "hot": [
+  "shadow",
+  "want",
+  "detective",
+  "ivy",
+  "cake",
+  "noon",
+  "crying",
+  "max",
+  "bruno",
+  "still",
+  "biscuit",
+  "frosting",
+  "closed",
+  "reopened",
+  "hand",
+  "usually"
+ ],
+ "cast": {
+  "ivy": {
+   "voice": "Zephyr",
+   "tempo": 1.45,
+   "pitch": 1.33,
+   "cap": 0.22,
+   "gain": 0,
+   "style": "Say like an excited, quick-talking eleven-year-old girl detective telling her friend a case, bright, bouncy and clear: "
+  },
+  "grandpa": {
+   "voice": "Gacrux",
+   "tempo": 1.05,
+   "cap": 0.35,
+   "gain": 0,
+   "style": "Say like a warm, worried old grandpa baker, a little dramatic, every word clear: "
+  },
+  "max": {
+   "voice": "Fenrir",
+   "tempo": 1.15,
+   "cap": 0.3,
+   "gain": 0,
+   "style": "Say like a smug, show-off twelve-year-old boy detective, confident and cocky: "
+  },
+  "bruno": {
+   "voice": "Umbriel",
+   "tempo": 1.0,
+   "cap": 0.35,
+   "gain": 0,
+   "style": "Say like a big, sleepy, happy baker, slow and totally content: "
+  }
+ },
+ "lines": [
+  {
+   "text": "In this world, your shadow acts out whatever you want most.",
+   "scene": "rule",
+   "chapter": "rule",
+   "note": "",
+   "who": "ivy",
+   "pause": 0,
+   "events": []
+  },
+  {
+   "text": "So nobody can hide anything.",
+   "scene": "gag",
+   "chapter": "gag",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.15,
+   "events": []
+  },
+  {
+   "text": "I'm Ivy, and I'm a detective. My shadow never does anything weird.",
+   "scene": "ivy",
+   "chapter": "ivy",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Usually.",
+   "scene": "sam",
+   "chapter": "sam",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.9,
+   "events": []
+  },
+  {
+   "text": "This morning, my grandpa's giant festival cake disappeared.",
+   "scene": "bakery",
+   "chapter": "bakery",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "The festival starts at noon. No cake, no festival.",
+   "scene": "bakery",
+   "chapter": "bakery",
+   "note": "",
+   "who": "grandpa",
+   "pause": 0.2,
+   "events": []
+  },
+  {
+   "text": "Grandpa's shadow hasn't stopped crying.",
+   "scene": "bakery",
+   "chapter": "bakery",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.2,
+   "events": []
+  },
+  {
+   "text": "Then Max showed up. He thinks he's the best detective in town.",
+   "scene": "max",
+   "chapter": "max",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Easy. It was Bruno. Look at his shadow.",
+   "scene": "max",
+   "chapter": "max",
+   "note": "",
+   "who": "max",
+   "pause": 0.2,
+   "events": []
+  },
+  {
+   "text": "Bruno's shadow was eating a giant cake.",
+   "scene": "bruno",
+   "chapter": "bruno",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.2,
+   "events": []
+  },
+  {
+   "text": "I always want cake.",
+   "scene": "bruno",
+   "chapter": "bruno",
+   "note": "",
+   "who": "bruno",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "A shadow shows what you want. Not what you did.",
+   "scene": "bruno",
+   "chapter": "bruno",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Whatever. I'll find it first.",
+   "scene": "max",
+   "chapter": "max",
+   "note": "",
+   "who": "max",
+   "pause": 0.2,
+   "events": []
+  },
+  {
+   "text": "Everybody wants something. So every shadow in town is moving.",
+   "scene": "clue",
+   "chapter": "clue",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "Except one.",
+   "scene": "clue",
+   "chapter": "clue",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.5,
+   "events": []
+  },
+  {
+   "text": "Only someone who already got what they wanted has a still shadow.",
+   "scene": "clue",
+   "chapter": "clue",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Grandpa's dog, Biscuit. Under the table. Frosting on his nose.",
+   "scene": "biscuit",
+   "chapter": "biscuit",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Biscuit. That cake was bigger than you.",
+   "scene": "biscuit",
+   "chapter": "biscuit",
+   "note": "",
+   "who": "grandpa",
+   "pause": 0.3,
+   "events": []
+  },
+  {
+   "text": "Case closed. And Max's shadow finally stopped dancing.",
+   "scene": "closed",
+   "chapter": "closed",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.4,
+   "events": []
+  },
+  {
+   "text": "Then Sam walked by. And his shadow held my shadow's hand.",
+   "scene": "sting",
+   "chapter": "sting",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.5,
+   "events": []
+  },
+  {
+   "text": "Case reopened.",
+   "scene": "sting",
+   "chapter": "sting",
+   "note": "",
+   "who": "ivy",
+   "pause": 0.6,
+   "events": []
+  }
+ ]
+}

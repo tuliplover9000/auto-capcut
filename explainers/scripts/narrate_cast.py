@@ -75,7 +75,10 @@ def main():
             y *= 10 ** ((-17 + c.get("gain", 0) + L[i].get("gain", 0)) / 20) / np.sqrt((y[np.abs(y) > 0.01] ** 2).mean())
             raw, dst = os.path.join(out, "tmp.wav"), os.path.join(out, f"line_{i}.wav")
             save(raw, np.tanh(y * 1.05) * 0.95)
-            subprocess.run([FF, "-y", "-loglevel", "error", "-i", raw, "-af", f"atempo={c.get('tempo', 1)}", "-ar", str(SR), dst], check=True)
+            # optional "pitch" (e.g. 1.33 = +5 semitones, the chipmunk voice): resample up, then atempo brings the speed back to "tempo"
+            pt = c.get("pitch", 1)
+            af = f"asetrate={int(SR * pt)},aresample={SR},atempo={c.get('tempo', 1) / pt:.4f}" if pt != 1 else f"atempo={c.get('tempo', 1)}"
+            subprocess.run([FF, "-y", "-loglevel", "error", "-i", raw, "-af", af, "-ar", str(SR), dst], check=True)
             clips[i] = dst
     lines = []
     for i, ln in enumerate(L):
