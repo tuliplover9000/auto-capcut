@@ -6,7 +6,8 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {ThreeCanvas} from '@remotion/three';
 import {AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
-import {H, Hero, NIGHT, Outfit, Pose, SKY, Sky, SkyPal, SunnyPost, V, W, canvasTex, clamp01, easeOut, hash, lerp, smoother, std, useHeroKit, useSkyEnv} from '../sunny/engine';
+import {H, NIGHT, Outfit, Pose, SKY, Sky, SkyPal, SunnyPost, V, W, canvasTex, clamp01, easeOut, hash, lerp, smoother, std, useSkyEnv} from '../sunny/engine';
+import {Blocky as Hero, useBlockyKit as useHeroKit} from './blocky';
 import {Rig, Shot, asphaltTex, glowTex, heavy, smokeTex} from '../jobs/JobFightTest';
 import {captions, FightEpisode, Timing} from '../fight/timeline';
 import {FPS, StoryEpisode, buildPlan} from '../story/timeline';
@@ -138,7 +139,7 @@ const cast = (b: B, s: number, K: Kits): Person[] => {
     FOLK.forEach((o, n) => { const x = [-2.6, -1.3, 3.6, 1.2, 2.4, -0.1][n]; P('f' + n, K.folk[n], V(x, 0, n === 2 ? 1.6 : 1.1 + 0.9 * hash(n, 3)), n === 2 ? 0 : (hash(n, 4) - 0.5) * 0.9, 0.95, {mood: n === 2 && s > b.except ? 'worried' : 'smile', look: n === 2 ? 0 : 0.2 * Math.sin(s + n), nod: n === 2 && s > b.except ? -0.35 : 0, walk: s * 6, walkAmt: n % 3 === 0 ? 0.5 : 0}, LIES.slice(n * 3, n * 3 + 1 + (n * 5) % 9).map((txt, k) => ({txt, t0: -20 + k}))); });
   }
   if (i === 2 || i === 3) {
-    P('milo', K.milo, MHOME, 0, 0.8, {mood: s > b.zero ? 'grin' : 'smile', handL: V(-0.26, 0.92, 0.12), handR: V(0.26, 0.92, 0.12)}, miloB, miloBrick(0));
+    P('milo', K.milo, MHOME, 0, 0.8, {mood: s > b.zero ? 'grin' : 'smile'}, miloB, miloBrick(0));
   }
   if (i >= 3 && i <= 8 || i === 16 || (i === 15 && s >= b.now)) {
     if (i >= 4 && i !== 7 && i !== 15) P('milo', K.milo, MHOME, i === 6 ? 0.6 : 0.3, 0.8, {mood: i === 6 ? 'worried' : i === 16 ? 'worried' : 'smile', look: i === 6 ? 0.2 : 0, nod: i === 16 ? -0.3 : 0}, miloB, miloBrick(i === 16 ? 1 : 0));
@@ -152,7 +153,7 @@ const cast = (b: B, s: number, K: Kits): Person[] => {
   }
   if (i === 9) {
     const away = ramp(s, b.look9 + 0.15, b.look9 + 0.5);
-    P('june', K.june, V(6.8, 0.36, -3.4), 0.1, 0.8, {mood: s > b.look9 ? 'worried' : 'smile', look: lerp(0.65, -0.7, away) * ramp(s, b.look9 - 0.4, b.look9), handL: V(-0.2, 0.9, 0.25), handR: V(0.2, 0.9, 0.25)}, [{txt: "I DON'T LIKE YOU", t0: -30, back: true}]);
+    P('june', K.june, V(6.8, 0.36, -3.4), 0.1, 0.8, {mood: s > b.look9 ? 'worried' : 'smile', look: lerp(0.65, -0.7, away) * ramp(s, b.look9 - 0.4, b.look9)}, [{txt: "I DON'T LIKE YOU", t0: -30, back: true}]);
   }
   if (i >= 10 && i <= 14) {
     const lean = i === 11 ? ramp(s, b.rexLean - 0.4, b.rexLean) : i > 11 ? 0.6 : 0;
@@ -162,12 +163,12 @@ const cast = (b: B, s: number, K: Kits): Person[] => {
     if (i === 14) P('june', K.june, V(0.9, 0, 1.7), -0.35, 0.8, {mood: 'worried', nod: -0.22, look: -0.2}, [{txt: "I DON'T LIKE YOU", t0: -30, back: true}]);
   }
   if (i === 15 && s < b.now) {
-    P('milo', K.milo, V(0, 0.35, -3.6), 0.15, 0.6, {mood: 'worried', tear: 1, handL: V(-0.18, 0.72, 0.25), handR: V(0.18, 0.72, 0.25)}, [], {ghost: 1});
+    P('milo', K.milo, V(0, 0.35, -3.6), 0.15, 0.6, {mood: 'worried', tear: 1}, [], {ghost: 1});
     P('dad', K.dad, V(0.75, 0, -2.75), -2.6, 1, {mood: 'worried', lean: 0.45, handR: V(0.1, 0.9, 0.5)});
   }
   if (i === 17) {
     const night2 = s > b.cutN;
-    P('milo', K.milo, V(0.05, 0.86, -60.2), 0, 0.62, {mood: night2 ? 'smile' : 'worried', blink: false}, [], {ghost: 1, lie: 1});
+    P('milo', K.milo, V(0.05, 0.9, -59.85), 0, 0.62, {mood: night2 ? 'smile' : 'worried', blink: false, look: -1.1}, [], {ghost: 1, lie: 1});
     P('dad', K.dad, V(0.95, 0, -59.6), -0.9, 1, {mood: 'smile', lean: 0.35, handR: V(0.1, 0.85, 0.45)},
       Array.from({length: 14}, (_, k) => ({txt: "I'M FINE", t0: -30 + k})).concat([{txt: "I'M FINE", t0: b.n1}, {txt: "I'M FINE", t0: b.n2}]));
   }
@@ -175,7 +176,7 @@ const cast = (b: B, s: number, K: Kits): Person[] => {
     const run = ramp(s, b.L[18] - 0.4, b.grab - 0.1);
     if (i <= 20) P('milo', K.milo, V(lerp(36.6, 39.4, run), lerp(0, 0.6, ramp(s, b.L[18] + 0.2, b.L[18] + 0.6)), lerp(-1.2, -2.6, run)), lerp(1.4, 0.55, run), 0.8,
       {mood: s > b.burst ? 'grin' : s > b.grab ? 'worried' : 'shock', walk: s * 12, walkAmt: run > 0.02 && run < 0.98 ? 1 : 0, handR: s > b.grab ? V(0.32, 0.9, 0.2) : undefined, tear: s > b.grab ? 0.8 : 0}, miloB, {ghost: 0});
-    if (i <= 20) P('dad', K.dad, PODIUM.clone().add(V(-0.45 * ramp(s, b.grab - 0.4, b.grab + 0.2), 0, 0)), s > b.grab ? -0.55 : 0, 1, {mood: s > b.burst ? 'grin' : s > b.grab ? 'worried' : 'smile', tear: s > b.grab ? 0.8 : 0, handL: s > b.grab ? V(-0.3, 0.9, 0.2) : undefined, handR: s < b.grab ? V(0.25, 1.0, 0.35) : undefined});
+    if (i <= 20) P('dad', K.dad, PODIUM.clone().add(V(-0.45 * ramp(s, b.grab - 0.4, b.grab + 0.2), 0, 0)), s > b.grab ? -0.55 : 0, 1, {mood: s > b.burst ? 'grin' : s > b.grab ? 'worried' : 'smile', tear: s > b.grab ? 0.8 : 0, handR: s < b.grab ? V(0.25, 1.0, 0.35) : undefined});
     // the crowd (seated, facing the stage)
     for (let n = 0; n < 12; n++) {
       const row = Math.floor(n / 6), x = 36.8 + (n % 6) * 1.3 + row * 0.6, z = 0.6 + row * 1.5;
@@ -235,9 +236,9 @@ const shot = (b: B, s: number): Shot => {
       return sh(V(0.6, 1.05 + 0.2 * k, 3.1), V(0.6, lerp(1.12, 1.62, k), 1.6), 40);
     }
     case 16: { const k = smoother(u); return sh(V(lerp(0.4, 4.4, k), lerp(2.4, 11, k), lerp(-3.6, -4.2, k)), V(lerp(2.0, 3.6, k), lerp(4.2, 13, k), 1.0), lerp(42, 30, k)); }
-    case 17: return s < b.cutN ? sh(V(-1.4, 1.35, -57.2), V(0.4, 1.0, -59.9), 42) : sh(V(-1.9, 1.95, -58.2), V(0.75, 1.35, -60.1), 48);
-    case 18: return s < b.grab - 0.2 ? sh(V(43.4, 1.8, 3.0), V(39.4, 1.5, -2.4), 46) : sh(V(38.4, 1.75, -0.45), V(39.8, 1.55, -2.6), 44);
-    case 19: return s < b.wide19 ? sh(V(38.5, 1.7, -0.5), V(39.8, 1.6, -2.6), 40) : sh(V(lerp(50, 52, ramp(s, b.wide19, b.E[19] + 1)), 8, 24), V(40, 15, -8), 56, {shake});
+    case 17: return s < b.cutN ? sh(V(-2.3, 1.6, -59.3), V(0.3, 1.1, -60.55), 50) : sh(V(-1.9, 1.95, -58.2), V(0.75, 1.35, -60.1), 48);
+    case 18: return s < b.grab - 0.2 ? sh(V(43.4, 1.8, 3.0), V(39.4, 1.5, -2.4), 46) : sh(V(38.4, 1.95, -0.45), V(39.8, 1.85, -2.6), 44);
+    case 19: return s < b.wide19 ? sh(V(38.5, 1.95, -0.5), V(39.8, 1.9, -2.6), 40) : sh(V(lerp(50, 52, ramp(s, b.wide19, b.E[19] + 1)), 8, 24), V(40, 15, -8), 56, {shake});
     case 20: return sh(V(39.5, 1.5, -2.0), V(39.3, 1.95, 0.6), 46);
     default: return sh(V(36.2, 1.4, 3.9), V(34.7, 1.6, 0.9), 40);
   }
@@ -458,18 +459,21 @@ export const BrickTower: React.FC<{episode: StoryEpisode; timing: Timing}> = ({e
   const capSize = cap ? Math.min(cap.hot ? 112 : 104, 860 / (Math.max(...cap.text.split(' ').map((x) => x.length)) * 0.68)) : 0;
   const pop = (t: number) => (s < t ? 0 : spring({frame: f - Math.round(t * FPS), fps: FPS, config: {damping: 11, stiffness: 240}}));
   const tobyHead = proj(c, V(-14.55, 1.62, 1.3));
+  // foley only, sparse and soft: one sound per story beat, nothing truncated (each plays to its natural end)
+  const brick = (t: number, v = 1): [string, number, number][] => [['pop', t, 0.22 * v], ['bt-thud', t + 0.03, 0.3 * v]];
   const sfx: [string, number, number][] = [
-    ...[0, 9, 18, 27, 36, 45, 54, 63, 72].map((t): [string, number, number] => ['ambience', t, 0.18]),
-    ['pop', b.b1, 0.7], ['knock', b.b1 + 0.02, 0.7], ['pop', b.b2, 0.7], ['knock', b.b2 + 0.02, 0.7], ['bt-thud', b.b2 + 0.08, 0.45],
-    ['whoosh', b.except, 0.4], ['whoosh', b.zero, 0.5], ['creak', b.L[3] + 0.4, 0.45], ['wind', b.L[4], 0.4], ['creak', b.crack, 0.8], ['bt-crumble', b.crack + 0.05, 0.6],
-    ['pop', b.d1, 0.8], ['knock', b.d1 + 0.02, 0.9], ['creak', b.d1 + 0.15, 0.6], ['pop', b.d2, 0.8], ['knock', b.d2 + 0.02, 0.9], ['creak', b.d2 + 0.15, 0.7],
-    ['bt-crumble', b.girl, 0.5], ['shine', b.girl + 0.05, 0.45],
-    ['crime-heart', b.L[13] - 0.75, 0.55], ['crime-heart', b.L[13] - 0.2, 0.6],
-    ['wind', b.L[15], 0.35], ['knock', b.fine + 0.35, 0.75], ['crime-heart', b.now + 0.6, 0.6], ['shine', b.now + 0.35, 0.4],
-    ['creak', b.L[16] + 0.3, 0.5], ['knock', b.n1, 0.7], ['knock', b.n2, 0.7],
-    ['bell', b.L[18] - 0.2, 0.45], ['creak', b.L[18] + 0.2, 0.8], ['crime-step', b.L[18] + 0.1, 0.4], ['crime-step', b.L[18] + 0.4, 0.4], ['bt-crumble', b.miloGone, 0.5], ['shine', b.miloGone + 0.05, 0.5],
-    ['bt-crumble', b.burst, 0.9], ['boom', b.burst + 0.02, 0.5], ['shine', b.burst + 0.1, 0.7], ['bt-crumble', b.burst + 0.5, 0.6],
-    ['scratch', b.scoot, 0.6], ['sting', b.turn + 0.35, 0.5],
+    ...brick(b.b1), ...brick(b.b2), ['knock', b.b2 + 0.1, 0.45], // the second brick bonks the first
+    ['whoosh', b.zero, 0.3],
+    ['crack', b.crack + 0.02, 0.35], ['bt-crumble', b.crack + 0.06, 0.3],
+    ...brick(b.d1, 1.2), ...brick(b.d2, 1.2), ['creak', b.d2 + 0.2, 0.22],
+    ['shine', b.girl + 0.05, 0.25],
+    ...brick(b.now + 0.3, 0.9),
+    ...brick(b.n1, 0.8), ...brick(b.n2, 0.8),
+    ['crime-step', b.L[18] + 0.05, 0.3], ['crime-step', b.L[18] + 0.35, 0.3], ['crime-step', b.L[18] + 0.65, 0.3],
+    ['shine', b.miloGone + 0.05, 0.3], ['bt-crumble', b.miloGone, 0.2],
+    ['bt-crumble', b.burst, 0.55], ['boom', b.burst + 0.02, 0.25], ['shine', b.burst + 0.15, 0.4],
+    ['whoosh', b.scoot, 0.25],
+    ['bt-thud', b.turn + 0.42, 0.45], // the hard cut to black
   ];
   return (
     <AbsoluteFill style={{background: '#000'}}>
@@ -494,7 +498,8 @@ export const BrickTower: React.FC<{episode: StoryEpisode; timing: Timing}> = ({e
       {s > b.burst && s < b.burst + 0.5 ? <div style={{position: 'absolute', inset: 0, background: '#fff4dc', opacity: 0.7 * (1 - (s - b.burst) / 0.5)}} /> : null}
       {s > b.turn + 0.42 ? <div style={{position: 'absolute', inset: 0, background: '#000'}} /> : null}
       {timing.lines.map((ln, k) => <Sequence key={k} from={Math.round(b.L[k] * FPS)}><Audio src={staticFile(ln.file)} /></Sequence>)}
-      {sfx.map(([file, t, v], k) => <Sequence key={`x${k}`} from={Math.max(0, Math.round(t * FPS))} durationInFrames={110}><Audio src={staticFile(`sfx/${file}.wav`)} volume={v} /></Sequence>)}
+      {sfx.map(([file, t, v], k) => <Sequence key={`x${k}`} from={Math.max(0, Math.round(t * FPS))}><Audio src={staticFile(`sfx/${file}.wav`)} volume={v} /></Sequence>)}
+      <Audio src={staticFile('sfx/ambience.wav')} loop volume={(fr) => { const t = fr / FPS; const night = (t >= b.L[15] && t < b.now) || (t >= b.L[17] && t < b.L[18]); return (night ? 0.05 : 0.12) * clamp01(t / 0.6) * clamp01((b.turn + 0.42 - t) / 0.1); }} />
     </AbsoluteFill>
   );
 };
