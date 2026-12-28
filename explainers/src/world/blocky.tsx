@@ -88,7 +88,7 @@ export const useBlockyKit = (o: Outfit) => useMemo(() => {
 const down = V(0, -1, 0);
 const aimQ = (dir: THREE.Vector3) => new THREE.Quaternion().setFromUnitVectors(down, dir.clone().normalize());
 
-export const Blocky: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: ReturnType<typeof useBlockyKit>; scale?: number}> = ({at, rotY = 0, pose, kit, scale = 1}) => {
+export const Blocky: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: ReturnType<typeof useBlockyKit>; scale?: number; cast?: boolean; head?: React.ReactNode; hand?: React.ReactNode}> = ({at, rotY = 0, pose, kit, scale = 1, cast = true, head, hand}) => {
   const {walk = 0, walkAmt = 0, wave = 0, t = 0, armsUp = 0, lean = 0, look = 0, nod = 0, blink = false, mood = 'smile', tear = 0} = pose;
   drawFace(kit.ctx, mood, blink, tear);
   kit.faceTex.needsUpdate = true;
@@ -109,33 +109,35 @@ export const Blocky: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit
     <group position={at} rotation={[0, rotY, 0]} scale={scale}>
       {[-1, 1].map((s) => (
         <group key={'l' + s} position={[0.5 * U * s, HIP + bob, 0]} rotation={[swing * s, 0, 0]}>
-          <mesh geometry={kit.limbG} material={kit.pants} position={[0, -U, 0]} castShadow receiveShadow />
+          <mesh geometry={kit.limbG} material={kit.pants} position={[0, -U, 0]} castShadow={cast} receiveShadow />
         </group>
       ))}
       <group position={[0, HIP + bob, 0]} rotation={[lean, 0, 0]}>
         <group position={[0, -HIP, 0]}>
-          <mesh geometry={kit.torsoG} material={kit.shirt} position={[0, 3 * U, 0]} castShadow receiveShadow />
+          <mesh geometry={kit.torsoG} material={kit.shirt} position={[0, 3 * U, 0]} castShadow={cast} receiveShadow />
           <mesh geometry={kit.box} material={kit.trim} position={[0, 3.93 * U, 0.02 * U]} scale={[1.1 * U, 0.16 * U, 0.9 * U]} />
           {arms.map((a) => (
             <group key={'a' + a.s} position={a.sh} quaternion={a.q}>
-              <mesh geometry={kit.limbG} material={kit.shirt} position={[0, -0.42 * U, 0]} scale={[1, 0.72, 1]} castShadow />
-              <mesh geometry={kit.handG} material={kit.skin} position={[0, -1.42 * U, 0]} castShadow />
+              <mesh geometry={kit.limbG} material={kit.shirt} position={[0, -0.42 * U, 0]} scale={[1, 0.72, 1]} castShadow={cast} />
+              <mesh geometry={kit.handG} material={kit.skin} position={[0, -1.42 * U, 0]} castShadow={cast} />
+              {a.s > 0 && hand ? <group position={[0, -1.55 * U, 0]}>{hand}</group> : null}
             </group>
           ))}
           <group position={[0, HEAD_Y, 0]} rotation={[nod, look, 0, 'YXZ']}>
-            <mesh geometry={kit.head} material={kit.skin} castShadow receiveShadow />
+            <mesh geometry={kit.head} material={kit.skin} castShadow={cast} receiveShadow />
             <mesh geometry={kit.faceGeo} material={kit.faceMat} renderOrder={3} />
-            {kit.beardM ? <mesh geometry={kit.box} material={kit.beardM} position={[0, -HH * 0.36, HR * 0.72]} scale={[HR * 1.5, HH * 0.32, HR * 0.6]} castShadow /> : null}
+            {kit.beardM ? <mesh geometry={kit.box} material={kit.beardM} position={[0, -HH * 0.36, HR * 0.72]} scale={[HR * 1.5, HH * 0.32, HR * 0.6]} castShadow={cast} /> : null}
             {kit.hairM ? (
               <>
-                <mesh geometry={kit.hairCap} material={kit.hairM} position={[0, HH * 0.42, -0.01]} castShadow />
-                <mesh geometry={kit.box} material={kit.hairM} position={[0, HH * 0.12, -HR * 0.62]} scale={[HR * 2.1, HH * 0.75, HR * 0.8]} castShadow />
-                {hs === 'quiff' ? <mesh geometry={kit.box} material={kit.hairM} position={[HR * 0.15, HH * 0.62, HR * 0.55]} rotation={[0.35, 0, -0.15]} scale={[HR * 1.3, HH * 0.24, HR * 0.55]} castShadow /> : null}
-                {hs === 'mop' ? [-1, 0, 1].map((k) => <mesh key={k} geometry={kit.box} material={kit.hairM!} position={[k * HR * 0.6, HH * 0.4, HR * 0.86]} rotation={[0.2, 0, k * 0.2]} scale={[HR * 0.62, HH * 0.3, HR * 0.3]} castShadow />) : null}
-                {hs === 'pigtails' ? [-1, 1].map((k) => <mesh key={k} geometry={kit.box} material={kit.hairM!} position={[k * HR * 1.15, -HH * 0.05, -HR * 0.1]} rotation={[0, 0, k * 0.25]} scale={[HR * 0.45, HH * 0.9, HR * 0.45]} castShadow />) : null}
-                {hs === 'bun' ? <mesh geometry={kit.box} material={kit.hairM} position={[0, HH * 0.78, -HR * 0.35]} rotation={[0.3, 0.6, 0]} scale={[HR * 0.75, HH * 0.42, HR * 0.75]} castShadow /> : null}
+                <mesh geometry={kit.hairCap} material={kit.hairM} position={[0, HH * 0.42, -0.01]} castShadow={cast} />
+                <mesh geometry={kit.box} material={kit.hairM} position={[0, HH * 0.12, -HR * 0.62]} scale={[HR * 2.1, HH * 0.75, HR * 0.8]} castShadow={cast} />
+                {hs === 'quiff' ? <mesh geometry={kit.box} material={kit.hairM} position={[HR * 0.15, HH * 0.62, HR * 0.55]} rotation={[0.35, 0, -0.15]} scale={[HR * 1.3, HH * 0.24, HR * 0.55]} castShadow={cast} /> : null}
+                {hs === 'mop' ? [-1, 0, 1].map((k) => <mesh key={k} geometry={kit.box} material={kit.hairM!} position={[k * HR * 0.6, HH * 0.4, HR * 0.86]} rotation={[0.2, 0, k * 0.2]} scale={[HR * 0.62, HH * 0.3, HR * 0.3]} castShadow={cast} />) : null}
+                {hs === 'pigtails' ? [-1, 1].map((k) => <mesh key={k} geometry={kit.box} material={kit.hairM!} position={[k * HR * 1.15, -HH * 0.05, -HR * 0.1]} rotation={[0, 0, k * 0.25]} scale={[HR * 0.45, HH * 0.9, HR * 0.45]} castShadow={cast} />) : null}
+                {hs === 'bun' ? <mesh geometry={kit.box} material={kit.hairM} position={[0, HH * 0.78, -HR * 0.35]} rotation={[0.3, 0.6, 0]} scale={[HR * 0.75, HH * 0.42, HR * 0.75]} castShadow={cast} /> : null}
               </>
             ) : null}
+            {head}
           </group>
         </group>
       </group>
