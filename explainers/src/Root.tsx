@@ -138,6 +138,9 @@ import printEp from '../episodes/fingerprint.json';
 import printTiming from '../episodes/fingerprint.timing.json';
 import bloodEp from '../episodes/blood-spatter.json';
 import bloodTiming from '../episodes/blood-spatter.timing.json';
+import {Blood2} from './blood/Blood2';
+import blood2Ep from '../episodes/blood-spatter-2.json';
+import blood2Timing from '../episodes/blood-spatter-2.timing.json';
 import {Horde} from './horde/Horde';
 import {totalFrames as hordeFrames, HordeEpisode} from './horde/timeline';
 import gorillaEp from '../episodes/gorilla-vs-100-men.json';
@@ -542,6 +545,15 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{episode: bloodEp as StoryEpisode, timing: bloodTiming as FightTiming}}
       durationInFrames={storyFrames(bloodEp as StoryEpisode, bloodTiming as FightTiming)}
+    />
+    <Composition
+      id="BloodSpatter2"
+      component={Blood2}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{episode: blood2Ep as StoryEpisode, timing: blood2Timing as FightTiming}}
+      durationInFrames={storyFrames(blood2Ep as StoryEpisode, blood2Timing as FightTiming)}
     />
     <Composition
       id="StoryWojtek"

@@ -1,0 +1,38 @@
+{
+  "id": "blood-spatter-2",
+  "title": "Dexter blood spatter 2: how did they die?",
+  "engine": "gemini-cast",
+  "cast": {
+    "main": {
+      "voice": "Algenib",
+      "style": "Say like a gravelly, tired detective telling a friend a creepy case, natural and conversational, at a brisk pace: ",
+      "tempo": 1.1,
+      "gain": 0
+    }
+  },
+  "hot": ["dexter", "die", "round", "tail", "mist", "gunshot", "blow", "drips", "after", "zigzag", "heartbeat", "turn", "a", "tiny", "millimeter", "b", "spot", "head", "standing", "cough", "bubbles", "none"],
+  "lines": [
+    {"text": "Dexter can look at blood on a wall and know how someone died. Learn the code, then you try.", "scene": "wall", "chapter": "BLOOD SPATTER 102", "note": "",
+      "events": [{"cue": "wall", "kind": "wall"}, {"cue": "code", "kind": "wipe"}]},
+    {"text": "Round drops fell straight down. Long ones hit at an angle, and the tail points where they flew.", "scene": "wall", "chapter": "1 · SHAPE", "note": "",
+      "events": [{"cue": "Round", "kind": "round"}, {"cue": "Long", "kind": "long"}, {"cue": "tail", "kind": "tail"}]},
+    {"text": "Fine mist, under a millimeter? Usually a gunshot.", "scene": "wall", "chapter": "2 · MIST", "note": "", "pause": 0.2,
+      "events": [{"cue": "mist", "kind": "mist"}, {"cue": "gunshot", "kind": "gun"}]},
+    {"text": "Bigger drops, sprayed from one spot? A heavy blow.", "scene": "wall", "chapter": "3 · SPRAY", "note": "", "pause": 0.2,
+      "events": [{"cue": "Bigger", "kind": "spray"}, {"cue": "blow", "kind": "blow"}]},
+    {"text": "Big round drops on the floor? Drips. They fall from a wound after the attack.", "scene": "wall", "chapter": "4 · DRIPS", "note": "new lesson; it is the key to the decoy in the test", "pause": 0.2,
+      "events": [{"cue": "Big", "kind": "drip"}, {"cue": "Drips", "kind": "dripname"}, {"cue": "after", "kind": "after"}]},
+    {"text": "And zigzag waves are an artery. One wave per heartbeat.", "scene": "wall", "chapter": "5 · ZIGZAG", "note": "", "pause": 0.2,
+      "events": [{"cue": "zigzag", "kind": "zig"}, {"cue": "heartbeat", "kind": "beat"}]},
+    {"text": "Your turn. How did this person die?", "scene": "wall", "chapter": "YOUR TURN", "note": "decoy: the big drips look like a heavy blow (B); the key is the fine mist cloud", "pause": 0.3,
+      "events": [{"cue": "turn", "kind": "test"}, {"cue": "die", "kind": "ask"}]},
+    {"text": "It's A, a gunshot. Every tiny dot here is under a millimeter.", "scene": "wall", "chapter": "THE ANSWER", "note": "", "pause": 6.0,
+      "events": [{"cue": "A", "kind": "answer"}, {"cue": "tiny", "kind": "lens"}, {"cue": "millimeter", "kind": "mm"}]},
+    {"text": "Picked B? Those big drops are just drips on the floor. They fell after the shot.", "scene": "wall", "chapter": "THE TRAP", "note": "", "pause": 0.2,
+      "events": [{"cue": "B", "kind": "b"}, {"cue": "drips", "kind": "drips"}, {"cue": "fell", "kind": "ran"}]},
+    {"text": "And every tail points back to one spot, at head height. They were standing.", "scene": "wall", "chapter": "WHERE?", "note": "", "pause": 0.2,
+      "events": [{"cue": "every", "kind": "strings"}, {"cue": "spot", "kind": "origin"}, {"cue": "head", "kind": "head"}, {"cue": "standing", "kind": "stood"}]},
+    {"text": "On TV, mist always means a gun. But a cough can make mist too. The clue is tiny bubbles, and this wall has none.", "scene": "wall", "chapter": "TV VS REAL", "note": "James, Kish & Sutton, Principles of Bloodstain Pattern Analysis (2005): expirated blood can resemble gunshot mist; air bubbles (vacuoles) tell them apart", "pause": 0.3,
+      "events": [{"cue": "TV", "kind": "tv"}, {"cue": "cough", "kind": "cough"}, {"cue": "bubbles", "kind": "bubbles"}, {"cue": "none", "kind": "none"}]}
+  ]
+}
