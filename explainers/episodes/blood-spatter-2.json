@@ -6,7 +6,7 @@
     "main": {
       "voice": "Algenib",
       "style": "Say like a gravelly, tired detective telling a friend a creepy case, natural and conversational, at a brisk pace: ",
-      "tempo": 1.1,
+      "tempo": 1.0,
       "gain": 0
     }
   },
