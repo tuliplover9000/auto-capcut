@@ -1,0 +1,101 @@
+{
+  "id": "blood-age-fix",
+  "title": "Dexter blood spatter 3: how old is the blood?",
+  "engine": "gemini-cast",
+  "cast": {
+    "main": {
+      "voice": "Algenib",
+      "style": "Say like a gravelly, tired detective telling a friend a creepy case, natural and conversational, at a brisk pace: ",
+      "tempo": 1.0,
+      "gain": 0
+    }
+  },
+  "hot": [
+    "dexter",
+    "old",
+    "blood",
+    "red",
+    "darker",
+    "brown",
+    "edge",
+    "first",
+    "tiny",
+    "minutes",
+    "pool",
+    "hours",
+    "turn",
+    "b",
+    "dry",
+    "a",
+    "c",
+    "days",
+    "wipe",
+    "skeleton",
+    "clean"
+  ],
+  "lines": [
+    {
+      "text": "Fresh blood is bright red. As it dries, it turns dark red, and then brown.",
+      "scene": "floor",
+      "chapter": "1 · COLOR",
+      "note": "hemoglobin oxidises: oxy -> met -> hemichrome, red -> brown (Bremmer et al. 2011, PLoS ONE)",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "bright",
+          "kind": "fresh"
+        },
+        {
+          "cue": "dark",
+          "kind": "dark"
+        },
+        {
+          "cue": "brown",
+          "kind": "brown"
+        }
+      ]
+    },
+    {
+      "text": "It's B. Hours. This big pool already has a dry, dark edge.",
+      "scene": "floor",
+      "chapter": "THE ANSWER",
+      "note": "",
+      "pause": 6.0,
+      "events": [
+        {
+          "cue": "B",
+          "kind": "answer"
+        },
+        {
+          "cue": "edge",
+          "kind": "lens"
+        }
+      ]
+    },
+    {
+      "text": "Last one. If someone wipes half-dry blood, the edge stays behind. A skeleton stain. It means they came back to clean.",
+      "scene": "floor",
+      "chapter": "SKELETON STAIN",
+      "note": "dried blood keeps its outline, wet blood smears (EBSCO); 'skeletonized' bloodstain, SWGSTAIN terminology",
+      "pause": 0.3,
+      "events": [
+        {
+          "cue": "wipes",
+          "kind": "cloth"
+        },
+        {
+          "cue": "stays",
+          "kind": "ring2"
+        },
+        {
+          "cue": "skeleton",
+          "kind": "skel"
+        },
+        {
+          "cue": "clean",
+          "kind": "clean"
+        }
+      ]
+    }
+  ]
+}

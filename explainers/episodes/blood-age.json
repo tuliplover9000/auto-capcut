@@ -1,0 +1,218 @@
+{
+  "id": "blood-age",
+  "title": "Dexter blood spatter 3: how old is the blood?",
+  "engine": "gemini-cast",
+  "cast": {
+    "main": {
+      "voice": "Algenib",
+      "style": "Say like a gravelly, tired detective telling a friend a creepy case, natural and conversational, at a brisk pace: ",
+      "tempo": 1.0,
+      "gain": 0
+    }
+  },
+  "hot": [
+    "dexter",
+    "old",
+    "blood",
+    "red",
+    "darker",
+    "brown",
+    "edge",
+    "first",
+    "tiny",
+    "minutes",
+    "pool",
+    "hours",
+    "turn",
+    "b",
+    "dry",
+    "a",
+    "c",
+    "days",
+    "wipe",
+    "skeleton",
+    "clean"
+  ],
+  "lines": [
+    {
+      "text": "Dexter can tell how old blood is, just by looking. Learn the code, then you try.",
+      "scene": "floor",
+      "chapter": "HOW OLD IS THE BLOOD?",
+      "note": "",
+      "events": [
+        {
+          "cue": "looking",
+          "kind": "look"
+        },
+        {
+          "cue": "code",
+          "kind": "wipe"
+        }
+      ]
+    },
+    {
+      "text": "Fresh blood is bright red. As it dries, it turns dark red, and then brown.",
+      "scene": "floor",
+      "chapter": "1 · COLOR",
+      "note": "hemoglobin oxidises: oxy -> met -> hemichrome, red -> brown (Bremmer et al. 2011, PLoS ONE)",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "bright",
+          "kind": "fresh"
+        },
+        {
+          "cue": "dark",
+          "kind": "dark"
+        },
+        {
+          "cue": "brown",
+          "kind": "brown"
+        }
+      ]
+    },
+    {
+      "text": "And it dries from the edge in. The edge goes dark first.",
+      "scene": "floor",
+      "chapter": "2 · EDGE",
+      "note": "drying is centripetal: periphery first (EBSCO Research Starters, Blood residue and bloodstains)",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "dries",
+          "kind": "ring"
+        },
+        {
+          "cue": "first",
+          "kind": "first"
+        }
+      ]
+    },
+    {
+      "text": "A tiny drop dries in minutes. A big pool takes hours.",
+      "scene": "floor",
+      "chapter": "3 · SIZE",
+      "note": "rule of thumb; heat, air flow and surface change it",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "tiny",
+          "kind": "tiny"
+        },
+        {
+          "cue": "minutes",
+          "kind": "min"
+        },
+        {
+          "cue": "pool",
+          "kind": "pool"
+        },
+        {
+          "cue": "hours",
+          "kind": "hrs"
+        }
+      ]
+    },
+    {
+      "text": "Your turn. How long ago did this happen?",
+      "scene": "floor",
+      "chapter": "YOUR TURN",
+      "note": "decoy: the red wet middle reads as 'minutes' (A); the key is the thick dry dark rim on a BIG pool",
+      "pause": 0.3,
+      "events": [
+        {
+          "cue": "turn",
+          "kind": "test"
+        },
+        {
+          "cue": "happen",
+          "kind": "ask"
+        }
+      ]
+    },
+    {
+      "text": "It's B. Hours. This big pool already has a dry, dark edge.",
+      "scene": "floor",
+      "chapter": "THE ANSWER",
+      "note": "",
+      "pause": 6.0,
+      "events": [
+        {
+          "cue": "B",
+          "kind": "answer"
+        },
+        {
+          "cue": "edge",
+          "kind": "lens"
+        }
+      ]
+    },
+    {
+      "text": "Picked A? The middle is still red, but a pool this big stays wet for hours.",
+      "scene": "floor",
+      "chapter": "THE TRAP",
+      "note": "",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "A",
+          "kind": "a"
+        },
+        {
+          "cue": "middle",
+          "kind": "mid"
+        },
+        {
+          "cue": "big",
+          "kind": "big"
+        }
+      ]
+    },
+    {
+      "text": "Picked C? After days, the whole pool would be dry and brown.",
+      "scene": "floor",
+      "chapter": "NOT DAYS",
+      "note": "",
+      "pause": 0.2,
+      "events": [
+        {
+          "cue": "C",
+          "kind": "c"
+        },
+        {
+          "cue": "days",
+          "kind": "days"
+        },
+        {
+          "cue": "brown",
+          "kind": "allbrown"
+        }
+      ]
+    },
+    {
+      "text": "If someone wipes half-dry blood, the edge stays behind. A skeleton stain. It means they came back to clean.",
+      "scene": "floor",
+      "chapter": "SKELETON STAIN",
+      "note": "dried blood keeps its outline, wet blood smears (EBSCO); 'skeletonized' bloodstain, SWGSTAIN terminology",
+      "pause": 0.3,
+      "events": [
+        {
+          "cue": "wipes",
+          "kind": "cloth"
+        },
+        {
+          "cue": "stays",
+          "kind": "ring2"
+        },
+        {
+          "cue": "skeleton",
+          "kind": "skel"
+        },
+        {
+          "cue": "clean",
+          "kind": "clean"
+        }
+      ]
+    }
+  ]
+}

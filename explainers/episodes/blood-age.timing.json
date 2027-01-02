@@ -1,0 +1,673 @@
+{
+ "lines": [
+  {
+   "file": "narration/blood-age/line_0.wav",
+   "duration": 5.566,
+   "words": [
+    {
+     "text": "Dexter",
+     "start": 0.0,
+     "end": 0.48
+    },
+    {
+     "text": "can",
+     "start": 0.48,
+     "end": 0.7
+    },
+    {
+     "text": "tell",
+     "start": 0.7,
+     "end": 0.98
+    },
+    {
+     "text": "how",
+     "start": 0.98,
+     "end": 1.26
+    },
+    {
+     "text": "old",
+     "start": 1.26,
+     "end": 1.64
+    },
+    {
+     "text": "blood",
+     "start": 1.64,
+     "end": 1.94
+    },
+    {
+     "text": "is",
+     "start": 1.94,
+     "end": 2.38
+    },
+    {
+     "text": "just",
+     "start": 2.62,
+     "end": 2.82
+    },
+    {
+     "text": "by",
+     "start": 2.82,
+     "end": 3.0
+    },
+    {
+     "text": "looking",
+     "start": 3.0,
+     "end": 3.3
+    },
+    {
+     "text": "Learn",
+     "start": 3.76,
+     "end": 3.86
+    },
+    {
+     "text": "the",
+     "start": 3.86,
+     "end": 4.02
+    },
+    {
+     "text": "code",
+     "start": 4.02,
+     "end": 4.36
+    },
+    {
+     "text": "then",
+     "start": 4.36,
+     "end": 4.86
+    },
+    {
+     "text": "you",
+     "start": 4.86,
+     "end": 5.02
+    },
+    {
+     "text": "try",
+     "start": 5.02,
+     "end": 5.3
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/blood-age/line_1.wav",
+   "duration": 5.383,
+   "words": [
+    {
+     "text": "Fresh",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "text": "blood",
+     "start": 0.4,
+     "end": 0.8
+    },
+    {
+     "text": "is",
+     "start": 0.8,
+     "end": 1.02
+    },
+    {
+     "text": "bright",
+     "start": 1.02,
+     "end": 1.28
+    },
+    {
+     "text": "red",
+     "start": 1.28,
+     "end": 1.66
+    },
+    {
+     "text": "As",
+     "start": 2.18,
+     "end": 2.26
+    },
+    {
+     "text": "it",
+     "start": 2.26,
+     "end": 2.4
+    },
+    {
+     "text": "dries",
+     "start": 2.4,
+     "end": 2.76
+    },
+    {
+     "text": "it",
+     "start": 2.76,
+     "end": 3.02
+    },
+    {
+     "text": "turns",
+     "start": 3.02,
+     "end": 3.26
+    },
+    {
+     "text": "dark",
+     "start": 3.26,
+     "end": 3.64
+    },
+    {
+     "text": "red",
+     "start": 3.64,
+     "end": 4.06
+    },
+    {
+     "text": "and",
+     "start": 4.06,
+     "end": 4.54
+    },
+    {
+     "text": "then",
+     "start": 4.54,
+     "end": 4.7
+    },
+    {
+     "text": "brown",
+     "start": 4.7,
+     "end": 5.08
+    }
+   ],
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/blood-age/line_2.wav",
+   "duration": 3.505,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "text": "it",
+     "start": 0.18,
+     "end": 0.24
+    },
+    {
+     "text": "dries",
+     "start": 0.24,
+     "end": 0.52
+    },
+    {
+     "text": "from",
+     "start": 0.52,
+     "end": 0.7
+    },
+    {
+     "text": "the",
+     "start": 0.7,
+     "end": 0.88
+    },
+    {
+     "text": "edge",
+     "start": 0.88,
+     "end": 1.18
+    },
+    {
+     "text": "in",
+     "start": 1.18,
+     "end": 1.52
+    },
+    {
+     "text": "The",
+     "start": 1.92,
+     "end": 2.0
+    },
+    {
+     "text": "edge",
+     "start": 2.0,
+     "end": 2.38
+    },
+    {
+     "text": "goes",
+     "start": 2.38,
+     "end": 2.58
+    },
+    {
+     "text": "dark",
+     "start": 2.58,
+     "end": 2.84
+    },
+    {
+     "text": "first",
+     "start": 2.84,
+     "end": 3.14
+    }
+   ],
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/blood-age/line_3.wav",
+   "duration": 3.427,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "text": "tiny",
+     "start": 0.14,
+     "end": 0.42
+    },
+    {
+     "text": "drop",
+     "start": 0.42,
+     "end": 0.68
+    },
+    {
+     "text": "dries",
+     "start": 0.68,
+     "end": 0.98
+    },
+    {
+     "text": "in",
+     "start": 0.98,
+     "end": 1.2
+    },
+    {
+     "text": "minutes",
+     "start": 1.2,
+     "end": 1.52
+    },
+    {
+     "text": "A",
+     "start": 1.88,
+     "end": 1.98
+    },
+    {
+     "text": "big",
+     "start": 1.98,
+     "end": 2.16
+    },
+    {
+     "text": "pool",
+     "start": 2.16,
+     "end": 2.46
+    },
+    {
+     "text": "takes",
+     "start": 2.46,
+     "end": 2.74
+    },
+    {
+     "text": "hours",
+     "start": 2.74,
+     "end": 3.1
+    }
+   ],
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/blood-age/line_4.wav",
+   "duration": 2.223,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "turn",
+     "start": 0.22,
+     "end": 0.5
+    },
+    {
+     "text": "How",
+     "start": 0.82,
+     "end": 0.96
+    },
+    {
+     "text": "long",
+     "start": 0.96,
+     "end": 1.1
+    },
+    {
+     "text": "ago",
+     "start": 1.1,
+     "end": 1.36
+    },
+    {
+     "text": "did",
+     "start": 1.36,
+     "end": 1.48
+    },
+    {
+     "text": "this",
+     "start": 1.48,
+     "end": 1.66
+    },
+    {
+     "text": "happen",
+     "start": 1.66,
+     "end": 1.98
+    }
+   ],
+   "pauseBefore": 0.3
+  },
+  {
+   "file": "narration/blood-age/line_5.wav",
+   "duration": 4.646,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "text": "B",
+     "start": 0.32,
+     "end": 0.54
+    },
+    {
+     "text": "Hours",
+     "start": 0.94,
+     "end": 1.26
+    },
+    {
+     "text": "This",
+     "start": 1.74,
+     "end": 1.9
+    },
+    {
+     "text": "big",
+     "start": 1.9,
+     "end": 2.14
+    },
+    {
+     "text": "pool",
+     "start": 2.14,
+     "end": 2.46
+    },
+    {
+     "text": "already",
+     "start": 2.46,
+     "end": 2.78
+    },
+    {
+     "text": "has",
+     "start": 2.78,
+     "end": 3.1
+    },
+    {
+     "text": "a",
+     "start": 3.1,
+     "end": 3.22
+    },
+    {
+     "text": "dry",
+     "start": 3.22,
+     "end": 3.5
+    },
+    {
+     "text": "dark",
+     "start": 3.5,
+     "end": 3.9
+    },
+    {
+     "text": "edge",
+     "start": 3.9,
+     "end": 4.36
+    }
+   ],
+   "pauseBefore": 6.0
+  },
+  {
+   "file": "narration/blood-age/line_6.wav",
+   "duration": 4.332,
+   "words": [
+    {
+     "text": "Picked",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "text": "A",
+     "start": 0.3,
+     "end": 0.52
+    },
+    {
+     "text": "The",
+     "start": 0.86,
+     "end": 0.94
+    },
+    {
+     "text": "middle",
+     "start": 0.94,
+     "end": 1.16
+    },
+    {
+     "text": "is",
+     "start": 1.16,
+     "end": 1.34
+    },
+    {
+     "text": "still",
+     "start": 1.34,
+     "end": 1.54
+    },
+    {
+     "text": "red",
+     "start": 1.54,
+     "end": 1.82
+    },
+    {
+     "text": "but",
+     "start": 2.2,
+     "end": 2.28
+    },
+    {
+     "text": "a",
+     "start": 2.28,
+     "end": 2.36
+    },
+    {
+     "text": "pool",
+     "start": 2.36,
+     "end": 2.56
+    },
+    {
+     "text": "this",
+     "start": 2.56,
+     "end": 2.76
+    },
+    {
+     "text": "big",
+     "start": 2.76,
+     "end": 2.98
+    },
+    {
+     "text": "stays",
+     "start": 2.98,
+     "end": 3.32
+    },
+    {
+     "text": "wet",
+     "start": 3.32,
+     "end": 3.54
+    },
+    {
+     "text": "for",
+     "start": 3.54,
+     "end": 3.76
+    },
+    {
+     "text": "hours",
+     "start": 3.76,
+     "end": 4.04
+    }
+   ],
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/blood-age/line_7.wav",
+   "duration": 3.545,
+   "words": [
+    {
+     "text": "Picked",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "text": "C",
+     "start": 0.28,
+     "end": 0.88
+    },
+    {
+     "text": "After",
+     "start": 0.88,
+     "end": 1.1
+    },
+    {
+     "text": "days",
+     "start": 1.1,
+     "end": 1.44
+    },
+    {
+     "text": "the",
+     "start": 1.44,
+     "end": 1.74
+    },
+    {
+     "text": "whole",
+     "start": 1.74,
+     "end": 1.9
+    },
+    {
+     "text": "pool",
+     "start": 1.9,
+     "end": 2.18
+    },
+    {
+     "text": "would",
+     "start": 2.18,
+     "end": 2.38
+    },
+    {
+     "text": "be",
+     "start": 2.38,
+     "end": 2.48
+    },
+    {
+     "text": "dry",
+     "start": 2.48,
+     "end": 2.78
+    },
+    {
+     "text": "and",
+     "start": 2.78,
+     "end": 2.98
+    },
+    {
+     "text": "brown",
+     "start": 2.98,
+     "end": 3.24
+    }
+   ],
+   "pauseBefore": 0.2
+  },
+  {
+   "file": "narration/blood-age/line_8.wav",
+   "duration": 6.967,
+   "words": [
+    {
+     "text": "If",
+     "start": 0.06,
+     "end": 0.14
+    },
+    {
+     "text": "someone",
+     "start": 0.14,
+     "end": 0.44
+    },
+    {
+     "text": "wipes",
+     "start": 0.44,
+     "end": 0.8
+    },
+    {
+     "text": "half-dry",
+     "start": 0.8,
+     "end": 1.34
+    },
+    {
+     "text": "blood",
+     "start": 1.34,
+     "end": 1.68
+    },
+    {
+     "text": "the",
+     "start": 2.18,
+     "end": 2.3
+    },
+    {
+     "text": "edge",
+     "start": 2.3,
+     "end": 2.6
+    },
+    {
+     "text": "stays",
+     "start": 2.6,
+     "end": 2.84
+    },
+    {
+     "text": "behind",
+     "start": 2.84,
+     "end": 3.28
+    },
+    {
+     "text": "A",
+     "start": 3.28,
+     "end": 3.86
+    },
+    {
+     "text": "skeleton",
+     "start": 3.86,
+     "end": 4.26
+    },
+    {
+     "text": "stain",
+     "start": 4.26,
+     "end": 4.72
+    },
+    {
+     "text": "It",
+     "start": 5.1,
+     "end": 5.26
+    },
+    {
+     "text": "means",
+     "start": 5.26,
+     "end": 5.46
+    },
+    {
+     "text": "they",
+     "start": 5.46,
+     "end": 5.7
+    },
+    {
+     "text": "came",
+     "start": 5.7,
+     "end": 5.88
+    },
+    {
+     "text": "back",
+     "start": 5.88,
+     "end": 6.16
+    },
+    {
+     "text": "to",
+     "start": 6.16,
+     "end": 6.34
+    },
+    {
+     "text": "clean",
+     "start": 6.34,
+     "end": 6.64
+    }
+   ],
+   "pauseBefore": 0.3
+  }
+ ],
+ "flow": true
+}
