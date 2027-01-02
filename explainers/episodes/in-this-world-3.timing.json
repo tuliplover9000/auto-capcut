@@ -1,0 +1,1070 @@
+{
+ "lines": [
+  {
+   "file": "narration/in-this-world-3/line_0.wav",
+   "duration": 4.198,
+   "words": [
+    {
+     "text": "In",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "this",
+     "start": 0.22,
+     "end": 0.5
+    },
+    {
+     "text": "world",
+     "start": 0.5,
+     "end": 0.82
+    },
+    {
+     "text": "your",
+     "start": 1.14,
+     "end": 1.22
+    },
+    {
+     "text": "window",
+     "start": 1.22,
+     "end": 1.56
+    },
+    {
+     "text": "lights",
+     "start": 1.56,
+     "end": 1.86
+    },
+    {
+     "text": "up",
+     "start": 1.86,
+     "end": 2.1
+    },
+    {
+     "text": "when",
+     "start": 2.1,
+     "end": 2.32
+    },
+    {
+     "text": "someone",
+     "start": 2.32,
+     "end": 2.7
+    },
+    {
+     "text": "who",
+     "start": 2.7,
+     "end": 2.88
+    },
+    {
+     "text": "lives",
+     "start": 2.88,
+     "end": 3.06
+    },
+    {
+     "text": "with",
+     "start": 3.06,
+     "end": 3.26
+    },
+    {
+     "text": "you",
+     "start": 3.26,
+     "end": 3.44
+    },
+    {
+     "text": "loves",
+     "start": 3.44,
+     "end": 3.74
+    },
+    {
+     "text": "you",
+     "start": 3.74,
+     "end": 4.06
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_1.wav",
+   "duration": 2.435,
+   "words": [
+    {
+     "text": "At",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "text": "sunset",
+     "start": 0.18,
+     "end": 0.62
+    },
+    {
+     "text": "the",
+     "start": 0.96,
+     "end": 1.06
+    },
+    {
+     "text": "whole",
+     "start": 1.06,
+     "end": 1.3
+    },
+    {
+     "text": "town",
+     "start": 1.3,
+     "end": 1.62
+    },
+    {
+     "text": "glows",
+     "start": 1.62,
+     "end": 2.28
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_2.wav",
+   "duration": 4.838,
+   "words": [
+    {
+     "text": "I'm",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "text": "Nora",
+     "start": 0.24,
+     "end": 0.44
+    },
+    {
+     "text": "I",
+     "start": 0.8,
+     "end": 0.86
+    },
+    {
+     "text": "moved",
+     "start": 0.86,
+     "end": 1.06
+    },
+    {
+     "text": "in",
+     "start": 1.06,
+     "end": 1.22
+    },
+    {
+     "text": "with",
+     "start": 1.22,
+     "end": 1.38
+    },
+    {
+     "text": "Uncle",
+     "start": 1.38,
+     "end": 1.62
+    },
+    {
+     "text": "Walt",
+     "start": 1.62,
+     "end": 1.9
+    },
+    {
+     "text": "a",
+     "start": 1.9,
+     "end": 2.08
+    },
+    {
+     "text": "year",
+     "start": 2.08,
+     "end": 2.26
+    },
+    {
+     "text": "ago",
+     "start": 2.26,
+     "end": 2.5
+    },
+    {
+     "text": "My",
+     "start": 2.86,
+     "end": 2.98
+    },
+    {
+     "text": "window",
+     "start": 2.98,
+     "end": 3.3
+    },
+    {
+     "text": "has",
+     "start": 3.3,
+     "end": 3.56
+    },
+    {
+     "text": "been",
+     "start": 3.56,
+     "end": 3.7
+    },
+    {
+     "text": "dark",
+     "start": 3.7,
+     "end": 3.94
+    },
+    {
+     "text": "ever",
+     "start": 3.94,
+     "end": 4.24
+    },
+    {
+     "text": "since",
+     "start": 4.24,
+     "end": 4.46
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_3.wav",
+   "duration": 3.72,
+   "words": [
+    {
+     "text": "Tonight",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "text": "is",
+     "start": 0.3,
+     "end": 0.58
+    },
+    {
+     "text": "the",
+     "start": 0.58,
+     "end": 0.68
+    },
+    {
+     "text": "Window",
+     "start": 0.68,
+     "end": 0.9
+    },
+    {
+     "text": "Walk",
+     "start": 0.9,
+     "end": 1.26
+    },
+    {
+     "text": "The",
+     "start": 1.48,
+     "end": 1.6
+    },
+    {
+     "text": "whole",
+     "start": 1.6,
+     "end": 1.8
+    },
+    {
+     "text": "street",
+     "start": 1.8,
+     "end": 2.16
+    },
+    {
+     "text": "walks",
+     "start": 2.16,
+     "end": 2.44
+    },
+    {
+     "text": "past",
+     "start": 2.44,
+     "end": 2.78
+    },
+    {
+     "text": "and",
+     "start": 2.78,
+     "end": 3.14
+    },
+    {
+     "text": "looks",
+     "start": 3.14,
+     "end": 3.34
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_4.wav",
+   "duration": 2.582,
+   "words": [
+    {
+     "text": "Oh",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "text": "Nora",
+     "start": 0.56,
+     "end": 1.24
+    },
+    {
+     "text": "Is",
+     "start": 1.62,
+     "end": 1.76
+    },
+    {
+     "text": "anyone",
+     "start": 1.76,
+     "end": 2.02
+    },
+    {
+     "text": "even",
+     "start": 2.02,
+     "end": 2.32
+    },
+    {
+     "text": "home",
+     "start": 2.32,
+     "end": 2.52
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_5.wav",
+   "duration": 3.38,
+   "words": [
+    {
+     "text": "That's",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "text": "Kai",
+     "start": 0.32,
+     "end": 0.5
+    },
+    {
+     "text": "His",
+     "start": 0.88,
+     "end": 0.98
+    },
+    {
+     "text": "window",
+     "start": 0.98,
+     "end": 1.24
+    },
+    {
+     "text": "is",
+     "start": 1.24,
+     "end": 1.44
+    },
+    {
+     "text": "so",
+     "start": 1.44,
+     "end": 1.68
+    },
+    {
+     "text": "bright",
+     "start": 1.68,
+     "end": 1.98
+    },
+    {
+     "text": "he",
+     "start": 1.98,
+     "end": 2.2
+    },
+    {
+     "text": "sleeps",
+     "start": 2.2,
+     "end": 2.48
+    },
+    {
+     "text": "in",
+     "start": 2.48,
+     "end": 2.66
+    },
+    {
+     "text": "sunglasses",
+     "start": 2.66,
+     "end": 2.98
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_6.wav",
+   "duration": 4.967,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.0,
+     "end": 0.5
+    },
+    {
+     "text": "Mrs",
+     "start": 0.5,
+     "end": 0.72
+    },
+    {
+     "text": "Pim",
+     "start": 0.72,
+     "end": 1.08
+    },
+    {
+     "text": "lives",
+     "start": 1.08,
+     "end": 1.3
+    },
+    {
+     "text": "with",
+     "start": 1.3,
+     "end": 1.52
+    },
+    {
+     "text": "fourteen",
+     "start": 1.52,
+     "end": 1.98
+    },
+    {
+     "text": "cats",
+     "start": 1.98,
+     "end": 2.38
+    },
+    {
+     "text": "Her",
+     "start": 2.94,
+     "end": 3.1
+    },
+    {
+     "text": "window",
+     "start": 3.1,
+     "end": 3.36
+    },
+    {
+     "text": "is",
+     "start": 3.36,
+     "end": 3.58
+    },
+    {
+     "text": "basically",
+     "start": 3.58,
+     "end": 4.0
+    },
+    {
+     "text": "a",
+     "start": 4.0,
+     "end": 4.18
+    },
+    {
+     "text": "lighthouse",
+     "start": 4.18,
+     "end": 4.46
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_7.wav",
+   "duration": 4.882,
+   "words": [
+    {
+     "text": "Uncle",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "text": "Walt",
+     "start": 0.32,
+     "end": 0.58
+    },
+    {
+     "text": "doesn't",
+     "start": 0.58,
+     "end": 0.98
+    },
+    {
+     "text": "say",
+     "start": 0.98,
+     "end": 1.2
+    },
+    {
+     "text": "much",
+     "start": 1.2,
+     "end": 1.44
+    },
+    {
+     "text": "He",
+     "start": 1.82,
+     "end": 1.98
+    },
+    {
+     "text": "just",
+     "start": 1.98,
+     "end": 2.16
+    },
+    {
+     "text": "makes",
+     "start": 2.16,
+     "end": 2.48
+    },
+    {
+     "text": "my",
+     "start": 2.48,
+     "end": 2.74
+    },
+    {
+     "text": "lunch",
+     "start": 2.74,
+     "end": 2.92
+    },
+    {
+     "text": "every",
+     "start": 2.92,
+     "end": 3.24
+    },
+    {
+     "text": "day",
+     "start": 3.24,
+     "end": 3.46
+    },
+    {
+     "text": "Crusts",
+     "start": 3.78,
+     "end": 4.26
+    },
+    {
+     "text": "cut",
+     "start": 4.26,
+     "end": 4.38
+    },
+    {
+     "text": "off",
+     "start": 4.38,
+     "end": 4.72
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_8.wav",
+   "duration": 1.557,
+   "words": [
+    {
+     "text": "Crusts",
+     "start": 0.0,
+     "end": 0.78
+    },
+    {
+     "text": "are",
+     "start": 0.78,
+     "end": 0.88
+    },
+    {
+     "text": "for",
+     "start": 0.88,
+     "end": 1.08
+    },
+    {
+     "text": "birds",
+     "start": 1.08,
+     "end": 1.38
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_9.wav",
+   "duration": 2.727,
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "text": "I",
+     "start": 0.16,
+     "end": 0.28
+    },
+    {
+     "text": "looked",
+     "start": 0.28,
+     "end": 0.42
+    },
+    {
+     "text": "up",
+     "start": 0.42,
+     "end": 0.62
+    },
+    {
+     "text": "at",
+     "start": 0.62,
+     "end": 0.76
+    },
+    {
+     "text": "the",
+     "start": 0.76,
+     "end": 0.86
+    },
+    {
+     "text": "top",
+     "start": 0.86,
+     "end": 1.06
+    },
+    {
+     "text": "window",
+     "start": 1.06,
+     "end": 1.38
+    },
+    {
+     "text": "Uncle",
+     "start": 1.76,
+     "end": 1.94
+    },
+    {
+     "text": "Walt's",
+     "start": 1.94,
+     "end": 2.3
+    },
+    {
+     "text": "window",
+     "start": 2.3,
+     "end": 2.54
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_10.wav",
+   "duration": 1.005,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "text": "was",
+     "start": 0.18,
+     "end": 0.28
+    },
+    {
+     "text": "dark",
+     "start": 0.28,
+     "end": 0.5
+    },
+    {
+     "text": "too",
+     "start": 0.66,
+     "end": 0.78
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_11.wav",
+   "duration": 4.074,
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "text": "in",
+     "start": 0.36,
+     "end": 0.56
+    },
+    {
+     "text": "our",
+     "start": 0.56,
+     "end": 0.66
+    },
+    {
+     "text": "house",
+     "start": 0.66,
+     "end": 0.94
+    },
+    {
+     "text": "loves",
+     "start": 0.94,
+     "end": 1.18
+    },
+    {
+     "text": "him",
+     "start": 1.18,
+     "end": 1.42
+    },
+    {
+     "text": "either",
+     "start": 1.42,
+     "end": 1.76
+    },
+    {
+     "text": "And",
+     "start": 2.06,
+     "end": 2.18
+    },
+    {
+     "text": "the",
+     "start": 2.18,
+     "end": 2.28
+    },
+    {
+     "text": "only",
+     "start": 2.28,
+     "end": 2.44
+    },
+    {
+     "text": "other",
+     "start": 2.44,
+     "end": 2.64
+    },
+    {
+     "text": "person",
+     "start": 2.64,
+     "end": 2.98
+    },
+    {
+     "text": "in",
+     "start": 2.98,
+     "end": 3.08
+    },
+    {
+     "text": "our",
+     "start": 3.08,
+     "end": 3.22
+    },
+    {
+     "text": "house",
+     "start": 3.22,
+     "end": 3.5
+    },
+    {
+     "text": "is",
+     "start": 3.5,
+     "end": 3.7
+    },
+    {
+     "text": "me",
+     "start": 3.7,
+     "end": 3.9
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_12.wav",
+   "duration": 3.25,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "whole",
+     "start": 0.22,
+     "end": 0.46
+    },
+    {
+     "text": "year",
+     "start": 0.46,
+     "end": 0.86
+    },
+    {
+     "text": "of",
+     "start": 0.86,
+     "end": 1.14
+    },
+    {
+     "text": "crusts",
+     "start": 1.14,
+     "end": 1.58
+    },
+    {
+     "text": "cut",
+     "start": 1.58,
+     "end": 1.7
+    },
+    {
+     "text": "off",
+     "start": 1.7,
+     "end": 2.02
+    },
+    {
+     "text": "And",
+     "start": 2.18,
+     "end": 2.24
+    },
+    {
+     "text": "I",
+     "start": 2.24,
+     "end": 2.34
+    },
+    {
+     "text": "never",
+     "start": 2.34,
+     "end": 2.56
+    },
+    {
+     "text": "said",
+     "start": 2.56,
+     "end": 2.76
+    },
+    {
+     "text": "a",
+     "start": 2.76,
+     "end": 2.88
+    },
+    {
+     "text": "thing",
+     "start": 2.88,
+     "end": 3.06
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_13.wav",
+   "duration": 2.692,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "I",
+     "start": 0.22,
+     "end": 0.34
+    },
+    {
+     "text": "knocked",
+     "start": 0.34,
+     "end": 0.5
+    },
+    {
+     "text": "on",
+     "start": 0.5,
+     "end": 0.7
+    },
+    {
+     "text": "his",
+     "start": 0.7,
+     "end": 0.84
+    },
+    {
+     "text": "door",
+     "start": 0.84,
+     "end": 1.06
+    },
+    {
+     "text": "Uncle",
+     "start": 1.38,
+     "end": 1.54
+    },
+    {
+     "text": "Walt",
+     "start": 1.54,
+     "end": 2.2
+    },
+    {
+     "text": "I",
+     "start": 2.2,
+     "end": 2.32
+    },
+    {
+     "text": "love",
+     "start": 2.32,
+     "end": 2.44
+    },
+    {
+     "text": "you",
+     "start": 2.44,
+     "end": 2.66
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_14.wav",
+   "duration": 2.583,
+   "words": [
+    {
+     "text": "You",
+     "start": 0.56,
+     "end": 1.24
+    },
+    {
+     "text": "do",
+     "start": 1.24,
+     "end": 2.08
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_15.wav",
+   "duration": 3.334,
+   "words": [
+    {
+     "text": "His",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "text": "window",
+     "start": 0.38,
+     "end": 0.64
+    },
+    {
+     "text": "lit",
+     "start": 0.64,
+     "end": 0.86
+    },
+    {
+     "text": "up",
+     "start": 0.86,
+     "end": 0.98
+    },
+    {
+     "text": "so",
+     "start": 0.98,
+     "end": 1.24
+    },
+    {
+     "text": "bright",
+     "start": 1.24,
+     "end": 1.54
+    },
+    {
+     "text": "the",
+     "start": 1.54,
+     "end": 1.8
+    },
+    {
+     "text": "whole",
+     "start": 1.8,
+     "end": 2.04
+    },
+    {
+     "text": "street",
+     "start": 2.04,
+     "end": 2.36
+    },
+    {
+     "text": "stopped",
+     "start": 2.36,
+     "end": 2.68
+    },
+    {
+     "text": "walking",
+     "start": 2.68,
+     "end": 3.1
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_16.wav",
+   "duration": 2.105,
+   "words": [
+    {
+     "text": "Okay",
+     "start": 0.0,
+     "end": 0.44
+    },
+    {
+     "text": "That's",
+     "start": 0.8,
+     "end": 1.1
+    },
+    {
+     "text": "brighter",
+     "start": 1.1,
+     "end": 1.36
+    },
+    {
+     "text": "than",
+     "start": 1.36,
+     "end": 1.56
+    },
+    {
+     "text": "mine",
+     "start": 1.56,
+     "end": 1.82
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_17.wav",
+   "duration": 1.296,
+   "words": [
+    {
+     "text": "My",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "window",
+     "start": 0.22,
+     "end": 0.46
+    },
+    {
+     "text": "stayed",
+     "start": 0.46,
+     "end": 0.76
+    },
+    {
+     "text": "dark",
+     "start": 0.76,
+     "end": 1.02
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_18.wav",
+   "duration": 1.963,
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "text": "it",
+     "start": 0.22,
+     "end": 0.42
+    },
+    {
+     "text": "flickered",
+     "start": 0.42,
+     "end": 0.88
+    },
+    {
+     "text": "Just",
+     "start": 0.88,
+     "end": 1.24
+    },
+    {
+     "text": "once",
+     "start": 1.24,
+     "end": 1.6
+    }
+   ],
+   "pauseBefore": 0.0
+  },
+  {
+   "file": "narration/in-this-world-3/line_19.wav",
+   "duration": 1.415,
+   "words": [
+    {
+     "text": "Night",
+     "start": 0.0,
+     "end": 0.48
+    },
+    {
+     "text": "kiddo",
+     "start": 0.48,
+     "end": 0.78
+    }
+   ],
+   "pauseBefore": 0.0
+  }
+ ],
+ "flow": true
+}

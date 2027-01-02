@@ -1,0 +1,35 @@
+{
+  "id": "in-this-world-3-fix",
+  "title": "fix",
+  "gap": 0.1,
+  "cast": {
+    "nora": {
+      "voice": "Aoede",
+      "tempo": 1.22,
+      "gain": 0,
+      "cap": 0.3,
+      "style": "Say like a thoughtful ten-year-old girl telling her own story to a friend, soft, honest and a little wry, every word clear and never rushed: "
+    },
+    "kai": {
+      "voice": "Sadachbia",
+      "tempo": 1.15,
+      "gain": 0,
+      "cap": 0.3,
+      "style": "Say like a cocky, show-off eleven-year-old boy, teasing but not mean, bright and quick: "
+    }
+  },
+  "lines": [
+    {
+      "who": "nora",
+      "text": "Uncle Walt doesn't say much. He just makes my lunch every day. Crusts cut off."
+    },
+    {
+      "who": "nora",
+      "text": "My window stayed dark."
+    },
+    {
+      "who": "kai",
+      "text": "Okay. That's brighter than mine."
+    }
+  ]
+}

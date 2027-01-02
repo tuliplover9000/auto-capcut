@@ -12,10 +12,10 @@ import {Rig, Shot} from '../jobs/JobFightTest';
 export type TownLookProps = {v: 'before' | 'after'; crane?: boolean};
 export const TOWN_LOOK_FRAMES = 240;
 
-const BLUE_HOUR: SkyPal = {zenith: '#15205a', mid: '#3a4a98', horizon: '#f0a27c', ground: '#2c2838'};
+export const BLUE_HOUR: SkyPal = {zenith: '#15205a', mid: '#3a4a98', horizon: '#f0a27c', ground: '#2c2838'};
 
 const MC: Outfit = {coat: '#d8402e', hat: '#d8402e', trim: '#ffffff', boots: '#27304a', skin: '#e8b48e', bare: true, hair: '#1f140e', hairStyle: 'mop'};
-const FOLK: Outfit[] = [
+export const FOLK: Outfit[] = [
   {coat: '#3a6ab0', hat: '#3a6ab0', trim: '#fff', boots: '#333', skin: '#8d5a3b', bare: true, hair: '#1a0f0a', hairStyle: 'bun'},
   {coat: '#f2b33a', hat: '#f2b33a', trim: '#fff', boots: '#4a3a2a', skin: '#f1d2b6', bare: true, hair: '#8a4a22', hairStyle: 'quiff'},
   {coat: '#7a4a9a', hat: '#7a4a9a', trim: '#fff', boots: '#333', skin: '#c98d62', bare: true, beard: '#1a0f0a'},
@@ -41,7 +41,7 @@ const HOUSES = [
 const LAMPS: [number, number][] = [[-5.2, -1.2], [5.2, -1.2], [-7.5, -6.5], [7.5, -6.5], [-2.6, -8.6], [2.6, -8.6]];
 const TREES: [number, number, number][] = [[-11.5, -7.8, 1.1], [11.5, -7.8, 1.0], [-7.2, -12.6, 0.9], [7.4, -12.8, 0.95]];
 
-const cobbleTex = (night: boolean) => canvasTex(512, 512, (c) => {
+export const cobbleTex = (night: boolean) => canvasTex(512, 512, (c) => {
   c.fillStyle = night ? '#8f8494' : '#cfc4b2'; c.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
     const ox = (y % 2) * 32, k = hash(x + y * 8, 9);
@@ -55,7 +55,7 @@ const clockTex = () => canvasTex(256, 256, (c) => {
   c.lineCap = 'round'; c.lineWidth = 12; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.sin(1.9) * 60, 128 - Math.cos(1.9) * 60); c.stroke();
   c.lineWidth = 8; c.beginPath(); c.moveTo(128, 128); c.lineTo(128, 40); c.stroke();
 });
-const roofGeo = (w: number, d: number) => {
+export const roofGeo = (w: number, d: number) => {
   const s = new THREE.Shape(); s.moveTo(-w / 2 - 0.25, 0); s.lineTo(w / 2 + 0.25, 0); s.lineTo(0, w * 0.42); s.closePath();
   const g = new THREE.ExtrudeGeometry(s, {depth: d, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 2});
   g.translate(0, 0, -d / 2); g.computeVertexNormals(); return g;

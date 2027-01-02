@@ -21,6 +21,9 @@ import itw1Ep from '../episodes/in-this-world-1.json';
 import itw1Timing from '../episodes/in-this-world-1.timing.json';
 import {ShadowDetective, shadowDetectiveFrames} from './world/ShadowDetective';
 import {TownLook, TOWN_LOOK_FRAMES} from './world/TownLook';
+import {DarkWindow, darkWindowFrames} from './world/DarkWindow';
+import itw3Ep from '../episodes/in-this-world-3.json';
+import itw3Timing from '../episodes/in-this-world-3.timing.json';
 import itw2Ep from '../episodes/in-this-world-2.json';
 import itw2Timing from '../episodes/in-this-world-2.timing.json';
 import jf4Ep from '../episodes/job-fight-4.json';
@@ -219,6 +222,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BrickTower" component={BrickTower} durationInFrames={brickTowerFrames(itw1Ep as never, itw1Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: itw1Ep as never, timing: itw1Timing}} />
     <Composition id="ShadowDetective" component={ShadowDetective} durationInFrames={shadowDetectiveFrames(itw2Ep as never, itw2Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: itw2Ep as never, timing: itw2Timing}} />
     <Composition id="TownLook" component={TownLook} durationInFrames={TOWN_LOOK_FRAMES} fps={30} width={1080} height={1920} defaultProps={{v: 'after' as const, crane: false}} />
+    <Composition id="DarkWindow" component={DarkWindow} durationInFrames={darkWindowFrames(itw3Ep as never, itw3Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: itw3Ep as never, timing: itw3Timing}} />
     <Composition id="AnimeFight" component={AnimeFight} durationInFrames={ANIME_FIGHT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AnimeFight2" component={AnimeFight2} durationInFrames={ANIME_FIGHT2_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JobFight1" component={JobFight1} durationInFrames={jobFight1Frames(jf1Ep, jf1Timing)} fps={30} width={1080} height={1920} defaultProps={{episode: jf1Ep, timing: jf1Timing}} />

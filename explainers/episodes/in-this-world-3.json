@@ -1,0 +1,150 @@
+{
+  "id": "in-this-world-3",
+  "title": "In This World #3: The Dark Window",
+  "gap": 0.1,
+  "hot": [
+    "window",
+    "lights",
+    "dark",
+    "nora",
+    "walt",
+    "kai",
+    "sunglasses",
+    "fourteen",
+    "cats",
+    "lighthouse",
+    "crusts",
+    "birds",
+    "love",
+    "top",
+    "bright",
+    "flickered",
+    "once",
+    "year"
+  ],
+  "cast": {
+    "nora": {
+      "voice": "Aoede",
+      "tempo": 1.22,
+      "gain": 0,
+      "cap": 0.3,
+      "style": "Say like a thoughtful ten-year-old girl telling her own story to a friend, soft, honest and a little wry, every word clear and never rushed: "
+    },
+    "walt": {
+      "voice": "Orus",
+      "tempo": 1.0,
+      "gain": 0,
+      "cap": 0.4,
+      "style": "Say like a gruff, quiet old uncle who rarely talks and is secretly very kind, low and gentle, a little surprised: "
+    },
+    "kai": {
+      "voice": "Sadachbia",
+      "tempo": 1.15,
+      "gain": 0,
+      "cap": 0.3,
+      "style": "Say like a cocky, show-off eleven-year-old boy, teasing but not mean, bright and quick: "
+    }
+  },
+  "lines": [
+    {
+      "who": "nora",
+      "text": "In this world, your window lights up when someone who lives with you loves you.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "At sunset, the whole town glows.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "I'm Nora. I moved in with Uncle Walt a year ago. My window has been dark ever since.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "Tonight is the Window Walk. The whole street walks past, and looks.",
+      "events": []
+    },
+    {
+      "who": "kai",
+      "text": "Oh, Nora. Is anyone even home?",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "That's Kai. His window is so bright, he sleeps in sunglasses.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "And Mrs. Pim lives with fourteen cats. Her window is basically a lighthouse.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "Uncle Walt doesn't say much. He just makes my lunch every day. Crusts cut off.",
+      "events": []
+    },
+    {
+      "who": "walt",
+      "text": "Crusts are for birds.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "Then I looked up at the top window. Uncle Walt's window.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "It was dark too.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "Nobody in our house loves him either. And the only other person in our house is me.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "A whole year of crusts cut off. And I never said a thing.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "So I knocked on his door. Uncle Walt? I love you.",
+      "events": []
+    },
+    {
+      "who": "walt",
+      "text": "You... do?",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "His window lit up so bright, the whole street stopped walking.",
+      "events": []
+    },
+    {
+      "who": "kai",
+      "text": "Okay. That's brighter than mine.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "My window stayed dark.",
+      "events": []
+    },
+    {
+      "who": "nora",
+      "text": "Then it flickered. Just once.",
+      "events": []
+    },
+    {
+      "who": "walt",
+      "text": "Night, kiddo.",
+      "events": []
+    }
+  ]
+}
