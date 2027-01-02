@@ -16,7 +16,7 @@ const roundedCyl = (r: number, h: number, b: number) => {
   pts.push(new THREE.Vector2(0, h / 2));
   return new THREE.LatheGeometry(pts, 40);
 };
-const roundedBox = (w: number, h: number, d: number, r: number) => {
+export const roundedBox = (w: number, h: number, d: number, r: number) => {
   // a box with softened edges: extrude a rounded rectangle and bevel it
   const s = new THREE.Shape(), x = w / 2 - r, y = h / 2 - r;
   s.moveTo(-x, -h / 2); s.lineTo(x, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -y); s.lineTo(w / 2, y); s.quadraticCurveTo(w / 2, h / 2, x, h / 2);
@@ -27,11 +27,13 @@ const roundedBox = (w: number, h: number, d: number, r: number) => {
   return g;
 };
 
-const drawFace = (c: CanvasRenderingContext2D, mood: Pose['mood'], blink: boolean, tear: number) => {
+const drawFace = (c: CanvasRenderingContext2D, mood: Pose['mood'], blink: boolean, tear: number, gaze: [number, number] = [0, 0]) => {
   const Wc = 512, Hc = 320;
   c.clearRect(0, 0, Wc, Hc);
   c.fillStyle = INK; c.strokeStyle = INK; c.lineCap = 'round'; c.lineJoin = 'round';
-  const ex = [196, 316], ey = 128;
+  // gaze slides both eyes (and their shine) together, so the character visibly looks somewhere
+  const gx = Math.max(-1, Math.min(1, gaze[0])) * 26, gy = Math.max(-1, Math.min(1, gaze[1])) * -16;
+  const ex = [196 + gx, 316 + gx], ey = 128 + gy;
   const wide = mood === 'shock' ? 1.3 : 1;
   ex.forEach((x, k) => {
     if (blink) { c.lineWidth = 12; c.beginPath(); c.moveTo(x - 20, ey + 4); c.quadraticCurveTo(x, ey + 16, x + 20, ey + 4); c.stroke(); return; }
@@ -68,11 +70,15 @@ const drawFace = (c: CanvasRenderingContext2D, mood: Pose['mood'], blink: boolea
   }
 };
 
-export const useBlockyKit = (o: Outfit) => useMemo(() => {
+export type BlockyOpts = {gloss?: boolean};
+export const useBlockyKit = (o: Outfit, opts: BlockyOpts = {}) => useMemo(() => {
   const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 320;
   const ctx = canvas.getContext('2d')!;
   const faceTex = new THREE.CanvasTexture(canvas); faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 4;
-  const plastic = (col: string, r = 0.42) => std(col, {roughness: r, metalness: 0.0});
+  // gloss: moulded toy plastic, a soft base under a sharp clear coat that picks up lamp and sky highlights
+  const plastic = (col: string, r = 0.42) => opts.gloss
+    ? new THREE.MeshPhysicalMaterial({color: col, roughness: Math.min(0.55, r * 0.9), metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.0, sheen: 0.15, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffffff')})
+    : std(col, {roughness: r, metalness: 0.0});
   return {
     ctx, faceTex,
     faceMat: new THREE.MeshBasicMaterial({map: faceTex, transparent: true, depthWrite: false, toneMapped: false}),
@@ -83,14 +89,14 @@ export const useBlockyKit = (o: Outfit) => useMemo(() => {
     hairM: o.hair ? plastic(o.hair, 0.55) : null, beardM: o.beard ? plastic(o.beard, 0.6) : null, hairStyle: o.hairStyle ?? 'quiff',
     box: new THREE.BoxGeometry(1, 1, 1), hairCap: roundedCyl(HR * 1.08, HH * 0.42, 0.12 * U),
   };
-}, [o]);
+}, [o, opts.gloss]);
 
 const down = V(0, -1, 0);
 const aimQ = (dir: THREE.Vector3) => new THREE.Quaternion().setFromUnitVectors(down, dir.clone().normalize());
 
 export const Blocky: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit: ReturnType<typeof useBlockyKit>; scale?: number; cast?: boolean; head?: React.ReactNode; hand?: React.ReactNode}> = ({at, rotY = 0, pose, kit, scale = 1, cast = true, head, hand}) => {
-  const {walk = 0, walkAmt = 0, wave = 0, t = 0, armsUp = 0, lean = 0, look = 0, nod = 0, blink = false, mood = 'smile', tear = 0} = pose;
-  drawFace(kit.ctx, mood, blink, tear);
+  const {walk = 0, walkAmt = 0, wave = 0, t = 0, armsUp = 0, lean = 0, look = 0, nod = 0, blink = false, mood = 'smile', tear = 0, gaze} = pose;
+  drawFace(kit.ctx, mood, blink, tear, gaze);
   kit.faceTex.needsUpdate = true;
   const swing = Math.sin(walk) * 0.7 * walkAmt;
   const bob = Math.abs(Math.cos(walk)) * 0.025 * walkAmt;
@@ -144,3 +150,23 @@ export const Blocky: React.FC<{at: THREE.Vector3; rotY?: number; pose: Pose; kit
     </group>
   );
 };
+
+/** Point a blocky figure's head and eyes at a world target: the head turns part of the way, the eyes do the rest.
+ *  Returns pose fields {look, nod, gaze}. k in 0..1 blends from straight ahead to fully looking. */
+export const lookAtTarget = (at: THREE.Vector3, rotY: number, scale: number, target: THREE.Vector3, k = 1, headShare = 0.55) => {
+  const head = at.clone().add(new THREE.Vector3(0, (HEAD_Y) * scale, 0));
+  const d = target.clone().sub(head);
+  const local = d.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), -rotY);
+  const yaw = Math.atan2(local.x, local.z), pitch = Math.atan2(local.y, Math.hypot(local.x, local.z));
+  const cy = Math.max(-1.1, Math.min(1.1, yaw)) * k, cp = Math.max(-0.6, Math.min(0.6, pitch)) * k;
+  return {look: cy * headShare, nod: -cp * headShare, gaze: [(cy * (1 - headShare)) / 0.45, (cp * (1 - headShare)) / 0.3] as [number, number]};
+};
+
+/** Copies of a kit that share its meshes and materials but each own a face canvas, so a crowd can blink and look
+ *  independently. res < 1 draws the face at lower resolution (fine for background extras). */
+export const faceCopies = (kit: ReturnType<typeof useBlockyKit>, n: number, res = 0.5) => Array.from({length: n}, () => {
+  const canvas = document.createElement('canvas'); canvas.width = Math.round(512 * res); canvas.height = Math.round(320 * res);
+  const ctx = canvas.getContext('2d')!; ctx.scale(res, res);
+  const faceTex = new THREE.CanvasTexture(canvas); faceTex.colorSpace = THREE.SRGBColorSpace;
+  return {...kit, ctx, faceTex, faceMat: new THREE.MeshBasicMaterial({map: faceTex, transparent: true, depthWrite: false, toneMapped: false})};
+});

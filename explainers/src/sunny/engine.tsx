@@ -112,6 +112,7 @@ export type Pose = {
   handL?: THREE.Vector3; // local-space hand targets (override)
   handR?: THREE.Vector3;
   stain?: number; // 0..1 blood on the right glove (butler only)
+  gaze?: [number, number]; // blocky only: eyes look -1..1 (x right, y up) inside the face
 };
 export const HEAD_R = 0.27;
 // face cap on the head sphere: front 1.8 rad wide, 1.5 rad tall (u left->right, v bottom->top)
